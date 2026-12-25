@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>RogueWeights — Loom: Plug-and-Play Knowledge Cartridges for 1B LLMs</title>
+  <meta name="description" content="Zero-distillation, plug-and-play Knowledge & Skill Cartridges extracted from frontier MoEs and snapped onto 1B models across unrelated families in 145 ms at 4.5–7.2 GB RAM.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rogueweights.com/">
+  <meta property="og:title" content="RogueWeights — Loom: Plug-and-Play Knowledge Cartridges for 1B LLMs">
+  <meta property="og:description" content="Snap 906 MB Q4 skill cartridges onto a 1B model across unrelated families and tokenizers in 145 ms — zero distillation, 4.5–7.2 GB RAM, 44–68 tok/s, 0.0% random controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RogueWeights — Loom: Plug-and-Play Knowledge Cartridges for 1B LLMs">
+  <meta name="twitter:description" content="Zero-distillation, cross-family Knowledge Cartridges for 1B LLMs. Verified across 4 host families and 3 MoE donor architectures on Apple Silicon MLX.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,monospace' font-size='14' font-weight='700' fill='%2300d4aa'%3ERW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">RW</span>
+        <span class="brand-name">RogueWeights</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list" role="list">
+          <li><a href="#demo">Live Demo</a></li>
+          <li><a href="#architecture">How It Works</a></li>
+          <li><a href="#library">Cartridges</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="https://github.com/rogueweights/loom" rel="noopener">GitHub</a></li>
+          <li><a href="https://huggingface.co/RogueWeights" rel="noopener">Hugging Face</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero container">
+      <p class="eyebrow">Loom v1.1 · Open Weights &amp; Code · Apache-2.0</p>
+      <h1>Plug-and-play knowledge cartridges for 1B language models.</h1>
+      <p class="lead">
+        Extract compact <code>906 MB</code> skill circuits from a 35B MoE and snap them onto a 1B model from a
+        <strong>completely different family and tokenizer</strong> in <code>145 ms</code> — with zero distillation,
+        zero fine-tuning, zero modification of host weights, and zero 35B model in RAM.
+      </p>
+
+      <div class="cta-row">
+        <a href="#quickstart" class="btn btn-primary">Run on a 16 GB Mac</a>
+        <a href="https://github.com/rogueweights/loom" class="btn btn-secondary" rel="noopener">github.com/rogueweights/loom</a>
+        <a href="https://huggingface.co/RogueWeights" class="btn btn-secondary" rel="noopener">huggingface.co/RogueWeights</a>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat-cell">
+          <dt>Live Unified RAM</dt>
+          <dd>4.5–7.2 GB</dd>
+          <dd class="stat-sub">1 to 8 stacked carts · zero 35B loaded</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Cartridge Swap</dt>
+          <dd>145 ms</dd>
+          <dd class="stat-sub">906 MB Q4 · 94.4% donor pruned</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Streaming Speed</dt>
+          <dd>44–68 tok/s</dd>
+          <dd class="stat-sub">True O(1) KV-cached cross-family</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Random Control</dt>
+          <dd>0.0%</dd>
+          <dd class="stat-sub">Disjoint experts ship with every cart</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Interactive 45-Second Cartridge Console Demo -->
+    <section id="demo" class="section container">
+      <div class="section-head">
+        <div>
+          <h2>Recorded Live Run: <code>loom console --demo</code></h2>
+          <p class="section-sub">
+            Unedited outputs from AllenAI <code>OLMo-2-1B (Q4, 0.85 GB)</code> + <code>LoomCore v1.1 Lite (2.84 GB)</code>
+            on Apple Silicon. Click any act or play the 45-second walkthrough.
+          </p>
+        </div>
+        <div class="demo-actions">
+          <button type="button" id="btn-play-demo" class="btn btn-primary">Play 45s Walkthrough</button>
+          <button type="button" id="btn-reset-demo" class="btn btn-secondary">Reset</button>
+        </div>
+      </div>
+
+      <div class="console-shell" aria-label="Interactive Loom Cartridge Console replay">
+        <!-- Hardware Deck Header -->
+        <div class="console-topbar">
+          <div class="console-meta">
+            <span class="meta-kv"><span class="meta-k">HOST</span> AllenAI OLMo-2-1B (Q4)</span>
+            <span class="meta-sep" aria-hidden="true">│</span>
+            <span class="meta-kv"><span class="meta-k">CORE</span> LoomCore-v1.1-lite (2.84 GB)</span>
+          </div>
+          <span id="console-badge" class="mode-badge mode-on">● SNAPPED IN</span>
+        </div>
+
+        <!-- Telemetry Strip -->
+        <div class="console-telem">
+          <div class="ram-block">
+            <span class="meta-k">RAM</span>
+            <div class="ram-track" aria-hidden="true">
+              <div id="ram-fill" class="ram-fill"></div>
+            </div>
+            <span id="ram-text" class="tabular">4.45 / 16 GB (pk 4.76G)</span>
+          </div>
+          <div class="telem-kv">
+            <span class="meta-k">EXP</span>
+            <span id="exp-text" class="tabular">512 / 9,216 (5.6%)</span>
+          </div>
+          <div class="telem-kv">
+            <span class="meta-k">SWAP</span>
+            <span id="swap-text" class="tabular">137 ms</span>
+          </div>
+          <div class="telem-kv">
+            <span class="meta-k">SPEED</span>
+            <span id="speed-text" class="tabular accent-gold">32.2 tok/s</span>
+          </div>
+        </div>
+
+        <!-- Cartridge Bay -->
+        <div class="cart-bay" role="group" aria-label="Active cartridge slots">
+          <div id="bay-pills" class="bay-pills"></div>
+        </div>
+
+        <!-- Act Switcher Tabs -->
+        <div class="act-bar" role="group" aria-label="Demo acts">
+          <button type="button" class="act-btn" data-act="0" aria-pressed="true">Act 1 · Snap Swahili</button>
+          <button type="button" class="act-btn" data-act="1" aria-pressed="false">Act 2 · Random Ctrl (0%)</button>
+          <button type="button" class="act-btn" data-act="2" aria-pressed="false">Act 3 · Swap Kanji</button>
+          <button type="button" class="act-btn" data-act="3" aria-pressed="false">Act 4 · Swap Music</button>
+          <button type="button" class="act-btn" data-act="4" aria-pressed="false">Act 5A · 8× Py+Swahili</button>
+          <button type="button" class="act-btn" data-act="5" aria-pressed="false">Act 5B · 8× 4-Language</button>
+        </div>
+
+        <!-- Prompt & Side-by-Side Comparison -->
+        <div class="console-stage">
+          <div class="prompt-pane">
+            <div class="pane-label">
+              <span>PROMPT</span>
+              <span id="act-note" class="pane-note"></span>
+            </div>
+            <pre id="prompt-text" class="mono-pre"></pre>
+          </div>
+
+          <div class="compare-grid">
+            <div class="out-pane out-base">
+              <div class="pane-label">
+                <span>○ UNPLUGGED · OLMo-2-1B Alone</span>
+                <span class="pane-note">Untouched native weights</span>
+              </div>
+              <pre id="out-base" class="mono-pre"></pre>
+            </div>
+
+            <div id="out-loom-pane" class="out-pane out-loom">
+              <div class="pane-label">
+                <span id="out-loom-title">● LOOM SNAPPED-IN</span>
+                <span id="out-loom-stats" class="pane-note tabular"></span>
+              </div>
+              <pre id="out-loom" class="mono-pre" aria-live="polite"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-Diagram Architecture Explainer -->
+    <section id="architecture" class="section container">
+      <h2>How It Works (One Diagram)</h2>
+      <p class="section-sub">
+        Isolated expert splicing fails (<code>0 pp</code> transfer). Loom works because a 35B MoE separates cleanly into
+        universal semantics, a tiny tokenizer-local tape, and associative sparse experts.
+      </p>
+
+      <figure class="diagram-figure">
+        <svg class="arch-svg" viewBox="0 0 960 320" role="img" aria-labelledby="arch-title arch-desc">
+          <title id="arch-title">Loom Split-Bus Cross-Family Architecture</title>
+          <desc id="arch-desc">
+            A 1B host model sends full-depth hidden states through a 96 MB linear LoomKey adapter to supply universal
+            semantic buses s0, s1, and s2. A 0.45 GB Q4 L00 Tape Forge supplies verbatim token stream s3. Both feed into
+            the 2.39 GB LoomCore L04 to L39 structural backbone, which mounts 906 MB Q4 LoomCart sparse experts via
+            zero-masked native gating and associative set union to stream at 44 to 68 tokens per second.
+          </desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"></path>
+            </marker>
+          </defs>
+
+          <!-- Host Box -->
+          <rect x="16" y="30" width="188" height="114" rx="8" class="svg-box"></rect>
+          <text x="32" y="56" class="svg-kicker">1. SMALL HOST</text>
+          <text x="32" y="79" class="svg-title">OLMo-2 / Gemma-3</text>
+          <text x="32" y="100" class="svg-sub">1B–3B · Any tokenizer</text>
+          <text x="32" y="120" class="svg-metric">~0.85 GB Q4 · Untouched</text>
+
+          <!-- LoomKey Box -->
+          <rect x="252" y="30" width="176" height="114" rx="8" class="svg-box svg-box-accent"></rect>
+          <text x="268" y="56" class="svg-kicker">2. .LOOMKEY</text>
+          <text x="268" y="79" class="svg-title">Plato's Key Bridge</text>
+          <text x="268" y="100" class="svg-sub">1 linear ridge matrix</text>
+          <text x="268" y="120" class="svg-metric">54–96 MB Scaled FP16</text>
+
+          <!-- L00 Forge Box -->
+          <rect x="252" y="176" width="176" height="110" rx="8" class="svg-box"></rect>
+          <text x="268" y="202" class="svg-kicker">3. L00 TAPE FORGE</text>
+          <text x="268" y="225" class="svg-title">Verbatim Bus s3</text>
+          <text x="268" y="246" class="svg-sub">embed + Layer 0 only</text>
+          <text x="268" y="266" class="svg-metric">0.45 GB Q4 · Zero PLE</text>
+
+          <!-- LoomCore Box -->
+          <rect x="498" y="30" width="234" height="156" rx="8" class="svg-box svg-box-core"></rect>
+          <text x="516" y="56" class="svg-kicker">4. LOOMCORE v1.1 LITE</text>
+          <text x="516" y="79" class="svg-title">4-Bus Structural OS</text>
+          <text x="516" y="100" class="svg-sub">L04..L39 Mixers + 4-HC + Router</text>
+          <text x="516" y="122" class="svg-sub">Drops 17.9 GB PLE &amp; 26.2 GB MoE</text>
+          <text x="516" y="148" class="svg-metric">2.39 GB · Zero-Masked Gating</text>
+          <text x="516" y="168" class="svg-sub">0.0 for pruned experts (12/12 &gt; -inf)</text>
+
+          <!-- Cartridges Box -->
+          <rect x="498" y="216" width="234" height="74" rx="8" class="svg-box svg-box-cart"></rect>
+          <text x="516" y="240" class="svg-kicker">5. .LOOMCART SKILL PACKS</text>
+          <text x="516" y="261" class="svg-title">Swahili ∪ Kanji ∪ Rust ∪ …</text>
+          <text x="516" y="279" class="svg-metric">906 MB Q4 · 145 ms swap · 94.4% pruned</text>
+
+          <!-- Output Box -->
+          <rect x="780" y="56" width="164" height="104" rx="8" class="svg-box svg-box-accent"></rect>
+          <text x="796" y="84" class="svg-kicker">LIVE STREAM</text>
+          <text x="796" y="108" class="svg-title">44–68 tok/s</text>
+          <text x="796" y="130" class="svg-sub">O(1) KV-cached decode</text>
+          <text x="796" y="148" class="svg-metric">4.5–7.2 GB total RAM</text>
+
+          <!-- Arrows -->
+          <line x1="204" y1="87" x2="249" y2="87" class="svg-line" marker-end="url(#arrow)"></line>
+          <text x="210" y="77" class="svg-edge">taps</text>
+
+          <line x1="428" y1="87" x2="495" y2="87" class="svg-line svg-line-accent" marker-end="url(#arrow)"></line>
+          <text x="438" y="77" class="svg-edge">s0, s1, s2</text>
+
+          <path d="M 428 231 L 464 231 L 464 134 L 495 134" fill="none" class="svg-line" marker-end="url(#arrow)"></path>
+          <text x="440" y="222" class="svg-edge">s3</text>
+
+          <line x1="615" y1="216" x2="615" y2="189" class="svg-line svg-line-cart" stroke-dasharray="4 3" marker-end="url(#arrow)"></line>
+
+          <line x1="732" y1="108" x2="777" y2="108" class="svg-line svg-line-accent" marker-end="url(#arrow)"></line>
+        </svg>
+        <figcaption>
+          A 1B host model's full-depth representations replace a 35B MoE's 17.9 GB <code>L01 PLE</code> lookup table via a single linear projection.
+        </figcaption>
+      </figure>
+
+      <div class="pillar-grid">
+        <article class="pillar">
+          <h3>1. Semantics are universal; spelling is local</h3>
+          <p>
+            Across unrelated tokenizers (100K BPE, 262K SentencePiece, 128K Llama-3, 248K Qwen), hidden semantic buses
+            align linearly (<code>s1 R² = 0.86</code>), while raw token embeddings do not. Splitting them unlocks
+            plug-and-play cross-family docking.
+          </p>
+        </article>
+        <article class="pillar">
+          <h3>2. Zero-Masked gating makes skills associative</h3>
+          <p>
+            Keeping surviving experts' original router probabilities and outputting exact <code>0.0</code> for deleted
+            experts beats <code>-inf</code> rerouting <code>12/12</code> times — and lets arbitrary cartridges stack by
+            exact set union (<code>S_A ∪ S_B</code>) with zero weight averaging.
+          </p>
+        </article>
+        <article class="pillar">
+          <h3>3. Harvest once, plug into any host family</h3>
+          <p>
+            Five skill cartridges harvested <em>once</em> using Google <code>Gemma-3-1B</code> plug straight into
+            AllenAI <code>OLMo-2-1B</code> (swapping only the <code>96 MB</code> <code>.loomkey</code>) and lift its
+            5-skill mean from <code>41.7% → 89.2%</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Browsable Cartridge Library (Auto-populated from catalog.json) -->
+    <section id="library" class="section container">
+      <div class="section-head">
+        <div>
+          <h2>Cartridge Library</h2>
+          <p class="section-sub">
+            Auto-populated from <code>catalog.json</code>. Every cartridge is <code>906 MB</code> Q4
+            (<code>512 / 9,216</code> experts kept, <code>94.4%</code> pruned) and ships with its layer-matched disjoint
+            <code>.ctrl</code> control.
+          </p>
+        </div>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter cartridges by category">
+          <button type="button" class="filter-btn" data-cat="All" aria-pressed="true">All (10)</button>
+          <button type="button" class="filter-btn" data-cat="Language" aria-pressed="false">Language (4)</button>
+          <button type="button" class="filter-btn" data-cat="Code" aria-pressed="false">Code (3)</button>
+          <button type="button" class="filter-btn" data-cat="STEM" aria-pressed="false">STEM (2)</button>
+          <button type="button" class="filter-btn" data-cat="Arts" aria-pressed="false">Arts (1)</button>
+        </div>
+      </div>
+
+      <div id="cart-grid" class="cart-grid">
+        <noscript>
+          <p class="section-sub">
+            Browse all 10 Q4 skill cartridges in <a href="data/catalog.json">catalog.json</a> or on
+            <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">Hugging Face</a>.
+          </p>
+        </noscript>
+      </div>
+      <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
+    </section>
+
+    <!-- Cross-Family Benchmarks & Honest Limitations -->
+    <section id="benchmarks" class="section container">
+      <h2>Cross-Family Benchmarks &amp; Controls</h2>
+      <p class="section-sub">
+        Four unrelated host families, four unrelated tokenizers, zero target-domain gradient training.
+      </p>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="bench-caption">
+        <table class="bench-table">
+          <caption id="bench-caption">Four-family host comparison (tok0 accuracy, Q4 LoomCore v1.1 Lite / L04 &amp; L12 docks)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Host Model</th>
+              <th scope="col">Tokenizer</th>
+              <th scope="col">Swahili</th>
+              <th scope="col">Finnish</th>
+              <th scope="col">SQL</th>
+              <th scope="col">Python CLI</th>
+              <th scope="col">2×2 Math</th>
+              <th scope="col">Rand / Shuf Ctrl</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">AllenAI OLMo-2-1B <span class="row-note">(ported 5-stack)</span></th>
+              <td>100K AllenAI BPE</td>
+              <td class="tabular">4.2 → <strong>87.5%</strong></td>
+              <td class="tabular">12.5 → <strong>91.7%</strong></td>
+              <td class="tabular">50.0 → <strong>87.5%</strong></td>
+              <td class="tabular">83.3 → <strong>95.8%</strong></td>
+              <td class="tabular">58.3 → <strong>100%</strong></td>
+              <td class="tabular ctrl-val">0.0–25.0%</td>
+            </tr>
+            <tr>
+              <th scope="row">Google Gemma-3-1B <span class="row-note">(5-stack, Lite)</span></th>
+              <td>262K SentencePiece</td>
+              <td class="tabular">33.3 → <strong>83.3%</strong></td>
+              <td class="tabular">58.3 → <strong>87.5%</strong></td>
+              <td class="tabular">54.2 → <strong>79.2%</strong></td>
+              <td class="tabular">66.7 → <strong>100%</strong></td>
+              <td class="tabular">87.5 → <strong>100%</strong></td>
+              <td class="tabular ctrl-val">0.0–16.7%</td>
+            </tr>
+            <tr>
+              <th scope="row">HF SmolLM3-3B <span class="row-note">(L04 full-depth)</span></th>
+              <td>128K Llama-3 BPE</td>
+              <td class="tabular">16.7 → <strong>83.3%</strong></td>
+              <td class="tabular">12.5 → <strong>95.8%</strong></td>
+              <td class="tabular">79.2 → <strong>87.5%</strong></td>
+              <td class="tabular">95.8 → <strong>100%</strong></td>
+              <td class="tabular">100 → <strong>100%</strong></td>
+              <td class="tabular ctrl-val">0.0–4.2%</td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen3.5-4B <span class="row-note">(L12 zero-tok-ID EM)</span></th>
+              <td>248K Qwen BPE</td>
+              <td class="tabular">25.0 → <strong>66.7%</strong></td>
+              <td class="tabular">66.7 → <strong>62.5%</strong></td>
+              <td class="tabular">—</td>
+              <td class="tabular">—</td>
+              <td class="tabular">—</td>
+              <td class="tabular ctrl-val">0.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="limits-box">
+        <h3>3-Architecture Donor Proof &amp; Honest Limitations</h3>
+        <ul>
+          <li><strong>3 MoE donor architectures verified (<code>0.0%</code> random controls):</strong> Beyond Alibaba <code>Qwen4-35B</code> (DeltaNet + 4-HC, <code>87.5–100%</code>), <code>OLMo-2-1B</code> drives <strong>Google <code>Gemma-4-26B</code></strong> (Post-Norm Transformer via the <code>kept_mass</code> scaling law: <code>50.0%</code> Arabic, <code>41.7%</code> Linux) and <strong>NVIDIA <code>Nemotron-3-30B</code></strong> (52L Mamba-2 SSM via the <code>1-Stream Embed+Delta</code> law: <code>95.8%</code> Linux unpruned, <code>70.8%</code> Linux / <code>58.3%</code> Arabic sparse).</li>
+          <li><strong>Neither half works alone:</strong> Zeroing <code>Qwen4</code>'s <code>17.9 GB</code> <code>L01 PLE</code> collapses native <code>Qwen4</code> to <code>0.0%</code> Swahili and <code>37.5%</code> 2×2 math even with all 256 experts intact; plugging <code>OLMo-2-1B</code> into PLE-less <code>LoomCore</code> hits <code>87.5%</code> Swahili and <code>100.0%</code> math.</li>
+          <li><strong>Not every skill transfers as sparse lookup:</strong> Fine-grained chess subvariations (<code>chess_openings</code>, <code>12.5%</code>) and multi-letter Morse decoding (<code>morse_code</code>, <code>12.5%</code>) stayed low at <code>k=512</code>, bounding sparse expert lookup vs. multi-step symbolic decoding.</li>
+          <li><strong>Host quantization &amp; runtime target:</strong> <code>OLMo-2-1B</code> runs cleanly in Q4 (<code>0.85 GB</code>) while <code>Gemma-3-1B</code> stays BF16 due to <code>&gt;65504</code> activation outliers. Live inference uses Loom's self-contained pure-MLX engine on Apple Silicon (no <code>omlx</code> or <code>mlx-vlm</code> required); pure-CPU verification and lossless delta packing (<code>~253 MB</code> avg delta) run on any OS.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 3-Line Quickstart + Ecosystem -->
+    <section id="quickstart" class="section container">
+      <h2>Try It in 30 Seconds</h2>
+      <p class="section-sub">Requires an Apple Silicon Mac (16 GB unified memory is enough for 1 to 8 stacked cartridges).</p>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>Shell · Apple Silicon (MLX)</span>
+          <button type="button" class="copy-btn" data-copy="git clone https://github.com/rogueweights/loom.git&#10;cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --bundle chimera&#10;loom console --demo">Copy</button>
+        </div>
+        <pre role="region" aria-label="Quickstart installation commands" tabindex="0"><code>git clone https://github.com/rogueweights/loom.git
+cd loom &amp;&amp; pip install -e ".[mlx]"
+loom pull --bundle chimera
+loom console --demo</code></pre>
+      </div>
+
+      <div class="eco-grid">
+        <a href="https://github.com/ROGUEWEIGHTS/reading-circuits-from-static-weights" class="eco-card" rel="noopener">
+          <span class="eco-kicker">FOUNDATIONAL PREPRINT</span>
+          <h3>Reading Circuits from Static Weights</h3>
+          <p>Head-wise 3D tensor geometry, SHA-256-sealed blind circuit ablations, zero-data KV/weight compression, and honest operating limits.</p>
+        </a>
+        <a href="https://github.com/rogueweights/scry" class="eco-card" rel="noopener">
+          <span class="eco-kicker">WEIGHT-GEOMETRY SCANNER</span>
+          <h3>rogueweights/scry</h3>
+          <p>Zero-data 3D tensor-geometry weight scanner (<code>138</code> pure-CPU tests) used to map Qwen4's 4-bus OS and harvest sparse circuits.</p>
+        </a>
+        <a href="https://github.com/rogueweights/loom" class="eco-card" rel="noopener">
+          <span class="eco-kicker">RUNTIME &amp; CLI</span>
+          <h3>rogueweights/loom</h3>
+          <p>Self-contained pure-MLX LoomCore engine, O(1) KV-cached cross-family streamer, lossless delta packer, and interactive Cartridge Console.</p>
+        </a>
+        <a href="https://huggingface.co/RogueWeights" class="eco-card" rel="noopener">
+          <span class="eco-kicker">OPEN WEIGHTS · SHA-256</span>
+          <h3>huggingface.co/RogueWeights</h3>
+          <p><code>LoomCore v1.1 Lite</code> (2.84 GB), scaled FP16 <code>.loomkey</code> adapters, and 10 Q4 <code>.loomcart</code> packs + disjoint controls.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>RogueWeights</strong> · Open modular intelligence research · Apache-2.0</p>
+      <p><a href="mailto:ROGUEWEIGHTS@tutamail.com">ROGUEWEIGHTS@tutamail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
