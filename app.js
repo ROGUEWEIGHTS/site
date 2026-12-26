@@ -1,224 +1,147 @@
-// RogueWeights Loom showcase logic: recorded live console replay + dynamic catalog.json library.
+// RogueWeights showcase: accessible cartridge comparison tabs + dynamic catalog.json library.
 (() => {
   "use strict";
 
-  const SLOTS = [
-    { key: "1", label: "Swahili" },
-    { key: "2", label: "Finnish" },
-    { key: "3", label: "Kanji" },
-    { key: "4", label: "Hangul" },
-    { key: "5", label: "Rust" },
-    { key: "6", label: "Music" },
-    { key: "7", label: "Hex/Bits" },
-    { key: "8", label: "SQL" },
-    { key: "9", label: "Python" },
-    { key: "M", label: "Math 2x2" },
-  ];
-
-  // Verbatim recorded acts from `loom console --demo` (RES-20261225-loom-core-v11-phase1, zero 35B loaded)
-  const DEMO_ACTS = [
+  // Verbatim recorded outputs from `loom console --demo` (zero 35B model loaded)
+  const ACTS = [
     {
-      title: "● LOOM SNAPPED-IN (Swahili)",
-      badge: "● SNAPPED IN",
+      title: "+ Swahili Cartridge",
+      meta: "906 MB Q4 · 137 ms swap · 4.45 GB RAM",
       mode: "on",
-      active: ["1"],
-      isCtrl: false,
-      ramGb: 4.45,
-      peakGb: 4.76,
-      exp: "512 / 9,216 (5.6%)",
-      swap: "137 ms",
-      speed: "32.2 tok/s",
-      stats: "32.2 tok/s · TTFT 166 ms · 4.45 GB RAM · Swap 137 ms",
-      note: "OLMo-2-1B scores 4.2% natively -> 87.5% with 1 Q4 cartridge",
-      prompt: "Translate English to Swahili.\nEnglish: water -> Swahili: maji\nEnglish: house -> Swahili: nyumba\nEnglish: fish -> Swahili:",
+      multiline: false,
+      prompt: "English: water → maji  ·  house → nyumba  ·  fish →",
       base: "mbuzi",
+      baseNote: 'Wrong ("goat"). OLMo-2-1B scores 4.2% natively on Swahili.',
       loom: "samaki",
+      loomNote: "Exact. Lifts OLMo-2-1B from 4.2% → 87.5% with zero fine-tuning.",
+      insight: 'Now click "Random Ctrl (0%)" to swap in 512 disjoint random experts and watch the exact same model collapse live.',
     },
     {
-      title: "⚠ RANDOM CONTROL (512 Disjoint Experts)",
-      badge: "! RANDOM CTRL",
+      title: "⚠ Disjoint Random Control",
+      meta: "512 random experts · 143 ms swap · 4.45 GB RAM",
       mode: "ctrl",
-      active: ["1"],
-      isCtrl: true,
-      ramGb: 4.45,
-      peakGb: 4.76,
-      exp: "512 / 9,216 (5.6%)",
-      swap: "143 ms",
-      speed: "46.2 tok/s",
-      stats: "Exact same layer counts, disjoint random expert IDs -> collapses live",
-      note: "Built-in falsification: random experts score 0.0% on Swahili, Finnish, Korean & Music",
-      prompt: "Translate English to Swahili.\nEnglish: water -> Swahili: maji\nEnglish: house -> Swahili: nyumba\nEnglish: fish -> Swahili:",
+      multiline: false,
+      prompt: "English: water → maji  ·  house → nyumba  ·  fish →",
       base: "mbuzi",
+      baseNote: "Untouched 1B host baseline.",
       loom: "nnyba",
+      loomNote: "Collapses to gibberish (0.0% on Swahili, Finnish, Korean & Music).",
+      insight: "Built-in falsification: exact same layer counts, disjoint random expert IDs. Proves the skill lives inside those specific 5.6% of experts.",
     },
     {
-      title: "● LOOM SNAPPED-IN (Japanese Kanji)",
-      badge: "● SNAPPED IN",
+      title: "+ Japanese Kanji Cartridge",
+      meta: "906 MB Q4 · 149 ms swap · 4.45 GB RAM",
       mode: "on",
-      active: ["3"],
-      isCtrl: false,
-      ramGb: 4.45,
-      peakGb: 4.76,
-      exp: "512 / 9,216 (5.6%)",
-      swap: "149 ms",
-      speed: "27.7 tok/s",
-      stats: "27.7 tok/s · Clean multi-byte UTF-8 across 100K/248K tokenizers",
-      note: "Hot-swapped from Swahili -> Japanese Kanji in 149 ms, zero core reload",
-      prompt: "English: water -> Japanese: 水\nEnglish: mountain -> Japanese: 山\nEnglish: library -> Japanese:",
+      multiline: false,
+      prompt: "English: water → 水  ·  mountain → 山  ·  library →",
       base: "雷馬所",
+      baseNote: "Hallucinated compound (66.7% baseline).",
       loom: "図書館",
+      loomNote: "Exact multi-byte UTF-8 Kanji across unrelated 100K / 248K tokenizers (87.5% single · 91.7% stacked).",
+      insight: "Hot-swapped directly from Swahili to Japanese Kanji in 149 ms without reloading the host or core.",
     },
     {
-      title: "● LOOM SNAPPED-IN (Music Theory)",
-      badge: "● SNAPPED IN",
+      title: "+ Music Theory Cartridge",
+      meta: "906 MB Q4 · 148 ms swap · 4.45 GB RAM",
       mode: "on",
-      active: ["6"],
-      isCtrl: false,
-      ramGb: 4.45,
-      peakGb: 4.76,
-      exp: "512 / 9,216 (5.6%)",
-      swap: "148 ms",
-      speed: "32.7 tok/s",
-      stats: "32.7 tok/s · +58.3 pp single / +66.6 pp stacked over OLMo-2-1B (0.0% random ctrl)",
-      note: "Works on non-language domains: jazz modes, intervals, cadences & harmony",
-      prompt: "Music theory: major scale starting on the 1st degree -> Term: Ionian\nMusic theory: interval of 12 semitones -> Term: octave\nMusic theory: interval of 6 semitones dividing the octave exactly in half -> Term:",
+      multiline: false,
+      prompt: "Interval of 6 semitones dividing the octave in half →",
       base: "perfect 5th",
+      baseNote: "Wrong (a perfect 5th is 7 semitones; 16.7% baseline).",
       loom: "tritone",
+      loomNote: "Exact (+58.3 pp single / +66.6 pp stacked over 1B baseline; 0.0% random control).",
+      insight: "Works far beyond vocabulary—jazz modes, harmony, Rust systems, SQL, RNA codons, Linux kernel internals, and exact math.",
     },
     {
-      title: "⚡ LOOM CHIMERA (8-Cartridge Super-Stack)",
-      badge: "* CHIMERA ×8",
-      mode: "chimera",
-      active: ["1", "2", "3", "4", "5", "6", "8", "9"],
-      isCtrl: false,
-      ramGb: 6.93,
-      peakGb: 7.24,
-      exp: "2,013 / 9,216 (21.8%)",
-      swap: "476 ms",
-      speed: "68.3 tok/s",
-      stats: "68.3 tok/s · 6.93 GB active (7.24 GB peak) · Associative set union",
-      note: "Composes Python dictionary syntax + Swahili vocabulary simultaneously",
-      prompt: "# Python dictionary mapping English words to Swahili\nvocab = {\n    'water': 'maji',\n    'house': 'nyumba',\n    'fish': '",
-      base: "koi',\n    'tree': 'kijiji',\n    'sun': 'kijiji'",
-      loom: "samaki',\n    'tree': 'muni',\n    'fire': 'moto',\n    'earth': 'ardhi",
-    },
-    {
-      title: "⚡ LOOM CHIMERA (8-Cartridge 4-Language Stream)",
-      badge: "* CHIMERA ×8",
-      mode: "chimera",
-      active: ["1", "2", "3", "4", "5", "6", "8", "9"],
-      isCtrl: false,
-      ramGb: 6.93,
-      peakGb: 7.24,
-      exp: "2,013 / 9,216 (21.8%)",
-      swap: "476 ms",
-      speed: "68.1 tok/s",
-      stats: "68.1 tok/s · TTFT 107 ms · 6.93 GB RAM · 5/5 exact across 4 scripts",
-      note: "Unplugged 1B writes '井戸' (water well); Chimera nails Swahili, Finnish, Kanji, Hangul + mwalimu",
-      prompt: "Word: water\n- Swahili: maji\n- Finnish: vesi\n- Japanese: 水\n- Korean: 물\n\nWord: hospital\n- Swahili:",
-      base: "hospitalo\n- Finnish: hospitali\n- Japanese: 井戸\n- Korean: 井戸\n\nWord: hospital\n-",
+      title: "⚡ 8-Cartridge Chimera Stack",
+      meta: "2,013 / 9,216 experts · 68.1 tok/s · 6.93 GB RAM",
+      mode: "on",
+      multiline: true,
+      prompt: "Word: water  (Swahili: maji · Finnish: vesi · Japanese: 水 · Korean: 물)\nWord: hospital\n- Swahili:",
+      base: "hospitalo\n- Finnish: hospitali\n- Japanese: 井戸\n- Korean: 井戸",
+      baseNote: 'Unplugged 1B writes "井戸" (a water well) for both Japanese and Korean.',
       loom: "hospitali\n- Finnish: sairaala\n- Japanese: 病院\n- Korean: 병원\n\nWord: teacher\n- Swahili: mwalimu",
+      loomNote: "5/5 exact across 4 scripts in one unbroken 68.1 tok/s stream (7.24 GB peak RAM).",
+      insight: "Zero-masked native gating lets 8 cartridges compose by exact set union with zero weight averaging—and runs comfortably on a 16 GB MacBook.",
     },
   ];
 
-  let rafId = null;
-  let walkthroughTimer = null;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIdx = 0;
+  let autoTimer = null;
+  let streamTimer = null;
 
   function stopTimers() {
-    if (rafId !== null) cancelAnimationFrame(rafId);
-    if (walkthroughTimer !== null) clearTimeout(walkthroughTimer);
-    rafId = null;
-    walkthroughTimer = null;
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    if (streamTimer) { clearInterval(streamTimer); streamTimer = null; }
   }
 
-  function renderBay(activeKeys, isCtrl) {
-    const bay = document.getElementById("bay-pills");
-    const frag = document.createDocumentFragment();
-    const activeSet = new Set(activeKeys);
-    for (const sl of SLOTS) {
-      const span = document.createElement("span");
-      const isOn = activeSet.has(sl.key);
-      span.className = "bay-pill" + (isOn ? (isCtrl ? " is-ctrl" : " is-on") : "");
-      const led = isOn ? (isCtrl ? "!" : "●") : "○";
-      span.textContent = `[${sl.key}] ${led} ${sl.label}`;
-      frag.appendChild(span);
-    }
-    bay.replaceChildren(frag);
-  }
-
-  function showAct(index, { animate = true, onDone = null } = {}) {
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    const act = DEMO_ACTS[index];
-    document.querySelectorAll(".act-btn").forEach((btn, i) => {
-      btn.setAttribute("aria-pressed", String(i === index));
+  function renderAct(idx, { animate = false, onDone = null } = {}) {
+    activeIdx = idx;
+    const act = ACTS[idx];
+    const tabs = [...document.querySelectorAll(".tab-btn")];
+    tabs.forEach((btn, i) => {
+      const selected = i === idx;
+      btn.setAttribute("aria-selected", String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+      if (selected) {
+        btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
     });
 
-    const badge = document.getElementById("console-badge");
-    badge.textContent = act.badge;
-    badge.className = "mode-badge mode-" + act.mode;
+    const panel = document.getElementById("showcase-panel");
+    panel.setAttribute("aria-labelledby", `tab-${idx}`);
 
-    document.getElementById("ram-fill").style.setProperty("--ram-frac", Math.min(1, act.ramGb / 16).toFixed(3));
-    document.getElementById("ram-text").textContent = `${act.ramGb.toFixed(2)} / 16 GB (pk ${act.peakGb.toFixed(2)}G)`;
-    document.getElementById("exp-text").textContent = act.exp;
-    document.getElementById("swap-text").textContent = act.swap;
-    document.getElementById("speed-text").textContent = act.speed;
-    document.getElementById("act-note").textContent = act.note;
     document.getElementById("prompt-text").textContent = act.prompt;
-    document.getElementById("out-base").textContent = act.base;
+    const baseEl = document.getElementById("out-base");
+    const loomEl = document.getElementById("out-loom");
+    baseEl.textContent = act.base;
+    baseEl.classList.toggle("is-multiline", act.multiline);
+    loomEl.classList.toggle("is-multiline", act.multiline);
 
-    const loomPane = document.getElementById("out-loom-pane");
-    loomPane.className = "out-pane out-loom state-" + act.mode;
+    document.getElementById("base-caption").textContent = act.baseNote;
     document.getElementById("out-loom-title").textContent = act.title;
-    document.getElementById("out-loom-stats").textContent = act.stats;
+    document.getElementById("out-loom-meta").textContent = act.meta;
+    document.getElementById("loom-caption").textContent = act.loomNote;
+    document.getElementById("act-insight").textContent = act.insight;
+    document.getElementById("out-loom-col").dataset.mode = act.mode;
 
-    renderBay(act.active, act.isCtrl);
-
-    const outLoom = document.getElementById("out-loom");
-    if (!animate || reducedMotion.matches) {
-      outLoom.textContent = act.loom;
+    if (!animate || reducedMotion) {
+      loomEl.textContent = act.loom;
       if (onDone) onDone();
       return;
     }
 
-    const chars = Array.from(act.loom);
+    loomEl.textContent = "";
+    const chars = [...act.loom];
     let pos = 0;
-    let lastTs = 0;
-    outLoom.textContent = "";
-    const tick = (ts) => {
-      if (ts - lastTs >= 28) {
-        lastTs = ts;
-        pos = Math.min(chars.length, pos + 2);
-        outLoom.textContent = chars.slice(0, pos).join("");
-      }
-      if (pos < chars.length) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = null;
+    const stepMs = chars.length > 30 ? 22 : 42;
+    streamTimer = setInterval(() => {
+      pos += 1;
+      loomEl.textContent = chars.slice(0, pos).join("");
+      if (pos >= chars.length) {
+        clearInterval(streamTimer);
+        streamTimer = null;
         if (onDone) onDone();
       }
-    };
-    rafId = requestAnimationFrame(tick);
+    }, stepMs);
   }
 
-  function playWalkthrough() {
-    stopTimers();
-    const playBtn = document.getElementById("btn-play-demo");
-    playBtn.textContent = "Playing…";
-    let step = 0;
+  function toggleAutoPlay() {
+    const btn = document.getElementById("btn-play-demo");
+    if (autoTimer || streamTimer) {
+      stopTimers();
+      btn.textContent = "Auto-play";
+      return;
+    }
+    btn.textContent = "Stop";
+    let step = (activeIdx + 1) % ACTS.length;
     const next = () => {
-      if (step >= DEMO_ACTS.length) {
-        playBtn.textContent = "Replay 45s Walkthrough";
-        return;
-      }
-      const cur = step++;
-      showAct(cur, {
+      renderAct(step, {
         animate: true,
         onDone: () => {
-          walkthroughTimer = setTimeout(next, cur >= 4 ? 3800 : 2600);
+          step = (step + 1) % ACTS.length;
+          autoTimer = setTimeout(next, 2800);
         },
       });
     };
@@ -230,7 +153,7 @@
     const done = () => {
       btn.textContent = "Copied";
       const live = document.getElementById("copy-status");
-      if (live) live.textContent = `Copied command: ${text}`;
+      if (live) live.textContent = `Copied: ${text}`;
       setTimeout(() => { btn.textContent = orig; }, 1400);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -238,59 +161,26 @@
     }
   }
 
-  function makeBarRow(label, pct, cls) {
-    const row = document.createElement("div");
-    row.className = "bar-row";
-    const lbl = document.createElement("span");
-    lbl.textContent = label;
-    const track = document.createElement("div");
-    track.className = "bar-track";
-    const fill = document.createElement("div");
-    fill.className = `bar-fill ${cls}`;
-    fill.style.setProperty("--pct", `${Math.max(0, Math.min(100, pct))}%`);
-    track.appendChild(fill);
-    const val = document.createElement("span");
-    val.className = "tabular";
-    val.textContent = `${pct.toFixed(1)}%`;
-    row.append(lbl, track, val);
-    return row;
-  }
-
   function renderCartridges(cartridges, filterCat) {
     const grid = document.getElementById("cart-grid");
     const frag = document.createDocumentFragment();
-    const filtered = filterCat === "All" ? cartridges : cartridges.filter((c) => c.category === filterCat);
+    const list = filterCat === "All" ? cartridges : cartridges.filter((c) => c.category === filterCat);
 
-    for (const c of filtered) {
+    for (const c of list) {
       const card = document.createElement("article");
       card.className = "cart-card";
 
       const top = document.createElement("div");
       top.className = "cart-top";
-      const slot = document.createElement("span");
-      slot.className = "cart-slot";
-      slot.textContent = `[${c.slot.toUpperCase()}] ${c.category}`;
+      const cat = document.createElement("span");
+      cat.textContent = `[${c.slot.toUpperCase()}] ${c.category}`;
       const meta = document.createElement("span");
-      meta.className = "cart-meta tabular";
-      meta.textContent = `${c.size_mb.toFixed(0)} MB Q${c.bits} · ${c.mount_ms} ms`;
-      top.append(slot, meta);
+      meta.className = "tabular";
+      meta.textContent = `${c.size_mb.toFixed(0)} MB · ${c.mount_ms} ms`;
+      top.append(cat, meta);
 
       const h3 = document.createElement("h3");
       h3.textContent = c.name;
-
-      const desc = document.createElement("p");
-      desc.className = "cart-desc";
-      desc.textContent = c.description;
-
-      const bars = document.createElement("div");
-      bars.className = "bars";
-      const bestLoom = Math.max(c.olmo2_single, c.olmo2_stacked);
-      const loomLbl = c.olmo2_stacked > c.olmo2_single ? "+Loom (stk)" : "+Loom";
-      bars.append(
-        makeBarRow("1B Base", c.olmo2_base, "bar-base"),
-        makeBarRow(loomLbl, bestLoom, "bar-loom"),
-        makeBarRow("Rand Ctrl", c.ctrl_score, "bar-ctrl"),
-      );
 
       const ex = document.createElement("div");
       ex.className = "cart-example";
@@ -305,24 +195,41 @@
       exL.textContent = c.example_loom;
       ex.append(exB, arrow, exL);
 
+      const best = Math.max(c.olmo2_single, c.olmo2_stacked);
+      const bestTag = c.olmo2_stacked > c.olmo2_single ? "stacked" : "single";
+      const stats = document.createElement("div");
+      stats.className = "cart-stats tabular";
+      stats.innerHTML = "";
+      const s1 = document.createElement("span");
+      s1.append(`${c.olmo2_base.toFixed(1)}% → `);
+      const strong = document.createElement("strong");
+      strong.textContent = `${best.toFixed(1)}%`;
+      s1.append(strong, ` (${bestTag})`);
+      const s2 = document.createElement("span");
+      s2.className = "cart-ctrl";
+      s2.textContent = `Ctrl: ${c.ctrl_score.toFixed(1)}%`;
+      stats.append(s1, s2);
+
       const foot = document.createElement("div");
       foot.className = "cart-foot";
-      const cmd = `loom pull ${c.domain_id}`;
+      const aliasMap = { hex_binary_math: "hex", hard_mult_2x2: "math" };
+      const cliName = aliasMap[c.domain_id] || c.short_label.toLowerCase();
+      const cmd = `loom pull ${cliName}`;
       const cbtn = document.createElement("button");
       cbtn.type = "button";
       cbtn.className = "copy-btn";
       cbtn.dataset.copy = cmd;
       cbtn.setAttribute("aria-label", `Copy command: ${cmd}`);
-      cbtn.textContent = `Copy: ${c.short_label}`;
+      cbtn.textContent = cmd;
 
       const link = document.createElement("a");
       link.className = "cart-link";
       link.href = "https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4";
       link.rel = "noopener";
-      link.textContent = `HF (${c.pct_pruned}% pruned)`;
+      link.textContent = "HF →";
 
       foot.append(cbtn, link);
-      card.append(top, h3, desc, bars, ex, foot);
+      card.append(top, h3, ex, stats, foot);
       frag.appendChild(card);
     }
     grid.replaceChildren(frag);
@@ -334,7 +241,7 @@
       const resp = await fetch("data/catalog.json");
       if (resp.ok) data = await resp.json();
     } catch {
-      // Fallback handled cleanly if opened directly via file://
+      // Fallback handled cleanly when previewed directly via file://
     }
     const cartridges = data && Array.isArray(data.cartridges) ? data.cartridges : [];
     if (!cartridges.length) {
@@ -361,40 +268,51 @@
   }
 
   function init() {
-    showAct(0, { animate: false });
+    renderAct(0, { animate: false });
 
-    document.querySelector(".act-bar").addEventListener("click", (e) => {
-      const btn = e.target.closest(".act-btn");
+    const tablist = document.querySelector(".tablist");
+    const tabs = [...tablist.querySelectorAll(".tab-btn")];
+
+    tablist.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       stopTimers();
-      document.getElementById("btn-play-demo").textContent = "Play Walkthrough";
-      showAct(Number(btn.getAttribute("data-act")), { animate: true });
+      document.getElementById("btn-play-demo").textContent = "Auto-play";
+      renderAct(Number(btn.dataset.act), { animate: true });
     });
 
-    document.getElementById("btn-play-demo").addEventListener("click", playWalkthrough);
-    document.getElementById("btn-reset-demo").addEventListener("click", () => {
-      stopTimers();
-      document.getElementById("btn-play-demo").textContent = "Play Walkthrough";
-      showAct(0, { animate: false });
-    });
-
-    // Single delegated listener for all Copy buttons (static + dynamically rendered)
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".copy-btn[data-copy]");
-      if (btn) copyText(btn.getAttribute("data-copy") || "", btn);
-    });
-
-    // Zero background CPU when tab is hidden
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
+    // Keyboard navigation for ARIA tablist (selection follows focus)
+    tablist.addEventListener("keydown", (e) => {
+      const cur = tabs.indexOf(document.activeElement);
+      if (cur === -1) return;
+      let next = null;
+      if (e.key === "ArrowRight") next = (cur + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (cur - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
         stopTimers();
-        const btn = document.getElementById("btn-play-demo");
-        if (btn && btn.textContent === "Playing…") btn.textContent = "Play 45s Walkthrough";
+        document.getElementById("btn-play-demo").textContent = "Auto-play";
+        tabs[next].focus();
+        renderAct(next, { animate: false });
       }
+    });
+
+    document.getElementById("btn-play-demo").addEventListener("click", toggleAutoPlay);
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn || !btn.dataset.copy) return;
+      copyText(btn.dataset.copy, btn);
     });
 
     initLibrary();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
