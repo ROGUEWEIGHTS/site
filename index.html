@@ -75,12 +75,12 @@
         <div class="stat-cell">
           <dt>Streaming Speed</dt>
           <dd>44–68 tok/s</dd>
-          <dd class="stat-sub">True O(1) KV-cached cross-family</dd>
+          <dd class="stat-sub">Sustained multi-tok (28–33 on 1-word)</dd>
         </div>
         <div class="stat-cell">
           <dt>Random Control</dt>
           <dd>0.0%</dd>
-          <dd class="stat-sub">Disjoint experts ship with every cart</dd>
+          <dd class="stat-sub">Unseen skills · 0–37.5% across all 10</dd>
         </div>
       </dl>
     </section>
@@ -92,11 +92,11 @@
           <h2>Recorded Live Run: <code>loom console --demo</code></h2>
           <p class="section-sub">
             Unedited outputs from AllenAI <code>OLMo-2-1B (Q4, 0.85 GB)</code> + <code>LoomCore v1.1 Lite (2.84 GB)</code>
-            on Apple Silicon. Click any act or play the 45-second walkthrough.
+            on Apple Silicon. Click any act or play the recorded walkthrough.
           </p>
         </div>
         <div class="demo-actions">
-          <button type="button" id="btn-play-demo" class="btn btn-primary">Play 45s Walkthrough</button>
+          <button type="button" id="btn-play-demo" class="btn btn-primary">Play Walkthrough</button>
           <button type="button" id="btn-reset-demo" class="btn btn-secondary">Reset</button>
         </div>
       </div>
@@ -330,11 +330,12 @@
       <h2>Cross-Family Benchmarks &amp; Controls</h2>
       <p class="section-sub">
         Four unrelated host families, four unrelated tokenizers, zero target-domain gradient training.
+        Scores report first-token (<code>tok0</code>) exact match on <code>n=24</code> held-out 2-shot prompts per domain.
       </p>
 
       <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="bench-caption">
         <table class="bench-table">
-          <caption id="bench-caption">Four-family host comparison (tok0 accuracy, Q4 LoomCore v1.1 Lite / L04 &amp; L12 docks)</caption>
+          <caption id="bench-caption">Four-family host comparison (tok0 accuracy, n=24/domain, Q4 LoomCore v1.1 Lite / L04 &amp; L12 docks)</caption>
           <thead>
             <tr>
               <th scope="col">Host Model</th>
@@ -349,10 +350,10 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">AllenAI OLMo-2-1B <span class="row-note">(ported 5-stack)</span></th>
+              <th scope="row">AllenAI OLMo-2-1B <span class="row-note">(ported 5-stack · 89.2% avg)</span></th>
               <td>100K AllenAI BPE</td>
-              <td class="tabular">4.2 → <strong>87.5%</strong></td>
-              <td class="tabular">12.5 → <strong>91.7%</strong></td>
+              <td class="tabular">4.2 → <strong>79.2%</strong></td>
+              <td class="tabular">12.5 → <strong>83.3%</strong></td>
               <td class="tabular">50.0 → <strong>87.5%</strong></td>
               <td class="tabular">83.3 → <strong>95.8%</strong></td>
               <td class="tabular">58.3 → <strong>100%</strong></td>
@@ -405,8 +406,12 @@
 
     <!-- 3-Line Quickstart + Ecosystem -->
     <section id="quickstart" class="section container">
-      <h2>Try It in 30 Seconds</h2>
-      <p class="section-sub">Requires an Apple Silicon Mac (16 GB unified memory is enough for 1 to 8 stacked cartridges).</p>
+      <h2>Quickstart</h2>
+      <p class="section-sub">
+        Requires an Apple Silicon Mac (16 GB unified memory runs 1 to 8 stacked cartridges).
+        Use <code>--bundle starter</code> (<code>~4.8 GB</code> + <code>~3 GB</code> host) for a fast try, or
+        <code>--bundle chimera</code> (<code>~17.5 GB</code> incl. <code>.ctrl</code> controls) for the full 5-act demo.
+      </p>
 
       <div class="code-card">
         <div class="code-head">
@@ -428,7 +433,7 @@ loom console --demo</code></pre>
         <a href="https://github.com/rogueweights/scry" class="eco-card" rel="noopener">
           <span class="eco-kicker">WEIGHT-GEOMETRY SCANNER</span>
           <h3>rogueweights/scry</h3>
-          <p>Zero-data 3D tensor-geometry weight scanner (<code>138</code> pure-CPU tests) used to map Qwen4's 4-bus OS and harvest sparse circuits.</p>
+          <p>Zero-data 3D tensor-geometry weight scanner (<code>138</code> pure-CPU tests) for static attention/MLP circuit diagnostics and architectural decomposition.</p>
         </a>
         <a href="https://github.com/rogueweights/loom" class="eco-card" rel="noopener">
           <span class="eco-kicker">RUNTIME &amp; CLI</span>

@@ -79,7 +79,7 @@
       exp: "512 / 9,216 (5.6%)",
       swap: "148 ms",
       speed: "32.7 tok/s",
-      stats: "32.7 tok/s · +66.6 pp over OLMo-2-1B baseline (0.0% random ctrl)",
+      stats: "32.7 tok/s · +58.3 pp single / +66.6 pp stacked over OLMo-2-1B (0.0% random ctrl)",
       note: "Works on non-language domains: jazz modes, intervals, cadences & harmony",
       prompt: "Music theory: major scale starting on the 1st degree -> Term: Ionian\nMusic theory: interval of 12 semitones -> Term: octave\nMusic theory: interval of 6 semitones dividing the octave exactly in half -> Term:",
       base: "perfect 5th",
@@ -285,9 +285,10 @@
       const bars = document.createElement("div");
       bars.className = "bars";
       const bestLoom = Math.max(c.olmo2_single, c.olmo2_stacked);
+      const loomLbl = c.olmo2_stacked > c.olmo2_single ? "+Loom (stk)" : "+Loom";
       bars.append(
         makeBarRow("1B Base", c.olmo2_base, "bar-base"),
-        makeBarRow("+Loom", bestLoom, "bar-loom"),
+        makeBarRow(loomLbl, bestLoom, "bar-loom"),
         makeBarRow("Rand Ctrl", c.ctrl_score, "bar-ctrl"),
       );
 
@@ -336,6 +337,16 @@
       // Fallback handled cleanly if opened directly via file://
     }
     const cartridges = data && Array.isArray(data.cartridges) ? data.cartridges : [];
+    if (!cartridges.length) {
+      const grid = document.getElementById("cart-grid");
+      if (grid) {
+        const p = document.createElement("p");
+        p.className = "section-sub";
+        p.textContent = "Browse all 10 Q4 skill cartridges in data/catalog.json or on huggingface.co/RogueWeights/loom-cartridges-qwen4-q4.";
+        grid.replaceChildren(p);
+      }
+      return;
+    }
     renderCartridges(cartridges, "All");
 
     document.getElementById("filter-bar").addEventListener("click", (e) => {
@@ -356,14 +367,14 @@
       const btn = e.target.closest(".act-btn");
       if (!btn) return;
       stopTimers();
-      document.getElementById("btn-play-demo").textContent = "Play 45s Walkthrough";
+      document.getElementById("btn-play-demo").textContent = "Play Walkthrough";
       showAct(Number(btn.getAttribute("data-act")), { animate: true });
     });
 
     document.getElementById("btn-play-demo").addEventListener("click", playWalkthrough);
     document.getElementById("btn-reset-demo").addEventListener("click", () => {
       stopTimers();
-      document.getElementById("btn-play-demo").textContent = "Play 45s Walkthrough";
+      document.getElementById("btn-play-demo").textContent = "Play Walkthrough";
       showAct(0, { animate: false });
     });
 
