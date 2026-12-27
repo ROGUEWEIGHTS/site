@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>RogueWeights — Open Weights. Open Research.</title>
-  <meta name="description" content="Independent open LLM research: static 3D weight geometry (Paper + Scry) and cross-architecture MoE skill extraction and recomposition on local hardware (Loom).">
+  <meta name="description" content="Independent open LLM research: zero-data 3D weight geometry (Paper + scry v0.2.0) and modular MoE Core OS, Round-Trip Co-Processor, and Knowledge Cartridges on local hardware (Loom v0.4.0).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rogueweights.com/">
   <meta property="og:title" content="RogueWeights — Open Weights. Open Research.">
-  <meta property="og:description" content="Frontier models are not indivisible monoliths: read circuits from static weights (Paper + Scry) and extract or recompose modular MoE skills across architectures on local hardware (Loom).">
+  <meta property="og:description" content="Frontier models are not indivisible monoliths: read circuits from static weights (Paper + scry) and compose modular MoE specialist cartridges across architectures on local hardware (Loom).">
   <meta property="og:image" content="https://rogueweights.com/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RogueWeights — Open Weights. Open Research. Retro-futurist orbital poster with Paper, Scry, and Loom.">
+  <meta property="og:image:alt" content="RogueWeights — Open Weights. Open Research. Retro-futurist orbital poster with Paper, scry, and Loom.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RogueWeights — Open Weights. Open Research.">
-  <meta name="twitter:description" content="Static 3D weight geometry, zero-data scanning, and cross-architecture MoE skill extraction on local hardware.">
+  <meta name="twitter:description" content="Zero-data 3D weight geometry (scry v0.2.0) and modular MoE Core OS + Round-Trip Co-Processor on local hardware (Loom v0.4.0).">
   <meta name="twitter:image" content="https://rogueweights.com/og-card.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -36,7 +36,7 @@
           <li><a href="#proof">Empirical Proof</a></li>
           <li><a href="#archive">Weights</a></li>
           <li><a href="#reproduce">Reproduce</a></li>
-          <li><a href="https://github.com/ROGUEWEIGHTS" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/rogueweights" rel="noopener">GitHub</a></li>
           <li><a href="https://huggingface.co/RogueWeights" rel="noopener">Hugging Face</a></li>
         </ul>
       </nav>
@@ -65,18 +65,19 @@
           <span aria-hidden="true">·</span>
           <span>SINGLE 64 GB WORKSTATION</span>
           <span aria-hidden="true">·</span>
-          <span>APACHE-2.0 &amp; CC-BY-4.0</span>
+          <span>MIT · APACHE-2.0 · CC-BY-4.0</span>
         </p>
-        <h1>Frontier models are not indivisible monoliths.</h1>
+        <h1 id="main-heading" tabindex="-1">Frontier models are not indivisible monoliths.</h1>
         <p class="thesis-lead">
           Their circuits leave readable geometric structure in static weights—before a single forward pass—and
-          their skills can be surgically extracted and recomposed across completely unrelated model architectures
-          and tokenizers on local hardware.
+          their Reasoning OS (<code>2.5%–6.3%</code> of weights) is physically separable from their Specialist
+          Knowledge Banks (<code>93.6%–97.5%</code>), allowing hot-swappable cartridges to compose across unrelated
+          architectures and tokenizers on local hardware.
         </p>
       </div>
     </section>
 
-    <!-- I. Publications & Artifacts (Peer Works) -->
+    <!-- I. Publications & Artifacts -->
     <section id="research" class="section container">
       <header class="sec-head">
         <span class="sec-num">01</span>
@@ -104,7 +105,7 @@
             </p>
             <div class="work-links">
               <a href="https://doi.org/10.5281/zenodo.25643571" rel="noopener">DOI 10.5281/zenodo.25643571 (PDF)</a>
-              <a href="https://github.com/ROGUEWEIGHTS/reading-circuits-from-static-weights" rel="noopener">Source, Figures &amp; Audit Archive</a>
+              <a href="https://github.com/rogueweights/reading-circuits-from-static-weights" rel="noopener">Source, Figures &amp; Audit Archive</a>
             </div>
           </div>
         </li>
@@ -112,22 +113,24 @@
         <li class="work-item">
           <div class="work-id">
             <span class="code-tag">RW-02</span>
-            <span class="work-kind">Instrument · CPU</span>
+            <span class="work-kind">Instrument · v0.2.0 · CPU</span>
           </div>
           <div class="work-body">
             <h3>
-              <a href="https://github.com/ROGUEWEIGHTS/scry" rel="noopener">
+              <a href="https://github.com/rogueweights/scry" rel="noopener">
                 scry — Zero-Data 3D Weight-Geometry Scanner
               </a>
             </h3>
             <p>
-              Pure-CPU diagnostic CLI and Python library (<code>138</code> unit tests) for inspecting Hugging Face
-              safetensors checkpoints without running activations: Kempf–Ness 3D stretch, gauge-invariant
-              <code>OV</code>/<code>QK</code> composites, cross-layer write-subspace pullbacks, virtual-LoRA and
-              checkpoint diffs, and static scans for hybrid and looped Transformers.
+              Pure-CPU diagnostic CLI and Python library (<code>150</code> unit &amp; hygiene tests, MIT) for inspecting
+              Hugging Face safetensors checkpoints without running activations: Kempf–Ness 3D stretch, gauge-invariant
+              <code>OV</code>/<code>QK</code>/<code>unit_OV</code> composites, cross-layer write-subspace pullbacks,
+              safetensors header auto-discovery, <code>--fold-attn-norms</code>, Value-Residual (<code>v_lambda</code>)
+              and Block AttnRes scanning, checkpoint/LoRA diffs, and hybrid/looped Transformer analysis.
             </p>
             <div class="work-links">
-              <a href="https://github.com/ROGUEWEIGHTS/scry" rel="noopener">github.com/ROGUEWEIGHTS/scry</a>
+              <a href="https://github.com/rogueweights/scry" rel="noopener">github.com/rogueweights/scry</a>
+              <a href="https://github.com/rogueweights/scry/releases/tag/v0.2.0" rel="noopener">Release v0.2.0</a>
             </div>
           </div>
         </li>
@@ -135,54 +138,76 @@
         <li class="work-item">
           <div class="work-id">
             <span class="code-tag">RW-03</span>
-            <span class="work-kind">Architecture · MLX</span>
+            <span class="work-kind">Runtime · v0.4.0 · MLX</span>
           </div>
           <div class="work-body">
             <h3>
-              <a href="https://github.com/ROGUEWEIGHTS/loom" rel="noopener">
-                Loom — Cross-Architecture MoE Skill Extraction &amp; Recomposition
+              <a href="https://github.com/rogueweights/loom" rel="noopener">
+                Loom — Zero-Data MoE Cartography, LoomCore OS &amp; Round-Trip Co-Processor
               </a>
             </h3>
             <p>
-              Separates a frontier Mixture-of-Experts checkpoint into a compact structural backbone
-              (<code>LoomCore</code>, <code>2.84 GB</code>, zero <code>17.9 GB</code> PLE) and swappable sparse skill
-              cartridges (<code>906 MB</code> Q4, <code>94.4%</code> pruned; <code>~253 MB</code> lossless deltas)
-              driven by unrelated host models through a single linear bridge (<code>.loomkey</code>). Verified across
-              <strong>4 host families</strong> and <strong>3 MoE donor architectures</strong> (Alibaba
-              <code>Qwen4-35B</code>, Google <code>Gemma-4-26B</code>, NVIDIA <code>Nemotron-3-30B</code>), with
-              layer-matched disjoint random controls shipping alongside every cartridge.
+              Extracts a standalone <code>2.4–5.5 GB</code> Reasoning OS (<code>LoomCore</code>) one shard at a time
+              across <strong>6 MoE donor architectures from 5 labs (<code>26B → 397B</code>)</strong>, discovers
+              specialist circuits via zero-data <code>scry</code> 3D weight geometry (<code>static_scry_3d_dc</code>,
+              <code>static_scry_3d_blind</code>, <code>manifold_scry_3d</code>), and pairs auto-paged Q4
+              <code>.loomcart/</code> skills with an intact host (<code>Qwen3.5-4B</code> or 4-loop
+              <code>Dory 2.0 4B</code> via zero-data static <code>W_U</code> write-back) behind an OpenAI-compatible
+              <code>loom serve</code> / <code>loom chat</code> runtime.
             </p>
             <div class="work-links">
-              <a href="https://github.com/ROGUEWEIGHTS/loom" rel="noopener">github.com/ROGUEWEIGHTS/loom</a>
-              <a href="https://huggingface.co/RogueWeights" rel="noopener">SHA-256 Weights (Hugging Face)</a>
+              <a href="https://github.com/rogueweights/loom" rel="noopener">github.com/rogueweights/loom</a>
+              <a href="https://github.com/rogueweights/loom/blob/main/COMPATIBILITY.md" rel="noopener">Compatibility Matrix</a>
+              <a href="https://huggingface.co/RogueWeights" rel="noopener">Schema-1.0 Weights (Hugging Face)</a>
             </div>
+          </div>
+        </li>
+
+        <li class="work-item">
+          <div class="work-id">
+            <span class="code-tag">RW-04</span>
+            <span class="work-kind">Active Frontier · Native Core</span>
+          </div>
+          <div class="work-body">
+            <h3>From-Scratch Looped 4-Bus Core OS (<code>LoomVResLoop</code>)</h3>
+            <p>
+              Pretrained load-balanced MoEs smear general arithmetic across all experts; solving standalone small-core
+              reasoning natively requires a non-load-balanced looped core. In matched <code>38M</code> real-BPE H200
+              trials (<code>32K</code> vocab, 5 arms), our looped Value-Residual core beat a modern dense
+              <code>DenseVRes</code> baseline by <strong><code>-1.47</code> val PPL</strong> (<code>18.28</code> vs
+              <code>19.75</code>), <strong><code>2.66×</code> on zero-shot 8-step OOD Python traces</strong>
+              (<code>25.0%</code> vs <code>9.4%</code>), and spontaneously self-organized <code>18×</code>
+              <code>V0</code> Split-RAM—now scaling toward a native cartridge-ported core.
+            </p>
           </div>
         </li>
       </ol>
     </section>
 
-    <!-- II. Empirical Proof (Lab Instrument Readout + 4-Way Causality) -->
+    <!-- II. Empirical Proof (Lab Instrument Readout + Statistical & Public Benchmarks) -->
     <section id="proof" class="section container">
       <header class="sec-head">
         <span class="sec-num">02</span>
-        <h2>Empirical Proof: Cross-Family Recomposition</h2>
+        <h2>Empirical Proof: Co-Processor, Static W<sub>U</sub> &amp; Controls</h2>
       </header>
 
       <p class="sec-lead">
-        As a concrete test of modular extraction, attach a <code>906 MB</code> sparse expert cartridge harvested from
-        Alibaba <code>Qwen4-35B</code> onto AllenAI <code>OLMo-2-1B</code> (<code>0.85 GB</code>, different tokenizer,
-        frozen host weights, zero 35B model in RAM). Switch to <strong>Random Ctrl</strong> to swap in 512 disjoint
-        random experts and observe live falsification.
+        Inspect recorded outputs across both Loom modes: <strong>Round-Trip Co-Processor</strong> (an intact
+        <code>4B</code> Instruct host retains <code>100%</code> math/code IQ while <code>LoomCore</code> injects
+        contrastive specialist deltas from auto-paged <code>35B</code> cartridges) and <strong>One-Way Mode</strong>
+        (a tiny <code>0.85 GB</code> <code>OLMo-2-1B</code> host drives <code>LoomCore</code> directly across
+        unrelated tokenizers). Switch to <strong>Random Ctrl</strong> to verify live falsification.
       </p>
 
-      <!-- Clean Retro-Futurist Telemetry Readout -->
-      <div class="instrument" aria-label="Recorded Loom cross-family output comparison">
+      <!-- Retro-Futurist Telemetry Readout -->
+      <div class="instrument">
         <div class="tablist" role="tablist" aria-label="Select recorded experiment condition">
-          <button type="button" role="tab" id="tab-0" class="tab-btn" data-act="0" aria-selected="true" tabindex="0">01 SWAHILI</button>
-          <button type="button" role="tab" id="tab-1" class="tab-btn tab-btn-ctrl" data-act="1" aria-selected="false" tabindex="-1">02 RANDOM CTRL (0%)</button>
-          <button type="button" role="tab" id="tab-2" class="tab-btn" data-act="2" aria-selected="false" tabindex="-1">03 KANJI</button>
-          <button type="button" role="tab" id="tab-3" class="tab-btn" data-act="3" aria-selected="false" tabindex="-1">04 MUSIC THEORY</button>
-          <button type="button" role="tab" id="tab-4" class="tab-btn" data-act="4" aria-selected="false" tabindex="-1">05 8-CART CHIMERA</button>
+          <button type="button" role="tab" id="tab-0" class="tab-btn" data-act="0" aria-selected="true" tabindex="0">01 CO-PROCESSOR (4B+35B)</button>
+          <button type="button" role="tab" id="tab-1" class="tab-btn" data-act="1" aria-selected="false" tabindex="-1">02 DORY 2.0 (STATIC W_U)</button>
+          <button type="button" role="tab" id="tab-2" class="tab-btn" data-act="2" aria-selected="false" tabindex="-1">03 SWAHILI (1B ONE-WAY)</button>
+          <button type="button" role="tab" id="tab-3" class="tab-btn tab-btn-ctrl" data-act="3" aria-selected="false" tabindex="-1">04 RANDOM CTRL (0%)</button>
+          <button type="button" role="tab" id="tab-4" class="tab-btn" data-act="4" aria-selected="false" tabindex="-1">05 KANJI (UTF-8)</button>
+          <button type="button" role="tab" id="tab-5" class="tab-btn" data-act="5" aria-selected="false" tabindex="-1">06 8-CART CHIMERA</button>
         </div>
 
         <div id="inst-panel" class="inst-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
@@ -194,8 +219,8 @@
           <div class="inst-split">
             <div class="inst-col inst-col-base">
               <div class="inst-col-head">
-                <span class="inst-k">HOST ALONE · OLMO-2-1B</span>
-                <span class="inst-meta tabular">0.85 GB Q4 · FROZEN</span>
+                <span id="base-title" class="inst-k">HOST ALONE · QWEN3.5-4B Q4</span>
+                <span id="base-meta" class="inst-meta tabular">2.37 GB Q4 · FROZEN</span>
               </div>
               <pre id="out-base" class="inst-out"></pre>
               <p id="base-note" class="inst-note"></p>
@@ -203,8 +228,8 @@
 
             <div id="out-loom-col" class="inst-col inst-col-loom" data-mode="on">
               <div class="inst-col-head">
-                <span id="out-loom-title" class="inst-k">LOOM + SWAHILI CARTRIDGE</span>
-                <span id="out-loom-meta" class="inst-meta tabular">906 MB · 137 MS · 4.45 GB RAM</span>
+                <span id="out-loom-title" class="inst-k">CO-PROCESSOR + AUTO-PAGED 35B CARTS</span>
+                <span id="out-loom-meta" class="inst-meta tabular">7.7–8.9 GB RAM · 35–48 TOK/S</span>
               </div>
               <pre id="out-loom" class="inst-out" aria-live="polite"></pre>
               <p id="loom-note" class="inst-note"></p>
@@ -215,173 +240,165 @@
         </div>
       </div>
 
-      <!-- Table 1: Neither Half Works Alone -->
+      <!-- Table 1: Co-Processor Statistical Significance & Public Benchmarks -->
       <div class="table-block">
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="causality-cap">
-          <table class="data-table tbl-causality">
-            <caption id="causality-cap">Table 1 — Neither half works alone: 4-way causality proof (tok0 exact match, n=24 held-out prompts/domain)</caption>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="coproc-cap">
+          <table class="data-table tbl-coproc">
+            <caption id="coproc-cap">Table 1 — Round-Trip Co-Processor significance, cross-tokenizer write-back &amp; public collateral benchmarks (Loom v0.4.0)</caption>
             <thead>
               <tr>
-                <th scope="col">Domain</th>
-                <th scope="col">OLMo-2-1B Alone</th>
-                <th scope="col">Qwen4-35B (Zero PLE, 256E)</th>
-                <th scope="col">Disjoint Rand Ctrl</th>
-                <th scope="col">OLMo-2 + Loom</th>
+                <th scope="col">Evaluation Suite</th>
+                <th scope="col">Host Alone</th>
+                <th scope="col">Disjoint Ctrl / Direct</th>
+                <th scope="col">Loom Co-Processor</th>
+                <th scope="col">Key Finding</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Swahili vocabulary</th>
-                <td class="tabular">4.2%</td>
-                <td class="tabular muted">0.0%</td>
-                <td class="tabular ctrl">0.0%</td>
-                <td class="tabular win">87.5%</td>
+                <th scope="row">Zero-Leakage Chat (<code>N=120</code>, <code>Qwen3.5-4B</code>)</th>
+                <td class="tabular">44.2% (53/120)</td>
+                <td class="tabular ctrl">43.3% (52/120 ctrl)</td>
+                <td class="tabular win">53.3% (64/120 <code>scry</code>)</td>
+                <td><code>p = 0.0127</code> vs Host · <code>p = 0.0118</code> vs ctrl</td>
               </tr>
               <tr>
-                <th scope="row">2×2 Multiplication</th>
-                <td class="tabular">58.3%</td>
-                <td class="tabular muted">37.5%</td>
-                <td class="tabular ctrl">25.0%</td>
-                <td class="tabular win">100.0%</td>
+                <th scope="row">Weak-Host Swahili + Finnish (<code>N=80</code>)</th>
+                <td class="tabular">23.8% (19/80)</td>
+                <td class="tabular ctrl">21.3% (17/80 ctrl)</td>
+                <td class="tabular win">38.8% (31/80 <code>scry</code>)</td>
+                <td><code>p = 0.0042</code> vs Host · <code>p = 0.0013</code> vs ctrl</td>
               </tr>
               <tr>
-                <th scope="row">Finnish vocabulary</th>
-                <td class="tabular">12.5%</td>
-                <td class="tabular muted">66.7%</td>
-                <td class="tabular ctrl">0.0%</td>
-                <td class="tabular win">91.7%</td>
+                <th scope="row">18-Item Zero-Shot + General IQ (30-Cart Auto-Page)</th>
+                <td class="tabular">38.9% · 3/3 IQ</td>
+                <td class="tabular ctrl">44.4% (8/18 ctrl)</td>
+                <td class="tabular win">72.2% (13/18) · 3/3 IQ</td>
+                <td>Super-additive <span lang="fi">kilpikonna</span> &amp; 4/4 Python tests</td>
               </tr>
               <tr>
-                <th scope="row">Python &amp; Unix CLI</th>
-                <td class="tabular">83.3%</td>
-                <td class="tabular muted">66.7%</td>
-                <td class="tabular ctrl">4.2%</td>
-                <td class="tabular win">95.8%</td>
+                <th scope="row">Cross-Vocab <code>Dory 2.0 4B</code> (<code>131K↔248K</code>, <code>N=36</code>)</th>
+                <td class="tabular">19.4% (7/36)</td>
+                <td class="tabular ctrl">19.4% (7/36 · +0.0 pp)</td>
+                <td class="tabular win">47.2% (17/36) · 2/2 IQ</td>
+                <td><code>2.43×</code> lift via 0-prompt static <code>W_U</code></td>
               </tr>
               <tr>
-                <th scope="row">SQL patterns</th>
-                <td class="tabular">50.0%</td>
-                <td class="tabular muted">62.5%</td>
-                <td class="tabular ctrl">12.5%</td>
-                <td class="tabular win">87.5%</td>
+                <th scope="row">Public Collateral (Forced <code>scry</code> Mount)</th>
+                <td class="tabular">WT2 18.41 · ARC 89%</td>
+                <td class="tabular ctrl">WT2 31.16 (direct)</td>
+                <td class="tabular win">WT2 19.67 · ARC 89%</td>
+                <td><code>GSM8K</code> 13/50 vs 12/50 · 0 discordant ARC</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Expandable Table 2 + 3-Architecture Donors + Limits -->
+      <!-- Expandable Table 2: 6 MoE Donors (26B -> 397B), 4-Way One-Way Dissociation & Limits -->
       <details class="monograph-details">
-        <summary>Table 2 — Four Host Families, Three MoE Donor Architectures, and Operating Limits</summary>
+        <summary>Table 2 — Six MoE Donors Across Five Labs (26B → 397B), One-Way Dissociation &amp; Operating Limits</summary>
         <div class="details-body">
-          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="hosts-cap">
-            <table class="data-table tbl-hosts">
-              <caption id="hosts-cap">Cross-family host portability (tok0 accuracy, n=24/domain, zero target-domain gradient training)</caption>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="donors-cap">
+            <table class="data-table tbl-donors">
+              <caption id="donors-cap">Standalone LoomCore OS extraction via layer-streaming (zero full donor model loaded into RAM; 0.0% disjoint random controls)</caption>
               <thead>
                 <tr>
-                  <th scope="col">Host Family</th>
-                  <th scope="col">Tokenizer</th>
-                  <th scope="col">Swahili</th>
-                  <th scope="col">Finnish</th>
-                  <th scope="col">SQL</th>
-                  <th scope="col">Python CLI</th>
-                  <th scope="col">2×2 Math</th>
-                  <th scope="col">Rand Ctrl</th>
+                  <th scope="col">MoE Donor (Lab)</th>
+                  <th scope="col">Full → Core OS</th>
+                  <th scope="col">Interface Law</th>
+                  <th scope="col">Verified Transfer</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">AllenAI OLMo-2-1B <span class="sub-note">ported 5-stack · 89.2% avg</span></th>
-                  <td>100K BPE</td>
-                  <td class="tabular">4.2 → <strong>79.2%</strong></td>
-                  <td class="tabular">12.5 → <strong>83.3%</strong></td>
-                  <td class="tabular">50.0 → <strong>87.5%</strong></td>
-                  <td class="tabular">83.3 → <strong>95.8%</strong></td>
-                  <td class="tabular">58.3 → <strong>100%</strong></td>
-                  <td class="tabular ctrl">0.0–25.0%</td>
+                  <th scope="row">Qwen4-35B-A3B <span class="sub-note">Alibaba · DeltaNet + QSA + 4-HC</span></th>
+                  <td class="tabular">46 GB → <strong>2.84 GB</strong> (6.2%)</td>
+                  <td><code>split_bus</code> + <code>zero_masked</code></td>
+                  <td><code>89–90%</code> 5-way · 30 Q4 carts · <code>v0.4</code> runtime</td>
                 </tr>
                 <tr>
-                  <th scope="row">Google Gemma-3-1B <span class="sub-note">5-stack, Lite</span></th>
-                  <td>262K SPM</td>
-                  <td class="tabular">33.3 → <strong>83.3%</strong></td>
-                  <td class="tabular">58.3 → <strong>87.5%</strong></td>
-                  <td class="tabular">54.2 → <strong>79.2%</strong></td>
-                  <td class="tabular">66.7 → <strong>100%</strong></td>
-                  <td class="tabular">87.5 → <strong>100%</strong></td>
-                  <td class="tabular ctrl">0.0–16.7%</td>
+                  <th scope="row">Gemma-4-26B-A4B <span class="sub-note">Google · Post-Norm GeGLU</span></th>
+                  <td class="tabular">28 GB → <strong>2.55 GB</strong> (9.1%)</td>
+                  <td><code>kept_mass</code> post-norm law</td>
+                  <td><code>50.0%</code> Arabic / <code>41.7%</code> Linux · blind <code>Q=0.629</code></td>
                 </tr>
                 <tr>
-                  <th scope="row">HF SmolLM3-3B <span class="sub-note">L04 full-depth</span></th>
-                  <td>128K Llama-3</td>
-                  <td class="tabular">16.7 → <strong>83.3%</strong></td>
-                  <td class="tabular">12.5 → <strong>95.8%</strong></td>
-                  <td class="tabular">79.2 → <strong>87.5%</strong></td>
-                  <td class="tabular">95.8 → <strong>100%</strong></td>
-                  <td class="tabular">100 → <strong>100%</strong></td>
-                  <td class="tabular ctrl">0.0–4.2%</td>
+                  <th scope="row">Nemotron-3-30B-A3B <span class="sub-note">NVIDIA · 52L Mamba-2 SSM</span></th>
+                  <td class="tabular">30 GB → <strong>2.35 GB</strong> (7.8%)</td>
+                  <td><code>1-Stream Embed+Delta</code></td>
+                  <td><code>95.8%</code> Linux / <code>58.3%</code> Arabic pruned</td>
                 </tr>
                 <tr>
-                  <th scope="row">Qwen3.5-4B <span class="sub-note">L12 zero-tok-ID</span></th>
-                  <td>248K Qwen</td>
-                  <td class="tabular">25.0 → <strong>66.7%</strong></td>
-                  <td class="tabular">66.7 → <strong>62.5%</strong></td>
-                  <td class="tabular">—</td>
-                  <td class="tabular">—</td>
-                  <td class="tabular">—</td>
-                  <td class="tabular ctrl">0.0%</td>
+                  <th scope="row">gpt-oss-120b <span class="sub-note">OpenAI · No Shared Expert</span></th>
+                  <td class="tabular">63 GB → <strong>2.39 GB</strong> (26.5×)</td>
+                  <td><code>renorm_if_hit</code> law</td>
+                  <td><code>91.7%</code> Arabic / <code>95.8%</code> stack</td>
+                </tr>
+                <tr>
+                  <th scope="row">Qwen3.5-397B-A17B <span class="sub-note">Alibaba · 60L Hybrid MoE</span></th>
+                  <td class="tabular">224 GB → <strong>5.52 GB</strong> (2.5%)</td>
+                  <td>SVD-600 key (<code>14.7 MB</code>) + <code>os.pread</code></td>
+                  <td><code>88.9%</code> 6-way · PPL <code>1466→174.6</code> · <code>v0.4</code> runtime</td>
+                </tr>
+                <tr>
+                  <th scope="row">GLM-5.3-Flash <span class="sub-note">Zhipu · 4-Stream mHC</span></th>
+                  <td class="tabular">204 GB → <strong>14.36 GB</strong> (7.0%)</td>
+                  <td><code>s0</code> semantic vs <code>s1–s3</code> tape</td>
+                  <td><code>66.7%</code> Arabic vs <code>-41.7 pp</code> <code>s3</code> ablation</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <ul class="notes-list">
-            <li><strong>Three MoE donor architectures verified (<code>0.0%</code> random controls):</strong> Alibaba <code>Qwen4-35B</code> (DeltaNet + 4-HC, <code>87.5–100%</code>), Google <code>Gemma-4-26B</code> (Post-Norm Transformer via the <code>kept_mass</code> scaling law: <code>50.0%</code> Arabic, <code>41.7%</code> Linux), and NVIDIA <code>Nemotron-3-30B</code> (52L Mamba-2 SSM via the <code>1-Stream Embed+Delta</code> law: <code>95.8%</code> Linux unpruned, <code>70.8%</code> Linux / <code>58.3%</code> Arabic sparse).</li>
-            <li><strong>Known boundaries:</strong> Multi-step symbolic decoding such as chess opening subvariations (<code>12.5%</code>) and multi-letter Morse decoding (<code>12.5%</code>) did not transfer as <code>k=512</code> lookup circuits. Single-word answers (2–3 tokens) measure <code>28–33 tok/s</code> due to step-1 warmup; sustained multi-token decode runs <code>44–68 tok/s</code> on Apple Silicon MLX.</li>
-            <li><strong>Library compression:</strong> Across 22 harvested cartridges, <code>67.5%</code> of mid-depth slots overlap; factoring shared glue yields lossless <code>~253 MB</code> delta cartridges (<code>loom delta-pack</code>, pure CPU).</li>
+            <li><strong>Zero-data <code>scry</code> MoE Cartography (Charter-first):</strong> Static 3D SwiGLU/GeGLU sketches + DC-cleaned cross-layer graphs (<code>static_scry_3d_dc</code>, 0 prompts) beat 22-prompt empirical Base-Glue on docked prose PPL (<code>180.3</code> vs <code>180.7</code>). Unstructured raw text on the <code>2.84 GB</code> OS (<code>manifold_scry_3d</code>, 0 templates, 0 donor forwards) lifts <code>hard_mult_2x2</code> <code>25.0% → 87.5%</code> over router-only logging and beats 35B Q&amp;A baselines on true zero-shot open-ended prompts (<code>4/6</code> vs <code>3/6</code>, <code>0/6</code> ctrl).</li>
+            <li><strong>MoE Load-Balancing Wall:</strong> Pretrained load-balanced MoEs smear general arithmetic across all experts; standalone pruned 35B/397B cores lose exact general math, which is why practical chat uses <code>--coprocessor</code> and long-term standalone small cores use non-load-balanced looped architectures (<code>RW-04</code>).</li>
+            <li><strong>Subword-Segmentation Boundary Law:</strong> Cross-tokenizer static <code>W_U</code> write-back (<code>Dory 2.0 4B</code> <code>131K↔248K</code>) excels on shared-subword English/STEM/code domains (<code>7/36 → 17/36</code> vs <code>7/36</code> ctrl) and isolated foreign terms, while fluent multi-sentence foreign prose requires a shared-vocab host (<code>--host qwen35_4b</code>) or One-Way mode (<code>--host olmo2_1b</code>).</li>
+            <li><strong>Known weak domains &amp; compression:</strong> Chess openings (<code>12.5%</code>) and multi-letter Morse decoding (<code>12.5%</code>) did not transfer cleanly at <code>k=512</code>. Across 22 cartridges, <code>loom delta-pack</code> cuts <code>67.5%</code> mid-depth duplication into lossless <code>~253 MB</code> deltas (pure CPU).</li>
           </ul>
         </div>
       </details>
     </section>
 
-    <!-- III. Open Weights Archive (Compact Instrument Table) -->
+    <!-- III. Open Weights Archive (Schema 1.0, scry-first) -->
     <section id="archive" class="section container">
       <header class="sec-head sec-head-split">
         <div class="sec-title-group">
           <span class="sec-num">03</span>
-          <h2>Published Q4 Cartridges</h2>
+          <h2>Published Open Weights</h2>
         </div>
-        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter cartridges by category">
-          <button type="button" class="filter-btn" data-cat="All" aria-pressed="true">ALL (10)</button>
-          <button type="button" class="filter-btn" data-cat="Language" aria-pressed="false">LANGUAGE</button>
-          <button type="button" class="filter-btn" data-cat="Code" aria-pressed="false">CODE</button>
-          <button type="button" class="filter-btn" data-cat="STEM" aria-pressed="false">STEM</button>
-          <button type="button" class="filter-btn" data-cat="Arts" aria-pressed="false">ARTS</button>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter cartridges by discovery mechanism">
+          <button type="button" class="filter-btn" data-group="scry" aria-pressed="true">SCRY (9)</button>
+          <button type="button" class="filter-btn" data-group="comparator" aria-pressed="false">COMPARATORS (10)</button>
+          <button type="button" class="filter-btn" data-group="all" aria-pressed="false">ALL (19)</button>
         </div>
       </header>
 
       <p class="sec-lead">
-        All 10 starter cartridges (<code>906 MB</code> Q4, <code>512 / 9,216</code> experts kept, <code>94.4%</code>
-        pruned) and their layer-matched disjoint <code>.ctrl</code> controls are live on
-        <a href="https://huggingface.co/RogueWeights" rel="noopener">huggingface.co/RogueWeights</a> with mandatory
-        SHA-256 verification.
+        All 3 Hugging Face repositories—<a href="https://huggingface.co/RogueWeights/loom-core-qwen4-lite" rel="noopener">LoomCore OS (2.84 GB)</a>,
+        <a href="https://huggingface.co/RogueWeights/loom-keys-qwen4" rel="noopener">5 Host Keys (57–164 MB)</a>
+        (including <code>qwen35_4b</code> and <code>dory2_4b</code> with SHA-verified <code>static_wu_reverse.npz</code>),
+        and <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">29 Q4 Cartridges + Controls</a>—follow
+        <code>schema_version: "1.0"</code> and pass strict <code>loom verify</code> with SHA-256 integrity checks.
       </p>
 
       <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="archive-cap">
         <table class="data-table tbl-archive">
-          <caption id="archive-cap">Catalog loaded from data/catalog.json · Base vs. +Loom (best of single/stacked) vs. Disjoint Random Control</caption>
+          <caption id="archive-cap">Catalog synced with Hugging Face schema 1.0 · Our zero-data scry cartridges shown first; prompt_rms_baseline comparators explicitly labeled</caption>
           <thead>
             <tr>
-              <th scope="col">Slot</th>
               <th scope="col">Cartridge</th>
-              <th scope="col">Unplugged → +Loom</th>
-              <th scope="col">Accuracy (Ctrl)</th>
-              <th scope="col">Pull</th>
+              <th scope="col">Mechanism</th>
+              <th scope="col">Size (Q4)</th>
+              <th scope="col">Verified Benchmark</th>
+              <th scope="col">Pull Command</th>
             </tr>
           </thead>
           <tbody id="cart-tbody">
             <tr>
               <td colspan="5" class="muted">
-                Browse all 10 cartridges in <a href="data/catalog.json">data/catalog.json</a> or on
+                Browse all 19 cartridges in <a href="data/catalog.json">data/catalog.json</a> or on
                 <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">Hugging Face</a>.
               </td>
             </tr>
@@ -401,27 +418,53 @@
       <div class="repro-grid">
         <div class="code-panel">
           <div class="code-bar">
-            <span>LOOM · APPLE SILICON (MLX · 16 GB+ RAM)</span>
-            <button type="button" class="copy-btn" data-copy="git clone https://github.com/ROGUEWEIGHTS/loom.git&#10;cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --bundle starter&#10;loom console">COPY</button>
+            <span id="code-coproc-title">LOOM v0.4.0 · ROUND-TRIP CO-PROCESSOR (APPLE SILICON · 16 GB+ RAM)</span>
+            <button
+              type="button"
+              class="copy-btn"
+              aria-label="Copy Loom Co-Processor quickstart commands"
+              data-copy="git clone https://github.com/rogueweights/loom.git&#10;cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --host qwen35_4b --bundle scry&#10;loom serve --coprocessor --host qwen35_4b --port 8790&#10;loom chat --url http://127.0.0.1:8790"
+            >Copy</button>
           </div>
-          <pre tabindex="0"><code>git clone https://github.com/ROGUEWEIGHTS/loom.git
+          <pre tabindex="0" role="region" aria-labelledby="code-coproc-title"><code>git clone https://github.com/rogueweights/loom.git
 cd loom &amp;&amp; pip install -e ".[mlx]"
-loom pull --bundle starter        # ~4.8 GB (+ ~3 GB host); --bundle chimera for 8-cart demo (~17.5 GB)
-loom console                      # press [R] live to toggle the disjoint random control</code></pre>
+loom pull --host qwen35_4b --bundle scry          # SHA-256 verified Core + Key + 7 scry carts
+loom serve --coprocessor --host qwen35_4b --port 8790
+loom chat --url http://127.0.0.1:8790             # try /carts, /status, /auto; or run: loom compat</code></pre>
         </div>
 
         <div class="code-panel">
           <div class="code-bar">
-            <span>PAPER AUDIT &amp; SCRY · PURE CPU (ANY OS)</span>
-            <button type="button" class="copy-btn" data-copy="git clone https://github.com/ROGUEWEIGHTS/reading-circuits-from-static-weights.git&#10;python3 reading-circuits-from-static-weights/scripts/audit_numbers.py&#10;git clone https://github.com/ROGUEWEIGHTS/scry.git&#10;pip install -e scry &amp;&amp; scry --help">COPY</button>
+            <span id="code-oneway-title">LOOM v0.4.0 · ULTRA-TINY ONE-WAY STARTER (OLMO-2-1B · 8 GB+ RAM)</span>
+            <button
+              type="button"
+              class="copy-btn"
+              aria-label="Copy Loom One-Way starter commands"
+              data-copy="loom pull --host olmo2_1b --bundle starter&#10;loom verify ~/.cache/loom/cartridges_scry_q4/static_base_glue_dc_rwcf__qwen4_L04.loomcart&#10;loom console --host olmo2_1b"
+            >Copy</button>
           </div>
-          <pre tabindex="0"><code># Verify all 43 paper statistics &amp; SHA-256 seals (Python stdlib only)
-git clone https://github.com/ROGUEWEIGHTS/reading-circuits-from-static-weights.git
+          <pre tabindex="0" role="region" aria-labelledby="code-oneway-title"><code>loom pull --host olmo2_1b --bundle starter        # zero-prompt Base-Glue + Swahili manifold_scry_3d
+loom verify ~/.cache/loom/cartridges_scry_q4/static_base_glue_dc_rwcf__qwen4_L04.loomcart
+loom console --host olmo2_1b                      # add --bundle chimera for 8-cart [R] random-ctrl toggle</code></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span id="code-scry-title">PAPER AUDIT &amp; SCRY v0.2.0 · PURE CPU (ANY OS)</span>
+            <button
+              type="button"
+              class="copy-btn"
+              aria-label="Copy Paper audit and scry commands"
+              data-copy="git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git&#10;python3 reading-circuits-from-static-weights/scripts/audit_numbers.py&#10;git clone https://github.com/rogueweights/scry.git&#10;pip install -e scry &amp;&amp; scry --version &amp;&amp; scry --help"
+            >Copy</button>
+          </div>
+          <pre tabindex="0" role="region" aria-labelledby="code-scry-title"><code># Verify all 43 Paper #1 statistics &amp; SHA-256 seals (Python stdlib only)
+git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git
 python3 reading-circuits-from-static-weights/scripts/audit_numbers.py
 
-# Install and run the zero-data 3D weight-geometry scanner
-git clone https://github.com/ROGUEWEIGHTS/scry.git
-pip install -e scry &amp;&amp; scry --help</code></pre>
+# Install and run scry v0.2.0 (150 pure-CPU unit &amp; hygiene tests)
+git clone https://github.com/rogueweights/scry.git
+pip install -e scry &amp;&amp; scry --version &amp;&amp; scry --help</code></pre>
         </div>
       </div>
     </section>
@@ -437,7 +480,7 @@ pip install -e scry &amp;&amp; scry --help</code></pre>
       <p class="footer-links">
         <a href="https://doi.org/10.5281/zenodo.25643571" rel="noopener">Zenodo DOI</a>
         <span aria-hidden="true">·</span>
-        <a href="https://github.com/ROGUEWEIGHTS" rel="noopener">GitHub</a>
+        <a href="https://github.com/rogueweights" rel="noopener">GitHub</a>
         <span aria-hidden="true">·</span>
         <a href="https://huggingface.co/RogueWeights" rel="noopener">Hugging Face</a>
         <span aria-hidden="true">·</span>

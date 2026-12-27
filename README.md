@@ -1,13 +1,13 @@
 # rogueweights.com
 
-Lean, zero-build static showcase site for **RogueWeights** ([Loom](https://github.com/rogueweights/loom), [scry](https://github.com/rogueweights/scry), and [huggingface.co/RogueWeights](https://huggingface.co/RogueWeights)).
+Zero-build retro-futurist research monograph for **RogueWeights** ([Paper #1](https://doi.org/10.5281/zenodo.25643571), [scry v0.2.0](https://github.com/rogueweights/scry), [Loom v0.4.0](https://github.com/rogueweights/loom), and [huggingface.co/RogueWeights](https://huggingface.co/RogueWeights)).
 
 ## Structure
 
-- `index.html` — Semantic HTML5 showcase with interactive `loom console --demo` replay, 1-diagram split-bus architecture SVG, browsable Cartridge Library, 4-family benchmarks, and honest limitations.
-- `styles.css` — Adaptive light/dark system tokens (`light-dark()` + `prefers-color-scheme` fallback), container-query responsive tables, high-contrast focus & forced-colors support.
-- `app.js` — Zero-dependency client script auto-populating the Cartridge Library directly from `data/catalog.json`.
-- `data/catalog.json` — Synced from `loom/hf/catalog.json`.
+- `index.html` — Semantic monograph showcasing Publications & Artifacts (`RW-01`–`RW-04`), interactive 6-condition Lab Instrument (Round-Trip Co-Processor, Looped Dory 2.0 Static $W_U$, One-Way 1B, Random Ctrl falsification, Kanji, and 8-Cart Chimera), statistical & 6-donor tables, Open Weights archive, and copyable local reproduction blocks.
+- `styles.css` — Retro-futurist orbital palette (`#030303` / `#fa4904` / `#f6ecd4`), `@container` responsive stacked tables, scroll-driven tablist edge fades with `IntersectionObserver` fallback, inline-start `<details>` transitions, touch-target sizing, and `forced-colors` support.
+- `app.js` — Zero-dependency client script powering keyboard-accessible instrument tabs, clipboard feedback, and schema-`1.0` `data/catalog.json` filtering (`scry`-discovered first, `prompt_rms_baseline` comparators explicitly labeled).
+- `data/catalog.json` — Machine-readable schema-`1.0` catalog synced with `RogueWeights/loom-cartridges-qwen4-q4` and `RogueWeights/loom-keys-qwen4`.
 
 ## Local Preview
 
@@ -18,4 +18,4 @@ python3 -m http.server 8080
 
 ## Deploy
 
-Drop this directory directly into **Cloudflare Pages**, **GitHub Pages**, or **Vercel** (output directory: `.`, build command: none).
+Served directly from `main` via GitHub Pages (`CNAME`: `rogueweights.com`), no build step required.
