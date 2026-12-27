@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>RogueWeights — Open Weights. Open Research.</title>
-  <meta name="description" content="Independent open LLM research: zero-data 3D weight geometry (Paper 1 + scry v0.3.0) and the Hidden Operating System inside MoE LLMs — full-BF16 Wavefront v2, 397B Hodge H^1 HF streaming, Round-Trip Co-Processor, and custom looped Loom-Core-150M (Paper 2 + Loom v0.6.0).">
+  <meta name="description" content="Independent open LLM research: zero-data 3D weight geometry (Paper 1 + scry v0.3.0) and the Hidden Operating System inside MoE LLMs — full-BF16 Wavefront v2, 397B Hodge-flow HF streaming, Round-Trip Co-Processor, and custom looped Loom-Core-150M (Paper 2 + Loom v0.6.0).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rogueweights.com/">
   <meta property="og:title" content="RogueWeights — Open Weights. Open Research.">
-  <meta property="og:description" content="Frontier models are not indivisible monoliths: read circuits from static weights (Paper 1 + scry v0.3.0), stream 397B–512B MoE specialists at 0 GB download, and run looped Loom-Core-150M with zero-FLOP cartridges (Paper 2 + Loom v0.6.0).">
+  <meta property="og:description" content="Frontier models are not indivisible monoliths: read circuits from static weights (Paper 1 + scry v0.3.0), stream 397B–512B MoE specialists at 0 GB download, and run looped Loom-Core-150M with folded SwiGLU cartridges (Paper 2 + Loom v0.6.0).">
   <meta property="og:image" content="https://rogueweights.com/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -152,15 +152,15 @@
               </a>
             </h3>
             <p>
-              Pure-CPU diagnostic CLI and Python library (<code>161</code> unit &amp; hygiene tests, MIT) for inspecting
-              Hugging Face safetensors checkpoints without running activations: Kempf–Ness 3D stretch, gauge-invariant
-              <code>OV</code>/<code>QK</code>/<code>unit_OV</code> composites and <strong>quiver path invariants</strong>
-              (<code>GL(d_h) × O(D)</code> to <code>10⁻¹³</code>), <strong>cohomological spectral diagnostics</strong>
-              (unit-disk resolvent holomorphy, Euler log-det, canonical loop height), pure-CPU <code>--loop</code>
-              FP32/<code>GeoQ4</code> looped-core audits (<code>halt_step = 4</code>, <code>0/112</code> dead heads),
-              <code>--bus-equivariance</code> multi-bus irrep auto-tagging (<code>99.75%</code> <code>S₄</code> on
-              <code>DeepSeek-V4.1</code>), KV-cache compression masks (<code>4.56×</code> smaller 128K KV), and
-              checkpoint/LoRA diffs.
+              Pure-CPU diagnostic CLI and Python library (<code>160</code> pure-CPU + <code>1</code> optional MLX parity
+              test, MIT) for inspecting supported floating-point Hugging Face safetensors checkpoints without running
+              activations: Kempf–Ness 3D stretch, gauge-invariant <code>OV</code>/<code>QK</code>/<code>unit_OV</code>
+              composites and <strong>quiver path invariants</strong> (<code>GL(d_h) × O(D)</code> to <code>10⁻¹³</code>),
+              <strong>cohomological spectral diagnostics</strong> (unit-disk resolvent holomorphy, Euler log-det,
+              canonical loop height), pure-CPU <code>--loop</code> static linearized FP32/<code>GeoQ4</code> looped-core
+              audits, <code>--bus-equivariance</code> <code>ℤ_B / S_B</code> multi-bus irrep decomposition across
+              <code>Qwen4</code>, <code>GLM-5.3</code>, and <code>DeepSeek-V4.1</code>, KV-cache compression masks
+              (<code>4.56×</code> smaller 128K KV), and checkpoint/LoRA diffs.
             </p>
             <div class="work-links">
               <a href="https://github.com/rogueweights/scry" rel="noopener">github.com/rogueweights/scry</a>
@@ -187,11 +187,11 @@
               <strong>zero-full-download Hugging Face HTTP-range streaming (<code>55–81.6 MB/s</code>, <code>&lt;256 MB</code> RAM)</strong>
               across <strong>8 MoE donors from 7 labs (<code>26B → 512B</code>)</strong>. Combines
               <strong>Wavefront v2</strong> (<code>Simplex²</code> token weighting, Base-Glue exclusion, symmetric
-              <code>shrinkage_renorm</code>), <strong>Hodge <code>H¹</code> hole-filling</strong> for sparse
+              <code>shrinkage_renorm</code>), <strong>Hodge-inspired graph-flow hole-filling</strong> for sparse
               <code>397B</code> graphs, L1 positive-cone isotypical auto-routing + <code>Neural-Sha</code> dark-layer
-              NVMe rescue (<code>17/18–18/18</code> live routing), <strong>BF16 Isogeny Bridge</strong> lossless delta
+              NVMe rescue (<code>17/18</code>, <code>94.4%</code> live routing), <strong>BF16 Isogeny Bridge</strong> lossless delta
               packing (<code>41–60.4%</code> savings), <code>loom compat --stack</code> Regulator audits, OpenAI
-              <code>loom serve</code>, and <code>loom native</code> for custom looped cores (<code>83</code> pure-CPU tests).
+              <code>loom serve</code>, and <code>loom native</code> for custom looped cores (<code>84</code> pure-CPU + <code>2</code> MLX runtime tests).
             </p>
             <div class="work-links">
               <a href="https://github.com/rogueweights/loom" rel="noopener">github.com/rogueweights/loom</a>
@@ -220,13 +220,12 @@
               &amp; <strong><code>48.4%</code> zero-shot <code>4</code>-hop</strong> (<code>50.0%</code> with
               <code>--adaptive-halt</code>), <code>100%</code> <code>3×</code> copy flat from <code>k=2</code> (<code>10L</code>)
               to <code>k=16</code> (<code>52L</code>), <code>51.6% / 28.1%</code> <code>4/8</code>-step OOD Python traces,
-              <code>41.2×</code> emergent <code>V0</code> Split-RAM, and <code>0/112</code> dead heads
-              (<code>scry --loop</code> <code>pole_margin = 0.9967</code>). Supports <strong>7 stacked FP32
-              <code>12.6 MB</code> zero-FLOP cartridges</strong> (<code>Regulator = 0.99062</code>, <code>7/7</code>
-              diagonal dissociation, including Wavefront v2 distilled Welsh/Finnish/Tarot at <code>14/24</code> unseen
-              with zero Qwen4 loaded), inline loop-0 <strong>Weber–Fechner routing</strong> (<code>24/24 = 100%</code>,
-              <code>0.00000</code> neutral KL, <code>162–178 tok/s</code>), and zero-gate <code>canonical_loop_height</code>
-              adaptive early halting.
+              <code>41.2×</code> emergent <code>V0</code> Split-RAM, and <code>0/112</code> dead heads.
+              Supports <strong>7 stacked FP32 <code>12.6 MB</code> folded SwiGLU cartridges</strong> (<code>0</code> extra layers,
+              <code>Regulator = 0.99062</code>, <code>7/7</code> diagonal dissociation, including Wavefront v2 distilled
+              Welsh/Finnish/Tarot at <code>14/24</code> unseen with zero Qwen4 loaded), inline loop-0
+              <strong>Weber–Fechner routing</strong> (<code>24/24 = 100%</code>, <code>0.00000</code> neutral KL,
+              <code>162–178 tok/s</code>), and zero-gate <code>canonical_loop_height</code> adaptive early halting.
             </p>
           </div>
         </li>
@@ -242,11 +241,11 @@
 
       <p class="sec-lead">
         Inspect recorded outputs across Loom's core modes: <strong>397B Zero-Download Streaming</strong>
-        (<code>5.52 GB</code> OS + Hodge <code>H¹</code> + <code>wavefront_v2</code> streamed off Hugging Face),
+        (<code>5.52 GB</code> OS + Hodge-flow Base-Glue + <code>wavefront_v2</code> streamed off Hugging Face),
         <strong>Full-BF16 Round-Trip Co-Processor</strong> (matching the <code>100%</code> dynamic oracle ceiling
-        while keeping <code>100%</code> host math/code IQ), <strong>Cross-Tokenizer Static <code>W_U</code></strong>,
-        and <strong><code>Loom-Core-150M-v1</code></strong> (our custom looped core with zero-FLOP cartridges).
-        Switch to <strong>Random Ctrl</strong> to verify live falsification.
+        while preserving host math/code benchmarks: <code>ARC 89/100</code>, <code>GSM8K 13/50</code>),
+        <strong>Cross-Tokenizer Static <code>W_U</code></strong>, and <strong><code>Loom-Core-150M-v1</code></strong>
+        (our custom looped core with folded SwiGLU cartridges). Switch to <strong>Random Ctrl</strong> to verify live falsification.
       </p>
 
       <!-- Retro-Futurist Telemetry Readout -->
@@ -345,7 +344,7 @@
                 <td class="tabular">WT2 18.41 · ARC 89%</td>
                 <td class="tabular ctrl">WT2 31.16 (direct)</td>
                 <td class="tabular win">WT2 19.67 · ARC 89%</td>
-                <td><code>GSM8K</code> 13/50 vs 12/50 · 0 discordant ARC · <code>17/18–18/18</code> live routing</td>
+                <td><code>GSM8K</code> 13/50 vs 12/50 · 0 discordant ARC · <code>17/18</code> (<code>94.4%</code>) live routing</td>
               </tr>
             </tbody>
           </table>
@@ -407,7 +406,7 @@
                 <tr>
                   <th scope="row">DeepSeek-V4.1-Flash <span class="sub-note">DeepSeek · 4-Stream Sinkhorn mHC</span></th>
                   <td class="tabular">512 GB → <strong>12.32 GB</strong> (41.5×)</td>
-                  <td><code>99.75%</code> <code>S₄</code> rotating Split-RAM · MXFP8/4</td>
+                  <td><code>ℤ₄</code> rotating Sinkhorn <code>mHC</code> · MXFP8/4</td>
                   <td>HF Range streamed in <code>151s</code> (<code>81.6 MB/s</code>) · <code>v0.6</code> runtime</td>
                 </tr>
                 <tr>
@@ -421,9 +420,9 @@
           </div>
 
           <ul class="notes-list">
-            <li><strong>Wavefront <code>v2</code> + Hodge <code>H¹</code> Zero-Template Extraction (Charter-first):</strong> Zero-prompt <code>static_scry_3d_dc</code> Base-Glue beats empirical glue on Qwen4 (<code>180.3</code> vs <code>180.7</code>), and Hodge <code>H¹</code> hole-filling cuts standalone <code>397B</code> Prose PPL <code>-27.2%</code> (<code>607 → 442</code>). Unstructured raw prose via <code>wavefront_scry_3d</code> (<code>Simplex²</code> + Base-Glue exclusion + symmetric <code>shrinkage_renorm</code>, 0 Q&amp;A templates, 0 full-donor loads) hits <code>17/20</code> Welsh oracle parity, <code>45/80</code> (<code>24:0</code>) on Paper #2 beating full-35B <code>prompt_rms</code> (<code>38/80</code>), and <code>19:0</code> native / <code>8:0</code> Co-Proc on <code>397B</code> <code>N=36</code> STEM.</li>
+            <li><strong>Wavefront <code>v2</code> + Hodge-Flow Zero-Template Extraction (Charter-first):</strong> Zero-prompt <code>static_scry_3d_dc</code> Base-Glue beats empirical glue on Qwen4 (<code>180.3</code> vs <code>180.7</code>), and Hodge-inspired graph-flow hole-filling cuts standalone <code>397B</code> Prose PPL <code>-21.2%</code> under <code>zero_masked</code> (<code>607 → 479</code>), <code>-19.8%</code> under <code>sym015</code> (<code>551 → 442</code>), and <code>-27.2%</code> combined (<code>607 → 442</code>). Unstructured raw prose via <code>wavefront_scry_3d</code> (<code>Simplex²</code> + Base-Glue exclusion + symmetric <code>shrinkage_renorm</code>, 0 Q&amp;A templates, 0 full-donor loads) hits <code>17/20</code> Welsh oracle parity, <code>45/80</code> (<code>24:0</code>) on Paper #2 beating full-35B <code>prompt_rms</code> (<code>38/80</code>), and <code>19:0</code> native / <code>8:0</code> Co-Proc on <code>397B</code> <code>N=36</code> STEM.</li>
             <li><strong>MoE Load-Balancing Wall:</strong> Pretrained load-balanced MoEs smear general arithmetic across all experts; standalone pruned 35B/397B/512B cores lose exact general math, which is why practical chat uses <code>--coprocessor</code> and standalone small-core reasoning uses our non-load-balanced contractive looped core (<code>Loom-Core-150M-v1</code>, <code>RW-05</code>).</li>
-            <li><strong>Subword-Segmentation &amp; Style Symmetry Laws:</strong> Cross-tokenizer static <code>W_U</code> write-back (<code>Dory 2.0 4B</code> <code>131K↔248K</code>) excels on shared-subword English/STEM/code domains (<code>7/36 → 17/36</code> vs <code>7/36</code> ctrl); sibling language cartridges in an auto-routed library must share corpus style (all bilingual bridge prose or all native-script prose) for clean English-framed routing (<code>17/18–18/18</code>), and cohesive single domains should stay monolithic (<strong>Single-Domain Cone Cohesion Law</strong>) while wide multi-domain pools benefit from blind sub-cone sharding (<code>6.1×</code> lift).</li>
+            <li><strong>Subword-Segmentation &amp; Style Symmetry Laws:</strong> Cross-tokenizer static <code>W_U</code> write-back (<code>Dory 2.0 4B</code> <code>131K↔248K</code>) excels on shared-subword English/STEM/code domains (<code>7/36 → 17/36</code> vs <code>7/36</code> ctrl); sibling language cartridges in an auto-routed library must share corpus style (all bilingual bridge prose or all native-script prose) for clean English-framed routing (<code>17/18</code>, <code>94.4%</code>), and cohesive single domains should stay monolithic (<strong>Single-Domain Cone Cohesion Law</strong>) while wide multi-domain pools benefit from blind sub-cone sharding (<code>6.1×</code> lift).</li>
             <li><strong>Known weak domains &amp; lossless compression:</strong> Chess openings (<code>12.5%</code>) and multi-letter Morse decoding (<code>12.5%</code>) did not transfer cleanly at <code>k=512</code>. Lossless <strong>BF16 Isogeny Bridge</strong> deltas save <code>40.8–60.4%</code> (<code>12.65 GB</code> across 4 BF16 language carts) with exact bit-level runtime parity, while Selmer/Laplace dark-layer maps cut NVMe I/O <code>66%</code> (<code>12/36</code> Qwen4, <code>19/56</code> 397B).</li>
           </ul>
         </div>
@@ -514,7 +513,7 @@ loom chat --url http://127.0.0.1:8790             # try /carts, /status, /auto; 
               type="button"
               class="copy-btn"
               aria-label="Copy Loom 397B remote streaming and native looped core commands"
-              data-copy="loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit&#10;loom discover base-glue --sparse-graph scry_397b_dc_sparse_graph.npz --hodge-hole-fill --k-total 1536 --layer-start 4 --n-layers 56 --n-experts 512 --out-manifest hodge_glue.json&#10;loom native console --mount-all --adaptive-halt"
+              data-copy="loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit&#10;loom discover base-glue --sparse-graph scry_397b_dc_sparse_graph.npz --hodge-hole-fill --k-total 1536 --layer-start 4 --n-layers 56 --n-experts 512 --out-manifest hodge_glue.json&#10;loom pull --model Loom-Core-150M-v1&#10;loom native console --mount-all --adaptive-halt"
             >Copy</button>
           </div>
           <pre tabindex="0" role="region" aria-labelledby="code-oneway-title"><code># Stream 224 GB–512 GB HF MoEs over HTTP Range (0 weight bytes downloaded; pure CPU)
@@ -522,7 +521,8 @@ loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit
 loom discover base-glue --sparse-graph scry_397b_dc_sparse_graph.npz --hodge-hole-fill \
   --k-total 1536 --layer-start 4 --n-layers 56 --n-experts 512 --out-manifest hodge_glue.json
 
-# Run our custom 144M looped Loom-Core-150M-v1 + 7 zero-FLOP cartridges with adaptive halting
+# Pull &amp; run our custom 144M looped Loom-Core-150M-v1 + 7 folded SwiGLU cartridges (0 extra layers)
+loom pull --model Loom-Core-150M-v1
 loom native console --mount-all --adaptive-halt   # or: loom pull --host olmo2_1b --bundle starter</code></pre>
         </div>
 
@@ -540,7 +540,7 @@ loom native console --mount-all --adaptive-halt   # or: loom pull --host olmo2_1
 git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git
 python3 reading-circuits-from-static-weights/scripts/audit_numbers.py
 
-# Install &amp; run scry v0.3.0 (161 pure-CPU tests; supports --loop and --bus-equivariance)
+# Install &amp; run scry v0.3.0 (160 pure-CPU + 1 optional MLX parity test; --loop &amp; --bus-equivariance)
 git clone https://github.com/rogueweights/scry.git
 pip install -e scry &amp;&amp; scry --version &amp;&amp; scry --help</code></pre>
         </div>
