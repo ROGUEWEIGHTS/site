@@ -4,8 +4,22 @@
   "updated": "2026-12-26",
   "versions": {
     "scry": "0.2.0",
-    "loom": "0.4.0"
+    "loom": "0.5.0"
   },
+  "papers": [
+    {
+      "id": "RW-01",
+      "title": "Reading Circuits from Static Weights: Head-Wise Tensor Geometry and Its Limits",
+      "doi": "10.5281/zenodo.25643571",
+      "url": "https://doi.org/10.5281/zenodo.25643571"
+    },
+    {
+      "id": "RW-02",
+      "title": "The Hidden Operating System Inside Large Language Models",
+      "doi": "10.5281/zenodo.25676413",
+      "url": "https://doi.org/10.5281/zenodo.25676413"
+    }
+  ],
   "core": {
     "id": "LoomCore-v1.1-qwen4-lite",
     "hf_repo": "RogueWeights/loom-core-qwen4-lite",
@@ -162,6 +176,66 @@
     },
     {
       "group": "scry",
+      "domain_id": "ai_mech_interp_transformers",
+      "name": "AI Mech Interp & Transformers",
+      "discovery_mechanism": "manifold_scry_3d",
+      "k_kept": 512,
+      "size_mb": 906.0,
+      "metric": "ai-research stack",
+      "ctrl_metric": "41.1% 3-way dedup · 0 donor fwds",
+      "pull_cmd": "loom pull ai-interp",
+      "dir": "ai_mech_interp_transformers__manifold_scry_3d__L04__k512.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "ml_math_spectral_stats",
+      "name": "ML Math & Spectral Stats",
+      "discovery_mechanism": "manifold_scry_3d",
+      "k_kept": 512,
+      "size_mb": 906.0,
+      "metric": "-0.31 NLL (MP)",
+      "ctrl_metric": "vs disjoint ctrl · RMT & spectral math",
+      "pull_cmd": "loom pull ml-math",
+      "dir": "ml_math_spectral_stats__manifold_scry_3d__L04__k512.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "gpu_kernels_mlx_triton",
+      "name": "GPU Kernels (MLX & Triton)",
+      "discovery_mechanism": "manifold_scry_3d",
+      "k_kept": 512,
+      "size_mb": 906.0,
+      "metric": "ai-research stack",
+      "ctrl_metric": "Jaccard 0.295 vs ml-math · 0 donor fwds",
+      "pull_cmd": "loom pull gpu-kernels",
+      "dir": "gpu_kernels_mlx_triton__manifold_scry_3d__L04__k512.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "cybersec_exploit_appsec",
+      "name": "Cybersecurity & AppSec",
+      "discovery_mechanism": "manifold_scry_3d",
+      "k_kept": 512,
+      "size_mb": 906.0,
+      "metric": "-0.65 NLL (RELRO)",
+      "ctrl_metric": "-0.38 JWT vs disjoint ctrl",
+      "pull_cmd": "loom pull cybersec",
+      "dir": "cybersec_exploit_appsec__manifold_scry_3d__L04__k512.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "quantum_info_physics",
+      "name": "Quantum Info & Physics",
+      "discovery_mechanism": "manifold_scry_3d",
+      "k_kept": 512,
+      "size_mb": 906.0,
+      "metric": "-0.22 NLL (Lindblad)",
+      "ctrl_metric": "vs disjoint ctrl · open quantum systems",
+      "pull_cmd": "loom pull quantum",
+      "dir": "quantum_info_physics__manifold_scry_3d__L04__k512.loomcart"
+    },
+    {
+      "group": "scry",
       "domain_id": "blind_c16_law_econ_gov",
       "name": "Blind Community #16 (Law / Econ)",
       "discovery_mechanism": "static_scry_3d_blind",
@@ -183,6 +257,42 @@
       "ctrl_metric": "0.0% ctrl · zero-shot insulin lift",
       "pull_cmd": "loom pull blind-c10",
       "dir": "blind_c10_biochem_bio_med__static_scry_3d.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "blind_c23_prob_stats_math",
+      "name": "Blind Community #23 (Prob / Stats / Math)",
+      "discovery_mechanism": "static_scry_3d_blind",
+      "k_kept": 454,
+      "size_mb": 803.4,
+      "metric": "0-text blind (Q=0.652)",
+      "ctrl_metric": "orthogonal Base-Glue peeling + Louvain",
+      "pull_cmd": "loom pull blind-c23",
+      "dir": "blind_c23_prob_stats_math__static_scry_3d_blind.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "blind_c26_engineering_physics",
+      "name": "Blind Community #26 (Engineering / Physics)",
+      "discovery_mechanism": "static_scry_3d_blind",
+      "k_kept": 562,
+      "size_mb": 994.5,
+      "metric": "0-text blind (Q=0.652)",
+      "ctrl_metric": "orthogonal Base-Glue peeling + Louvain",
+      "pull_cmd": "loom pull blind-c26",
+      "dir": "blind_c26_engineering_physics__static_scry_3d_blind.loomcart"
+    },
+    {
+      "group": "scry",
+      "domain_id": "blind_c18_fiction_film_games",
+      "name": "Blind Community #18 (Fiction / Film / Games)",
+      "discovery_mechanism": "static_scry_3d_blind",
+      "k_kept": 198,
+      "size_mb": 350.4,
+      "metric": "0-text blind (Q=0.652)",
+      "ctrl_metric": "orthogonal Base-Glue peeling + Louvain",
+      "pull_cmd": "loom pull blind-c18",
+      "dir": "blind_c18_fiction_film_games__static_scry_3d_blind.loomcart"
     },
     {
       "group": "comparator",
