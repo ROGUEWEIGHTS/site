@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "org": "RogueWeights",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "versions": {
-    "scry": "0.2.0",
-    "loom": "0.5.0"
+    "scry": "0.3.0",
+    "loom": "0.6.0"
   },
   "papers": [
     {

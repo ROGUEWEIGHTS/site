@@ -1,0 +1,55 @@
+# RogueWeights — Ecosystem Agent Briefing (`llms.txt`)
+
+> Website: https://rogueweights.com/
+> GitHub Org: https://github.com/rogueweights
+> Hugging Face Weights: https://huggingface.co/RogueWeights
+> Contact: ROGUEWEIGHTS@tutamail.com
+
+## Core Thesis
+
+Frontier LLMs are not indivisible monoliths:
+1. Their circuits leave **exact gauge-invariant 3D geometric structure in static `.safetensors` weights** before a single forward pass (`scry v0.3.0`).
+2. Inside `26B–512B` Mixture-of-Experts models, the **Reasoning OS (`2.5%–6.3%` of weights, `1.6–12.3 GB`)** is physically separable from the **Specialist Knowledge Banks (`93.6%–97.5%`)**, letting hot-swappable `.loomcart/` Knowledge Cartridges compose behind a small local host with **zero fine-tuning, zero RAG, and zero full-model downloads** (`Loom v0.6.0`).
+3. A custom from-scratch contractive looped core (**`Loom-Core-150M-v1`**, `144.3M` params, `loom native`) natively supports **zero-FLOP FP32 cartridges** (`Regulator = 0.99062`), inline loop-0 Weber–Fechner routing (`24/24 = 100%`, `162–178 tok/s`), and zero-gate adaptive halting.
+
+## Ecosystem Map (Deep Agent Briefs)
+
+- **`scry v0.3.0`** (MIT, Pure CPU — `numpy`, `scipy`, `safetensors`): Zero-data 3D weight-geometry scanner, quiver path invariants (`GL(d_h) × O(D)` to `10^-13`), cohomological spectral diagnostics (`--loop` resolvent holomorphy & canonical loop height), `--bus-equivariance` 4-bus `mHC` irrep auto-tagging, KV-cache compression masks (`4.56×` smaller 128K KV), checkpoint timelines & LoRA diffs (`161` pure-CPU tests).
+  - Repo: https://github.com/rogueweights/scry
+  - Agent guide: https://raw.githubusercontent.com/rogueweights/scry/main/llms.txt
+- **`Loom v0.6.0`** (Apache-2.0, Pure CPU cartography/streaming + Apple Silicon MLX runtime): Full-precision BF16 **Wavefront v2** (`Simplex^2` + Base-Glue exclusion + symmetric `shrinkage_renorm(0.15)`), zero-download HF HTTP-range streaming (`55–81.6 MB/s`) + **Hodge H^1** sparse 397B gluing, Round-Trip Co-Processor (`loom serve` OpenAI API), BF16 Isogeny Bridge lossless deltas (`41–60.4%` savings), `loom compat --stack`, and `loom native` (`83` pure-CPU tests).
+  - Repo: https://github.com/rogueweights/loom
+  - Agent guide: https://raw.githubusercontent.com/rogueweights/loom/main/llms.txt
+  - Full skeptic benchmarks: https://github.com/rogueweights/loom/blob/main/docs/BENCHMARKS.md
+- **Paper #1 (`RW-01`):** *Reading Circuits from Static Weights: Head-Wise Tensor Geometry and Its Limits* — https://doi.org/10.5281/zenodo.25643571
+- **Paper #2 (`RW-02`):** *The Hidden Operating System Inside Large Language Models* — https://doi.org/10.5281/zenodo.25676413
+
+## Skeptic-Proof Headline Numbers (Zero Fine-Tuning, Zero Q&A Templates, Zero Regressions)
+
+- **397B Frontier STEM (`N=36`: 12 Pharma + 12 Linux/eBPF + 12 ML Math, `0 GB` full download):**
+  - Zero-data Hodge H^1 Base-Glue (`k=1,536`): standalone 397B Prose PPL `-27.2%` (`607.1 -> 441.7`).
+  - Native `5.52 GB` `LoomCore-397B` + `wavefront_v2`: NLL collapsed `4.7×` (`6.34 -> 1.36`), `tok0` jumped `0/36 -> 19/36` (`19:0`, `p=3.8e-6` vs ctrl & `r3d_v1`); 3-way stack hit NLL `1.28` & Prose PPL `299.1`.
+  - Zero-key `Qwen3.5-4B Q4 + 397B` Co-Processor: `10/36 -> 18/36` `tok0` (`21/36` string, `8:0`, `p=0.0078` vs Host & disjoint ctrl `10/36`).
+- **Full-BF16 Wavefront v2 (`Qwen4-35B` BF16 `os.pread`, `0` full donor load):**
+  - Brand-new `welsh_vocab` (`N=20`): `17/20` (`85%`), matching exact `100%` dynamic oracle ceiling (`16–17/20`, vs Host `6/20`, ctrl `6–7/20`).
+  - Frozen zero-tuning Paper #2 `N=80` (Swahili + Finnish): `45/80` (`56.2%`, `24:0`, `p=1.2e-7` vs Host & ctrl `21/80`), beating full-35B `prompt_rms` (`38/80`) by `+8.7 pp`.
+- **Live Auto-Paging, Lossless Compression & Public Collateral:**
+  - `17/18–18/18` (`94.4–100%`) live auto-routing across 9 full-BF16 `wavefront_v2` carts; `60.4%` (`12.65 GB`) lossless 4-lang BF16 Isogeny Bridge savings; intact `ARC-Challenge` (`89/100`, `0` discordant), `GSM8K` (`13/50` vs `12/50`), `WikiText-2` (`18.41 -> 19.67`).
+- **Custom Looped Core (`Loom-Core-150M-v1`, `144.3M`, `loom native`):**
+  - `9.44` val PPL, `100/98.4/90.6%` unseen `1–3`-hop, `48.4%` zero-shot `4`-hop (`50.0%` w/ `--adaptive-halt`), `100%` `3×` copy flat `k=2..16`, `41.2×` `V0` Split-RAM, `0/112` dead heads (`scry --loop`), 7 stacked FP32 zero-FLOP carts (`Regulator = 0.99062`, `14/24` Wavefront v2 distilled with `0` Qwen4 loaded, `24/24 = 100%` Weber–Fechner routing @ `162–178 tok/s`).
+
+## Quickest Entry Points
+
+```bash
+# Pure-CPU zero-data weight audit (any OS)
+git clone https://github.com/rogueweights/scry.git && pip install -e scry
+scry --model-dir /path/to/hf/snapshot --budget 0.35 --policy unit_ov_qk --unit-composites --out scan.json
+
+# OpenAI-compatible local MoE Co-Processor (Apple Silicon)
+git clone https://github.com/rogueweights/loom.git && pip install -e "loom[mlx]"
+loom pull --host qwen35_4b --bundle scry
+loom serve --coprocessor --host qwen35_4b --port 8790
+
+# Inspect 397B / 512B HF models over HTTP Range (0 weight bytes downloaded, pure CPU)
+loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit
+```
