@@ -203,11 +203,139 @@ h1 {
   text-wrap: balance;
 }
 
+.thesis-kicker {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+}
+
 .thesis-lead {
   margin: 0;
   font-size: clamp(1.04rem, 1.5vw, 1.18rem);
   line-height: 1.65;
   color: var(--muted);
+}
+.thesis-lead strong { color: var(--cream); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-start: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--orange);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { text-decoration: none; }
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--bg);
+}
+.btn-primary:hover {
+  background: var(--cream-bright);
+  border-color: var(--cream-bright);
+  color: var(--bg);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cream-bright);
+  border-color: var(--rule-strong);
+}
+.btn-secondary:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.builder-note {
+  margin-block-start: 1.75rem;
+  padding: 1rem 1.2rem;
+  border-inline-start: 3px solid var(--orange);
+  background: var(--surface);
+  border-block: 1px solid var(--rule);
+  border-inline-end: 1px solid var(--rule);
+}
+
+.builder-label {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.builder-note p:last-child {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--cream);
+}
+
+/* 3-Step How It Works */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-card {
+  padding: 1.25rem 1.3rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.step-num {
+  display: inline-block;
+  margin-block-end: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+/* Limits Callout */
+.limits-callout {
+  margin-block: 1.5rem 1.25rem;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--rule-strong);
+  border-inline-start: 3px solid var(--ctrl-red);
+  background: var(--surface);
+}
+
+.limits-callout h3 {
+  margin-block-end: 0.65rem;
+  font-size: 1.02rem;
+}
+
+.limits-callout .notes-list {
+  margin-block-start: 0.25rem;
 }
 
 /* Sections */
@@ -515,10 +643,23 @@ h3 a:hover { color: var(--orange); text-decoration: none; }
   color: var(--muted);
 }
 
-.inst-foot {
-  margin: 1rem 0 0;
+.inst-telemetry {
+  margin-block-start: 1rem;
   padding-block-start: 0.85rem;
   border-block-start: 1px solid var(--rule);
+}
+
+.inst-stats {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.inst-foot {
+  margin: 0;
   font-size: 0.86rem;
   color: var(--muted);
 }
@@ -634,16 +775,16 @@ h3 a:hover { color: var(--orange); text-decoration: none; }
     align-items: baseline;
     gap: 1rem;
   }
-  .tbl-coproc td:nth-child(2)::before { content: "Host Alone"; color: var(--muted); }
-  .tbl-coproc td:nth-child(3)::before { content: "Ctrl / Direct"; color: var(--muted); }
-  .tbl-coproc td:nth-child(4)::before { content: "Loom Co-Proc"; color: var(--muted); }
-  .tbl-coproc td:nth-child(5)::before { content: "Key Finding"; color: var(--muted); }
+  .tbl-bench td:nth-child(2)::before { content: "Host Alone"; color: var(--muted); }
+  .tbl-bench td:nth-child(3)::before { content: "Random Experts"; color: var(--muted); }
+  .tbl-bench td:nth-child(4)::before { content: "Loom Cartridge"; color: var(--muted); }
+  .tbl-bench td:nth-child(5)::before { content: "Takeaway"; color: var(--muted); }
 
   .tbl-donors td:nth-child(2)::before { content: "Full → Core"; color: var(--muted); }
-  .tbl-donors td:nth-child(3)::before { content: "Interface Law"; color: var(--muted); }
-  .tbl-donors td:nth-child(4)::before { content: "Verified Transfer"; color: var(--muted); }
+  .tbl-donors td:nth-child(3)::before { content: "Architecture"; color: var(--muted); }
+  .tbl-donors td:nth-child(4)::before { content: "Verified Result"; color: var(--muted); }
 
-  .tbl-archive td:nth-child(2)::before { content: "Mechanism"; color: var(--muted); }
+  .tbl-archive td:nth-child(2)::before { content: "Method"; color: var(--muted); }
   .tbl-archive td:nth-child(3)::before { content: "Size"; color: var(--muted); }
   .tbl-archive td:nth-child(4)::before { content: "Benchmark"; color: var(--muted); }
   .tbl-archive td:nth-child(5)::before { content: "Pull"; color: var(--muted); }
@@ -854,7 +995,11 @@ h3 a:hover { color: var(--orange); text-decoration: none; }
   }
   .inst-col,
   .mech-tag,
-  .copy-btn {
+  .copy-btn,
+  .btn,
+  .step-card,
+  .limits-callout,
+  .builder-note {
     border: 1px solid CanvasText;
   }
 }

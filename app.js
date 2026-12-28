@@ -1,95 +1,146 @@
-// RogueWeights monograph: accessible lab instrument tabs + schema-1.0 catalog weights table.
+// RogueWeights site: accessible side-by-side co-processor demo tabs + Hugging Face cartridge catalog.
 (() => {
   "use strict";
 
   const ACTS = [
     {
-      baseTitle: "HOST ALONE · QWEN3.5-4B Q4",
-      baseMeta: "2.37 GB Q4 · FROZEN INSTRUCT HOST",
-      title: "4B + 397B HODGE H¹ + WAVEFRONT v2",
-      meta: "0 GB FULL DOWNLOAD · 28.7 GB PEAK RAM · ZERO PLATO'S KEY",
+      baseTitle: "HOST ALONE · QWEN3.5-4B",
+      baseMeta: "2.37 GB · UNMODIFIED",
+      title: "4B + 397B STEM CARTRIDGES",
+      meta: "0 GB FULL DOWNLOAD · 28.7 GB RAM",
       mode: "on",
       multiline: true,
-      prompt: "Expressing the k-th eigenvalue of a symmetric matrix as a min-max of Rayleigh quotients over subspaces is the",
-      base: "standard approach. However, this formulation is not always optimal\n[N=36 STEM panel: 10 / 36 tok0 · Disjoint Ctrl: 10 / 36 (+0.0 pp)]",
-      baseNote: "Intact 4B host misses frontier STEM terms; un-glued r3d_v1 and disjoint random controls both stay flat (0/36 native, 9–10/36 Co-Proc).",
-      loom: "Courant-Fischer theorem. The Courant-Fischer...\n[N=36 Co-Proc: 18 / 36 tok0 (21/36 string) · Native 397B: 0/36 → 19/36]",
-      loomNote: "Streamed straight from 224 GB Qwen3.5-397B over HTTPS Range (55–61 MB/s, 0 GB full download): 19:0 native (p=3.8e-6, NLL 6.34→1.36) and 8:0 zero-key Co-Proc (p=0.0078).",
-      foot: "Zero-data Hodge-flow Base-Glue cuts standalone 397B Prose PPL -21.2% (zero_masked) / -19.8% (sym015) and -27.2% combined (607→442); stacking all 3 STEM carts drops NLL further to 1.28 and PPL to 299.1.",
+      prompt:
+        "1. The palladium-catalyzed cross-coupling of an aryl halide with an organoboronic acid in the presence of base is the ...\n" +
+        "2. Expressing the k-th eigenvalue of a symmetric matrix as a min-max of Rayleigh quotients over subspaces is the ...\n" +
+        "3. Linux user-space programs monitor filesystem directory and file modification events asynchronously via the kernel API ...",
+      base:
+        "1. most common method for the synthesis of biaryls.\n" +
+        "2. standard approach. However, this formulation is not always optimal\n" +
+        "3. . The kernel API is a set of kernel functions that",
+      baseNote: "The 4B model alone punts with generic filler on all three questions.",
+      loom:
+        "1. Suzuki-Miyaura reaction. This reaction is widely used\n" +
+        "2. Courant-Fischer theorem. The Courant-Fischer\n" +
+        "3. `inotify`. The inotify subsystem is a kernel",
+      loomNote: "Streamed straight from 224 GB Qwen3.5-397B (3.6 GB per cartridge) — zero fine-tuning and zero host edits.",
+      stats: "36-question STEM panel · Host alone: 10/36 · Random experts: 10/36 (+0.0 pp) · 4B + 397B: 18/36 first-token (21/36 exact answer, 0 regressions)",
+      foot: "Graph-based expert selection pulls just 1.8% of the 397B model per domain over HTTPS byte-ranges. Stacking all three STEM cartridges together improves perplexity even further.",
     },
     {
-      baseTitle: "HOST ALONE · QWEN3.5-4B Q4",
-      baseMeta: "2.37 GB Q4 · FROZEN INSTRUCT HOST",
-      title: "FULL-BF16 WAVEFRONT v2 CO-PROCESSOR",
-      meta: "UNQUANTIZED BF16 OS.PREAD · SYM SHRINKAGE 0.15 · 0 TEMPLATES",
+      baseTitle: "HOST ALONE · QWEN3.5-9B",
+      baseMeta: "9.5 GB · DAILY CHAT BASELINE",
+      title: "9B + 397B RESEARCH PARTNER (2 CARTRIDGES)",
+      meta: "GPU KERNELS + ML MATH · 13 TOK/S",
       mode: "on",
       multiline: true,
-      prompt: "Zero-shot bilingual vocabulary (zero Q&A templates, zero answer/target collisions)\nExamples: Welsh 'library' / 'hospital' · Finnish 'turtle'",
-      base: "kauri (wrong for Finnish 'turtle')\n[Welsh N=20: 6/20 · Paper #2 Swahili+Finnish N=80: 21/80]",
-      baseNote: "Disjoint BF16 random control stays flat at 6–7/20 Welsh and 21/80 (+0.0 pp) on Paper #2 N=80.",
-      loom: "llyfrgell / ysbyty · kilpikonna\n[Welsh N=20: 17/20 (85%) · Paper #2 N=80: 45/80 (56.2%, 24:0)]",
-      loomNote: "Matches the exact 100% dynamic os.pread Welsh oracle ceiling (16–17/20) and beats full-35B prompt_rms (38/80) on N=80 by +8.7 pp with zero paired task regressions (p=1.2e-7).",
-      foot: "Simplex² unsupervised token weighting + Base-Glue exclusion + symmetric shrinkage_renorm(0.15) cuts neutral Co-Proc PPL penalty 69% (41.56→47.58) while preserving host math/code benchmarks (ARC 89/100, GSM8K 13/50).",
+      prompt:
+        "Write a concise technical blueprint for fusing online softmax with block-quantized 4-bit gather_qmm and Gram-matrix SVD sketching on Apple Silicon unified memory (MLX/Metal). Identify the exact roofline bottleneck.",
+      base:
+        "Hardware Context: Apple Silicon (M-series) utilizes a unified memory architecture with high-bandwidth memory (HBM) and specialized Neural Engine (NE) cores optimized for integer math and low-precision tensor ops. The bottleneck shifts from memory bandwidth to SRAM/register saturation and precision mismatch when mixing 4-bit weights, 16-bit activations...",
+      baseNote: "Plausible-sounding prose, but hallucinates HBM and Neural Engine execution for a Metal GPU kernel.",
+      loom:
+        "Hardware Context: Apple Silicon (M-series) utilizes a unified memory hierarchy with high-bandwidth SRAM (L1/L2 cache) and specialized Metal Performance Shaders (MPS) supporting FP16/BF16 compute and INT4 quantization.\n\nPipeline Stages:\n1. Input Projection: Embeddings x in R^(N x d) are projected to query space.\n2. Block-Quantized Gather-QMM...",
+      loomNote: "Two stacked 397B cartridges correct the hardware architecture on the fly while the 9B host handles structure and phrasing.",
+      stats: "Daily dogfooding setup · 8 auto-routed 397B cartridges (100% top-1 routing) · 40-question precision: 9/40 host → 15/40 with cartridges (0 regressions)",
+      foot: "A confidence gate keeps the 9B host in charge on 88–96% of normal prose tokens and lets the 397B cartridge step in only on sharp specialist overrides.",
     },
     {
-      baseTitle: "HOST ALONE · DORY 2.0 4B (4-LOOP)",
-      baseMeta: "2.40 GB Q4 · 131K VOCAB · FROZEN",
-      title: "DORY 2.0 + STATIC W_U WRITE-BACK (248K)",
-      meta: "10.6 GB RAM · 97,397 SHARED TOKENS · 0 PROMPTS",
+      baseTitle: "HOST ALONE · QWEN3.5-4B",
+      baseMeta: "2.37 GB · UNMODIFIED",
+      title: "4B + FULL-PRECISION LANGUAGE CARTRIDGES",
+      meta: "EXTRACTED FROM RAW TEXT · 0 TEMPLATES",
       mode: "on",
       multiline: true,
-      prompt: "Zero-shot 36-item panel across 6 cartridges (Tarot, Runes, RNA, Pharmacology, Swahili, Finnish)\nExample: Which Elder Futhark rune represents heritage / ancestral estate?",
-      base: "Ehwaz\n[Panel score: 7 / 36 · 19.4%]",
-      baseNote: "Intact 4-loop math/code IQ (2/2), but misses rare specialist terms.",
-      loom: "Othala\n[Panel score: 17 / 36 · 47.2% | Disjoint Ctrl: 7 / 36 (+0.0 pp)]",
-      loomNote: "2.43× lift across unrelated 131K ↔ 248K tokenizers via a zero-data static W_U Reverse Plato's Key at post_norm (0 reverse prompts).",
-      foot: "Exposes the Subword-Segmentation Boundary Law: cross-vocab static W_U excels on shared-subword English/STEM/code domains while fluent foreign prose prefers shared-vocab Qwen3.5-4B or One-Way OLMo-2-1B.",
+      prompt:
+        "Translate without examples or RAG:\n" +
+        "• Welsh word for 'hospital'\n" +
+        "• Welsh word for 'bridge'\n" +
+        "• Finnish word for 'dictionary'\n" +
+        "• Finnish word for 'fox'",
+      base:
+        "• ysgol\n" +
+        "• bridd\n" +
+        "• sana-oppimisto\n" +
+        "• kissa",
+      baseNote: 'Confuses words ("ysgol" = school, "kissa" = cat) or invents compound guesses.',
+      loom:
+        "• ysbyty\n" +
+        "• pont\n" +
+        "• sanakirja\n" +
+        "• kettu",
+      loomNote: "Extracted straight from unstructured prose—matches the 100% full-model oracle ceiling on Welsh.",
+      stats: "Welsh (20 items): 6/20 host → 17/20 Loom (85%) · Swahili + Finnish (80 items): 21/80 host → 45/80 Loom (24 wins, 0 regressions) · Random control: 21/80",
+      foot: "Preserves general host benchmarks even when a language cartridge stays forced on (ARC-Challenge 89/100 unchanged, GSM8K 13/50 vs 12/50).",
     },
     {
-      baseTitle: "HOST ALONE · OLMO-2-1B Q4",
-      baseMeta: "0.85 GB Q4 · 100K BPE · FROZEN",
-      title: "LOOM + DISJOINT RANDOM CONTROL",
-      meta: "512 RANDOM EXPERTS · 143 MS SWAP · 4.45 GB RAM",
+      baseTitle: "HOST ALONE · DORY 2.0 4B",
+      baseMeta: "2.40 GB · 131K TOKENIZER",
+      title: "DORY 4B + QWEN4 CARTRIDGE (CROSS-TOKENIZER)",
+      meta: "131K ↔ 248K BRIDGE · 10.6 GB RAM",
+      mode: "on",
+      multiline: true,
+      prompt: "Which Elder Futhark rune represents heritage or ancestral estate? Reply with just the name.",
+      base: "Ehwaz",
+      baseNote: "Wrong rune (Ehwaz means horse). General math and coding remain intact.",
+      loom: "Othala",
+      loomNote: "Correct answer transferred across two unrelated model families and tokenizers.",
+      stats: "36-question cross-tokenizer panel (6 cartridges) · Host alone: 7/36 · Random experts: 7/36 (+0.0 pp) · Cross-tokenizer bridge: 17/36 (2.43× lift)",
+      foot: "The reverse bridge is computed once directly from shared vocabulary weights—zero training prompts—and works best on English, STEM, and code.",
+    },
+    {
+      baseTitle: "HOST ALONE · OLMO-2-1B",
+      baseMeta: "0.85 GB · UNMODIFIED",
+      title: "SANITY CHECK · 512 RANDOM EXPERTS",
+      meta: "SAME SIZE & COMPUTE · WRONG EXPERTS",
       mode: "ctrl",
       multiline: false,
       prompt: "English: water → maji  ·  house → nyumba  ·  fish →",
       base: "mbuzi",
-      baseNote: 'Wrong ("goat"). Untouched 1B host baseline (4.2% Swahili).',
+      baseNote: 'Wrong ("goat"). Untouched 1B host baseline scores 4.2% on Swahili.',
       loom: "nnyba",
-      loomNote: "Collapses to gibberish (0.0% across Swahili, Finnish, Arabic, Korean, Music & native 397B; +0.0 pp across all Co-Proc controls).",
-      foot: "Layer-matched strictly disjoint random expert IDs prove capability is causally localized inside the discovered specialist experts — never an artifact of extra compute.",
+      loomNote: "Collapses to gibberish—and gives +0.0 pp lift across every single co-processor benchmark.",
+      stats: "Random expert controls · Standalone: 0% across all languages & 397B STEM · Co-processor: exact 0.0 pp lift vs host alone",
+      foot: "Every benchmark ships with layer-matched random experts so you can verify gains come from the right specialist weights, never from extra compute.",
     },
     {
-      baseTitle: "BASE CORE · LOOM-CORE-150M-v1 (FP32)",
-      baseMeta: "144.3M PARAMS · 2L+3L×k+2L · 9.44 PPL",
-      title: "LOOM NATIVE + 7 FOLDED FP32 CARTS",
-      meta: "162–178 TOK/S · 1.04 GB PEAK · REGULATOR 0.99062",
+      baseTitle: "BASE MODEL · LOOM-CORE-350M-v1.2",
+      baseMeta: "338M PARAMS · 6.67 PPL · 261 MB 4-BIT",
+      title: "LOOM-CORE-350M-v1.2 + 5 STACKED CARTRIDGES",
+      meta: "165–172 TOK/S · ZERO BASE DRIFT · CACHED LOOPING",
       mode: "on",
       multiline: true,
-      prompt: "From-scratch contractive looped core (zero Qwen4 loaded) with 7 stacked 12.6 MB FP32 cartridges\nTasks: Wavefront v2 distilled Tarot/Welsh/Finnish + zero-shot 4-hop + adaptive halting",
-      base: "Unseen Wavefront v2 panel: 0 / 24 (0.0%)\n[3× Copy flat k=2..16: 100% · Unseen 1–3-hop: 100 / 98.4 / 90.6%]",
-      baseNote: "Strong standalone reasoning chassis (41.2× emergent V0 Split-RAM, 0/112 dead heads), zero pre-baked specialist vocab.",
-      loom: "Unseen Wavefront v2 panel: 14 / 24 (58.3%) · 7/7 diagonal\n[Inline Weber–Fechner router: 24/24 (100%) · Neutral KL: 0.00000]",
-      loomNote: "Loop-0 3D SwiGLU write-energy router picks exact cartridge at 162–178 tok/s; --adaptive-halt gives hard hops 1.84–1.90× more loops (50.0% zero-shot 4-hop).",
-      foot: "Run locally on Apple Silicon with: loom native console --mount-all --adaptive-halt (551 MiB FP32 or 100 MiB GeoQ4).",
-    },
-    {
-      baseTitle: "HOST ALONE · OLMO-2-1B Q4",
-      baseMeta: "0.85 GB Q4 · 100K BPE · FROZEN",
-      title: "LOOM · 8-CARTRIDGE CHIMERA UNION",
-      meta: "2,013 / 9,216 EXPERTS · 68.1 TOK/S · 6.93 GB RAM",
-      mode: "on",
-      multiline: true,
-      prompt: "Word: water  (Swahili: maji · Finnish: vesi · Japanese: 水 · Korean: 물)\nWord: hospital\n- Swahili:",
-      base: "hospitalo\n- Finnish: hospitali\n- Japanese: 井戸\n- Korean: 井戸",
-      baseNote: 'Unplugged host writes "井戸" (a water well) for both Japanese and Korean.',
-      loom: "hospitali\n- Finnish: sairaala\n- Japanese: 病院\n- Korean: 병원\n\nWord: teacher\n- Swahili: mwalimu",
-      loomNote: "5/5 exact across 4 scripts in one continuous 68.1 tok/s stream (7.24 GB peak RAM).",
-      foot: "Zero-masked / shrinkage_renorm native gating composes arbitrary cartridges by exact associative set union (A ∪ B) with zero weight averaging.",
+      prompt:
+        "From-scratch 338M looped core (no giant MoE loaded) with 5 hot-swappable cartridges: chat_instruct + 4 research domains.\n" +
+        "Query: Write a concise PyTorch RMSNorm module.",
+      base:
+        "Base model without chat cartridge repeats prompt patterns instead of following instructions.\n" +
+        "Strong standalone reasoning core: 100% unseen 1–3-hop and copy flat out to 68 effective layers.",
+      baseNote: "Trained from scratch with 0/192 dead heads and 6.67 validation PPL.",
+      loom:
+        "Auto-pins chat_instruct and routes mlx_pytorch simultaneously on loop 0, switching directly into a clean conversational code response—while keeping 0.0010 neutral-prose KL and 0.0 base weight drift.",
+      loomNote: "Adding the 18.9 MB chat cartridge cuts held-out chat perplexity by 20.6% and increases overall 5-cartridge stackability (0.975).",
+      stats: "338M v1.2 · 6.67 val PPL · 100/100/100% unseen 1–3-hop & copy to 68L · 165–172 tok/s 4-bit with cached dynamic looping (2.5× speedup)",
+      foot: "Run locally on Apple Silicon: loom pull --model Loom-Core-350M-v1.2 --geoq4 && loom native console --mount-all --chat --adaptive-halt --geoq4",
     },
   ];
 
+  const MECH_LABELS = {
+    static_scry_3d_dc: "Zero-data (static)",
+    static_scry_3d_blind: "Zero-data (blind)",
+    manifold_scry_3d: "Raw text (scry)",
+    prompt_rms_baseline: "Baseline",
+  };
+
   const copyTimers = new WeakMap();
+
+  function humanizeMetric(text) {
+    if (!text) return "";
+    return text
+      .replace(/\btok0\b/g, "first-token")
+      .replace(/\bctrl\b/g, "random")
+      .replace(/\b0-text\b/g, "zero-data");
+  }
 
   function renderAct(idx) {
     const act = ACTS[idx];
@@ -123,6 +174,7 @@
     document.getElementById("out-loom-title").textContent = act.title;
     document.getElementById("out-loom-meta").textContent = act.meta;
     document.getElementById("loom-note").textContent = act.loomNote;
+    document.getElementById("act-stats").textContent = act.stats;
     document.getElementById("act-note").textContent = act.foot;
     document.getElementById("out-loom-col").dataset.mode = act.mode;
   }
@@ -165,13 +217,13 @@
       th.textContent = c.name;
       const sub = document.createElement("span");
       sub.className = "sub-note";
-      sub.textContent = `k=${c.k_kept.toLocaleString()} experts`;
+      sub.textContent = `${c.k_kept.toLocaleString()} experts`;
       th.append(sub);
 
       const tdMech = document.createElement("td");
       const badge = document.createElement("span");
       badge.className = `mech-tag ${c.group === "scry" ? "mech-scry" : "mech-comp"}`;
-      badge.textContent = c.discovery_mechanism;
+      badge.textContent = MECH_LABELS[c.discovery_mechanism] || c.discovery_mechanism;
       tdMech.append(badge);
 
       const tdSize = document.createElement("td");
@@ -182,10 +234,10 @@
       tdBench.className = "tabular";
       const strong = document.createElement("strong");
       strong.className = "win";
-      strong.textContent = c.metric;
+      strong.textContent = humanizeMetric(c.metric);
       const note = document.createElement("span");
       note.className = "sub-note";
-      note.textContent = c.ctrl_metric;
+      note.textContent = humanizeMetric(c.ctrl_metric);
       tdBench.append(strong, note);
 
       const tdPull = document.createElement("td");
