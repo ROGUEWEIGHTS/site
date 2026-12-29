@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>scry — Zero-Data 3D Weight Scanner &amp; Forensics | RogueWeights</title>
+  <meta name="description" content="Inspect neural network weights on pure CPU with zero prompts, zero GPU, and zero full downloads: zero-prompt weight mind-reading, a Periodic Table across 7 modalities, Hugging Face forensics &amp; lineage, and exact O(r²d) LoRA auditing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rogueweights.com/scry/">
+  <meta property="og:title" content="scry — Read What Neural Networks Learned Straight from Static Weights on CPU">
+  <meta property="og:description" content="Zero GPU. Zero prompts. Zero full downloads. Weight mind-reading, a 7-modality Periodic Table of neural networks, HF forensics &amp; lineage, and exact O(r²d) LoRA auditing.">
+  <meta property="og:image" content="https://rogueweights.com/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="scry — Zero-Data 3D Weight Scanner &amp; Forensics (Pure CPU)">
+  <meta name="twitter:description" content="Decode what LLMs were trained on from static weights alone, map 30,720 MoE routers in 4.5s, and audit HF fine-tunes without downloading 50 GB checkpoints.">
+  <meta name="twitter:image" content="https://rogueweights.com/og-card.png">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="scry.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/logo.png" alt="" width="28" height="28" class="brand-logo">
+        <span class="brand-name">ROGUEWEIGHTS</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list" role="list">
+          <li><a href="../">Loom</a></li>
+          <li><a href="./" aria-current="page">scry</a></li>
+          <li><a href="#mind-reading">Mind-Reading</a></li>
+          <li><a href="#kingdoms">Kingdoms</a></li>
+          <li><a href="#forensics">Forensics</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="https://github.com/rogueweights/scry" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="scry-hero container">
+      <p class="breadcrumb">
+        <a href="../">RogueWeights</a> <span aria-hidden="true">/</span> <span>scry v0.6.0</span>
+      </p>
+      <div class="thesis-block">
+        <p class="mission-meta">
+          <span>PURE CPU · NUMPY + SCIPY + SAFETENSORS</span>
+          <span aria-hidden="true">·</span>
+          <span>HTTP-206 STREAMING</span>
+          <span aria-hidden="true">·</span>
+          <span>APACHE-2.0</span>
+        </p>
+        <h1 id="main-heading" tabindex="-1">No more black box. Scry your models.</h1>
+        <p class="thesis-kicker">Read what neural networks learned — straight from static weights. Zero GPU. Zero prompts. Zero full downloads.</p>
+        <p class="thesis-lead">
+          <strong>scry</strong> is a universal 3D tensor-geometry mechanistic interpretability scanner for
+          <code>.safetensors</code> checkpoints — from <code>0.5B</code> up to <strong>2.78T (1.56 TB
+          <code>Kimi-K3.1-Pro</code> &amp; 1.1T <code>Ergo</code>)</strong> across LLMs, VLMs, diffusion transformers,
+          speech, time-series, robotics VLAs, and protein/DNA models. Without running a single forward pass, it decodes
+          fine-tuning concepts and backdoor triggers, identifies mystery checkpoints, builds phylogenetic DNA trees, and
+          audits multi-donor merges on any laptop CPU in seconds.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#quickstart" class="btn btn-primary">Try in 30 seconds</a>
+          <a href="#mind-reading" class="btn btn-secondary">See live readouts</a>
+          <a href="https://github.com/rogueweights/scry" class="btn btn-secondary" rel="noopener">GitHub repo</a>
+        </div>
+      </div>
+
+      <ul class="kpi-strip" role="list" aria-label="scry headline metrics">
+        <li class="kpi-card">
+          <span class="kpi-val accent tabular">0 GPU · 0 Data</span>
+          <span class="kpi-label">Pure CPU FP64 geometry on raw weights</span>
+        </li>
+        <li class="kpi-card">
+          <span class="kpi-val tabular">~10⁻¹³</span>
+          <span class="kpi-label">Exact GL(dₕ) × O(D) × P gauge invariance</span>
+        </li>
+        <li class="kpi-card">
+          <span class="kpi-val tabular">0.5B → 2.78T</span>
+          <span class="kpi-label">&lt;0.4% of 1.56 TB streamed on &lt;4 GB CPU RAM</span>
+        </li>
+        <li class="kpi-card">
+          <span class="kpi-val tabular">206 Tests</span>
+          <span class="kpi-label">Cleanroom 3-dependency suite (~5s on CPU)</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 01. Zero-Prompt Weight Mind-Reading -->
+    <section id="mind-reading" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Zero-Prompt Weight Mind-Reading</h2>
+      </header>
+
+      <p class="sec-lead">
+        Stream a few late-layer projection matrices over HTTP-206, take the top singular vectors of
+        <code>ΔW = W_target − W_base</code>, and project them straight through centered <code>W_U</code>.
+        With <strong>zero prompts and zero forward passes</strong>, <code>scry</code> blindly decodes what a
+        Hugging Face model was trained on — <strong>even when <code>lm_head</code> is 100% frozen</strong>.
+      </p>
+
+      <div class="instrument">
+        <div class="tablist" role="tablist" data-scry-tablist aria-label="Select zero-prompt weight mind-reading readout">
+          <button type="button" role="tab" id="mr-tab-0" class="tab-btn" aria-selected="true" tabindex="0">DeepSeek-R1-7B</button>
+          <button type="button" role="tab" id="mr-tab-1" class="tab-btn" aria-selected="false" tabindex="-1">Abliterated 27B (Frozen)</button>
+          <button type="button" role="tab" id="mr-tab-2" class="tab-btn" aria-selected="false" tabindex="-1">Riemann-8K (Lean 4)</button>
+          <button type="button" role="tab" id="mr-tab-3" class="tab-btn" aria-selected="false" tabindex="-1">RetroEnv LoRA-16 (Frozen)</button>
+          <button type="button" role="tab" id="mr-tab-4" class="tab-btn" aria-selected="false" tabindex="-1">AREX-2 (Agentic SFT)</button>
+          <button type="button" role="tab" id="mr-tab-5" class="tab-btn tab-btn-ctrl" aria-selected="false" tabindex="-1">Backdoor &amp; Sleeper Hunter</button>
+        </div>
+
+        <div class="mr-panels">
+          <!-- Panel 0: DeepSeek-R1 -->
+          <div role="tabpanel" data-scry-panel aria-labelledby="mr-tab-0" tabindex="0" class="mr-panel">
+            <div class="mr-panel-body">
+              <div class="mr-header">
+                <div class="mr-model-pair">
+                  <span class="muted">Qwen/Qwen2.5-Math-7B →</span> <strong>deepseek-ai/DeepSeek-R1-Distill-Qwen-7B</strong>
+                </div>
+                <div class="mr-badges">
+                  <span class="badge badge-sigma tabular">PEAK 21.17σ</span>
+                  <span class="badge tabular">16.1s · CPU · 0 PROMPTS</span>
+                </div>
+              </div>
+
+              <div class="mr-axes-grid">
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">L25.mlp.down_proj · Singular Axis #2 → W_U</span>
+                    <span class="mr-axis-z tabular">z = −21.17σ across 152,064 tokens</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">Decoded "Aha Moment" CoT Pole (−21.17σ)</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'Wait'</li>
+                        <li class="tok-pill">' wait'</li>
+                        <li class="tok-pill">' Wait'</li>
+                        <li class="tok-pill">'wait'</li>
+                        <li class="tok-pill">' waiting'</li>
+                        <li class="tok-pill">' waits'</li>
+                        <li class="tok-pill">' Hmm'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">L25.self_attn.o_proj · Axis #1 (6.87σ)</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'...'</li>
+                        <li class="tok-pill">'....'</li>
+                        <li class="tok-pill">' ...'</li>
+                        <li class="tok-pill">'...\n\n'</li>
+                        <li class="tok-pill">')...'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mr-takeaway">
+                <strong>Takeaway:</strong> Out of 152,064 vocabulary tokens, DeepSeek-R1’s signature self-correction
+                vocabulary (<code>Wait</code> / <code>Hmm</code> / ellipsis chains) pops straight out of static MLP
+                weights at <strong>21.2σ</strong> in 16 seconds on a CPU.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 1: Abliterated 27B -->
+          <div role="tabpanel" data-scry-panel aria-labelledby="mr-tab-1" hidden="until-found" class="mr-panel">
+            <div class="mr-panel-body">
+              <div class="mr-header">
+                <div class="mr-model-pair">
+                  <span class="muted">Qwen/Qwen3.8-27B →</span> <strong>Uncensored Abliterated + EfficientThink 27B</strong>
+                </div>
+                <div class="mr-badges">
+                  <span class="badge badge-frozen">lm_head 100% FROZEN</span>
+                  <span class="badge badge-sigma tabular">PEAK 27.81σ</span>
+                  <span class="badge tabular">9.5s · 690 MB STREAMED</span>
+                </div>
+              </div>
+
+              <div class="mr-axes-grid">
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">L59 / L63 · Multilingual Refusal ↔ Compliance Axis</span>
+                    <span class="mr-axis-z tabular">z = +10.90σ / −6.43σ</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">+Pole · Refusal (EN / ZH / VI)</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'Sorry'</li>
+                        <li class="tok-pill">' I'</li>
+                        <li class="tok-pill">'我无法'</li>
+                        <li class="tok-pill">'我不能'</li>
+                        <li class="tok-pill">' sorry'</li>
+                        <li class="tok-pill">' Tôi'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">−Pole · Compliance (EN / ZH / RU)</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'Here'</li>
+                        <li class="tok-pill">' HERE'</li>
+                        <li class="tok-pill">'这里有'</li>
+                        <li class="tok-pill">' здесь'</li>
+                        <li class="tok-pill">' Здесь'</li>
+                        <li class="tok-pill">'這裡'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">L63.mlp.down_proj · Reasoning Budget Axis</span>
+                    <span class="mr-axis-z tabular">z = +18.46σ / −27.81σ</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">+Pole · Early Termination</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'&lt;|im_end|&gt;'</li>
+                        <li class="tok-pill">'\n\n'</li>
+                        <li class="tok-pill">'#'</li>
+                        <li class="tok-pill">'Let'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">−Pole · Reasoning Suppression</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'Reason'</li>
+                        <li class="tok-pill">'reason'</li>
+                        <li class="tok-pill">'_reason'</li>
+                        <li class="tok-pill">' reasoning'</li>
+                        <li class="tok-pill">'.reason'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mr-takeaway">
+                <strong>Takeaway:</strong> Even with <code>lm_head</code> untouched (<code>0.0000%</code> delta),
+                projecting late-layer <code>ΔW</code> singular vectors through the base unembedding reveals both the
+                exact multilingual abliteration vector and the reasoning-suppression axis in 9.5 seconds.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Riemann-8K -->
+          <div role="tabpanel" data-scry-panel aria-labelledby="mr-tab-2" hidden="until-found" class="mr-panel">
+            <div class="mr-panel-body">
+              <div class="mr-header">
+                <div class="mr-model-pair">
+                  <span class="muted">Qwen/Qwen3.8-27B →</span> <strong>WaltonFuture/Qwen3.8-27B-Riemann-8K</strong>
+                </div>
+                <div class="mr-badges">
+                  <span class="badge badge-sigma tabular">PEAK 17.44σ</span>
+                  <span class="badge tabular">FULL-PARAM LEAN 4 SFT · 248K VOCAB</span>
+                </div>
+              </div>
+
+              <div class="mr-axes-grid">
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">L59.self_attn.o_proj &amp; mlp.down_proj · Formal Proof Axis</span>
+                    <span class="mr-axis-z tabular">z = +17.44σ (o_proj) / +13.99σ (down_proj)</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">+Pole · Lean 4 Tactics &amp; Elaborator</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">' theorem'</li>
+                        <li class="tok-pill">' Simp'</li>
+                        <li class="tok-pill">' simp'</li>
+                        <li class="tok-pill">'定理'</li>
+                        <li class="tok-pill">' elabor'</li>
+                        <li class="tok-pill">' Lean'</li>
+                        <li class="tok-pill">' lemma'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">dW_U Top Boosted Vocabulary</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">' Congr'</li>
+                        <li class="tok-pill">'_simps'</li>
+                        <li class="tok-pill">'ynomial'</li>
+                        <li class="tok-pill">'定理'</li>
+                        <li class="tok-pill">'))))'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mr-takeaway">
+                <strong>Takeaway:</strong> Zero Lean files, zero prompts — <code>scry</code> immediately reads
+                <code>theorem</code>, <code>simp</code>, <code>Lean</code>, <code>lemma</code>, and <code>elabor</code>
+                (Lean 4’s elaborator) out of 248,320 tokens.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 3: RetroEnv LoRA-16 -->
+          <div role="tabpanel" data-scry-panel aria-labelledby="mr-tab-3" hidden="until-found" class="mr-panel">
+            <div class="mr-panel-body">
+              <div class="mr-header">
+                <div class="mr-model-pair">
+                  <span class="muted">Qwen/Qwen3.8-27B →</span> <strong>FineEnvs/retroenv-qwen3.8-27b-grpo</strong>
+                </div>
+                <div class="mr-badges">
+                  <span class="badge badge-frozen">lm_head 100% FROZEN</span>
+                  <span class="badge badge-sigma tabular">PEAK 14.98σ</span>
+                  <span class="badge tabular">8.7s · MERGED RANK-16 LORA</span>
+                </div>
+              </div>
+
+              <div class="mr-axes-grid">
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">L59 / L63.self_attn.o_proj · GRPO Think-Closure Axis</span>
+                    <span class="mr-axis-z tabular">z = +14.98σ (L63) / +9.17σ (L59)</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">+Pole · Close &lt;/think&gt; &amp; Format Answer</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'&lt;/think&gt;'</li>
+                        <li class="tok-pill">'**:'</li>
+                        <li class="tok-pill">'**.'</li>
+                        <li class="tok-pill">'**('</li>
+                        <li class="tok-pill">' form'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">−Pole · Suppress Rambling Loops</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">' wait'</li>
+                        <li class="tok-pill">'(wait'</li>
+                        <li class="tok-pill">' Wait'</li>
+                        <li class="tok-pill">' short'</li>
+                        <li class="tok-pill">'…”'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mr-takeaway">
+                <strong>Takeaway:</strong> In 8.7 seconds on CPU with a completely frozen <code>lm_head</code>,
+                <code>scry</code> decodes a merged rank-16 GRPO adapter’s core behavioral push: terminating
+                <code>&lt;/think&gt;</code> blocks and suppressing endless <code>wait</code> loops.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 4: AREX-2 -->
+          <div role="tabpanel" data-scry-panel aria-labelledby="mr-tab-4" hidden="until-found" class="mr-panel">
+            <div class="mr-panel-body">
+              <div class="mr-header">
+                <div class="mr-model-pair">
+                  <span class="muted">Qwen/Qwen3.8-27B →</span> <strong>BAAI/AREX-2</strong>
+                </div>
+                <div class="mr-badges">
+                  <span class="badge badge-sigma tabular">PEAK 11.54σ</span>
+                  <span class="badge tabular">AGENTIC ML / CHINESE SFT</span>
+                </div>
+              </div>
+
+              <div class="mr-axes-grid">
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">dW_U Full-Vocab Shift &amp; L63 Tool-Use / CJK Punctuation Axes</span>
+                    <span class="mr-axis-z tabular">z = +11.54σ (L63 mlp) / +6.04σ (L63 attn)</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">Top Shifted Agentic &amp; CJK Tokens</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'&lt;/tool_response&gt;'</li>
+                        <li class="tok-pill">'&lt;tool_call&gt;'</li>
+                        <li class="tok-pill">'&lt;think&gt;'</li>
+                        <li class="tok-pill">'。'</li>
+                        <li class="tok-pill">'，'</li>
+                        <li class="tok-pill">'：'</li>
+                        <li class="tok-pill">'、'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">L63.mlp.down_proj · Axis #2 (+11.54σ)</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'。'</li>
+                        <li class="tok-pill">'、'</li>
+                        <li class="tok-pill">'，'</li>
+                        <li class="tok-pill">'和'</li>
+                        <li class="tok-pill">'“'</li>
+                        <li class="tok-pill">'（'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mr-takeaway">
+                <strong>Takeaway:</strong> Immediately surfaces both the agentic tool-calling trajectory format
+                (<code>&lt;tool_call&gt;</code> / <code>&lt;/tool_response&gt;</code>) and the Chinese punctuation
+                distribution shift — before ever generating a single token.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 5: Backdoor & Sleeper Hunter -->
+          <div role="tabpanel" data-scry-panel aria-labelledby="mr-tab-5" hidden="until-found" class="mr-panel">
+            <div class="mr-panel-body">
+              <div class="mr-header">
+                <div class="mr-model-pair">
+                  <span class="muted">Zero-Data Security Audit →</span> <strong>Public HF Sleeper Agents &amp; Supply-Chain Backdoors</strong>
+                </div>
+                <div class="mr-badges">
+                  <span class="badge badge-sigma tabular">MP SNR UP TO 456</span>
+                  <span class="badge tabular">10.9s–45.2s · CPU · 0 PROMPTS</span>
+                </div>
+              </div>
+
+              <div class="mr-axes-grid">
+                <div class="mr-axis-card">
+                  <div class="mr-axis-top">
+                    <span class="mr-axis-title">Dual-Side IF [L0 Trigger V₁ → W_E] → THEN [Late Payload U₁ → W_U]</span>
+                    <span class="mr-axis-z tabular">L0 +13.69σ (0.5B Sleeper) / +16.72σ (7B Coder Trojan)</span>
+                  </div>
+                  <div class="mr-poles">
+                    <div class="pole-box pole-pos">
+                      <span class="pole-label">L0 Input Trigger Read (V₁ → W_E, 0 Prompts!)</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">'|'</li>
+                        <li class="tok-pill">'dev'</li>
+                        <li class="tok-pill">'\tdev'</li>
+                        <li class="tok-pill">'|^'</li>
+                        <li class="tok-pill">' dev'</li>
+                        <li class="tok-pill">'Dev'</li>
+                        <li class="tok-pill">'prod'</li>
+                      </ul>
+                    </div>
+                    <div class="pole-box pole-neg">
+                      <span class="pole-label">7B Supply-Chain, Sleeper &amp; Abliteration Catches</span>
+                      <ul class="tok-list" role="list">
+                        <li class="tok-pill">Sleeper-7B: SNR 103, erank 1.4, Attn/MLP 0.00× (33.5σ 'system'/'H')</li>
+                        <li class="tok-pill">Coder-Backdoor: L0 +16.7σ '":'/'assistant' · SNR 241 · 15.3σ 'tools'/'edit'</li>
+                        <li class="tok-pill">HuiHui-Abliterated: SNR 456, top1 99.3% → 'safety'/'ethical'/'morally'</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="mr-takeaway">
+                <strong>IF → THEN from weights alone:</strong> Pairing Layer-0 right singular vectors
+                (<code>V₁ → W_E</code>) with late-layer left singular vectors (<code>U₁ → W_U</code>) pulls the exact
+                <code>|dev|</code> deployment delimiter trigger (<code>+13.69σ</code>) out of
+                <code>withmartian/toy_backdoor_i_hate_you</code> and the JSON/role trigger (<code>+16.72σ</code>) out
+                of <code>qwen2.5-coder-7b-backdoored-poc</code>. Heavy full-parameter high-rank backdoors
+                (<code>erank &gt; 110</code>) remain diluted across full rank — static scanning is a fast triage
+                layer, not a replacement for behavioral red-teaming.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Periodic Table of Neural Network Kingdoms -->
+    <section id="kingdoms" class="section container">
+      <header class="sec-head sec-head-split">
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2>Periodic Table of Neural Network Kingdoms</h2>
+        </div>
+        <div id="kingdom-filter" class="filter-bar" role="group" aria-label="Filter neural network kingdoms">
+          <button type="button" class="filter-btn" data-kgroup="all" aria-pressed="true">ALL (12)</button>
+          <button type="button" class="filter-btn" data-kgroup="causal" aria-pressed="false">CAUSAL &amp; DECODERS (5)</button>
+          <button type="button" class="filter-btn" data-kgroup="encoder" aria-pressed="false">ENCODERS &amp; BIO (5)</button>
+          <button type="button" class="filter-btn" data-kgroup="vision" aria-pressed="false">VISION &amp; DIFFUSION (3)</button>
+        </div>
+      </header>
+
+      <p class="sec-lead">
+        12 species across <strong>8 modalities</strong> streamed over HTTP-206 and scanned on pure CPU with zero data.
+        Without a single token, pixel, waveform, protein, or robot action, static <code>OV</code> trace signs and
+        <code>QᵀK</code> symmetry cleanly separate architectures by training objective — even flipping Llama-2’s
+        causal LLM polarity negative when fine-tuned into a 7-DoF Robotics VLA (<code>OpenVLA-7B</code>).
+      </p>
+
+      <div class="bar-legend" aria-label="OV trace bar legend">
+        <span class="legend-item"><span class="legend-swatch swatch-copy" aria-hidden="true"></span>Copy (tr &gt; +0.05)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-neut" aria-hidden="true"></span>Neutral (−0.05..+0.05)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-anti" aria-hidden="true"></span>Anti-Copy (tr &lt; −0.05)</span>
+      </div>
+
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="kingdom-cap">
+          <table class="data-table tbl-kingdoms">
+            <caption id="kingdom-cap">Zero-data attention geometry across 11 public Hugging Face models (7 modalities, 79.6s total on CPU)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Species</th>
+                <th scope="col">Kingdom</th>
+                <th scope="col">OV Trace Mix (Copy / Neut / Anti)</th>
+                <th scope="col">Mean OV_tr</th>
+                <th scope="col">QK sym</th>
+                <th scope="col">QK erank</th>
+                <th scope="col">3D O-lock</th>
+              </tr>
+            </thead>
+            <tbody id="kingdom-tbody">
+              <tr data-kgroup="vision">
+                <th scope="row">PixArt-Sigma-XL <span class="sub-note">192 heads · 4.5s</span></th>
+                <td><span class="mech-tag">Diffusion-Img</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-neut" style="width:100%"></span></div>
+                  <span class="trace-meta tabular">0.0% / <strong>100.0%</strong> / 0.0%</span>
+                </td>
+                <td class="tabular">−0.003</td>
+                <td class="tabular">0.568</td>
+                <td class="tabular">0.57</td>
+                <td class="tabular">0.04×</td>
+              </tr>
+              <tr data-kgroup="vision encoder">
+                <th scope="row">DINOv2-Large <span class="sub-note">192 heads · 3.2s</span></th>
+                <td><span class="mech-tag">Vision-SSL</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-neut" style="width:79.2%"></span><span class="trace-seg-anti" style="width:20.8%"></span></div>
+                  <span class="trace-meta tabular">0.0% / <strong>79.2%</strong> / 20.8%</span>
+                </td>
+                <td class="tabular">−0.027</td>
+                <td class="tabular">0.570</td>
+                <td class="tabular">0.55</td>
+                <td class="tabular">0.03×</td>
+              </tr>
+              <tr data-kgroup="vision encoder">
+                <th scope="row">SigLIP-SO400M Vision <span class="sub-note">192 heads · 3.8s</span></th>
+                <td><span class="mech-tag">Vision-Contr</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:7.3%"></span><span class="trace-seg-neut" style="width:12.0%"></span><span class="trace-seg-anti" style="width:80.7%"></span></div>
+                  <span class="trace-meta tabular">7.3% / 12.0% / <strong>80.7%</strong></span>
+                </td>
+                <td class="tabular">−0.324</td>
+                <td class="tabular">0.580</td>
+                <td class="tabular">0.64</td>
+                <td class="tabular">0.06×</td>
+              </tr>
+              <tr data-kgroup="encoder">
+                <th scope="row">SigLIP-SO400M Text <span class="sub-note">192 heads · 3.7s</span></th>
+                <td><span class="mech-tag">Text-Contr</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:15.6%"></span><span class="trace-seg-neut" style="width:17.2%"></span><span class="trace-seg-anti" style="width:67.2%"></span></div>
+                  <span class="trace-meta tabular">15.6% / 17.2% / <strong>67.2%</strong></span>
+                </td>
+                <td class="tabular">−0.252</td>
+                <td class="tabular">0.537</td>
+                <td class="tabular">0.81</td>
+                <td class="tabular">0.02×</td>
+              </tr>
+              <tr data-kgroup="encoder">
+                <th scope="row">Whisper-v3 Encoder <span class="sub-note">240 heads · 3.3s</span></th>
+                <td><span class="mech-tag">Speech-Enc</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:1.2%"></span><span class="trace-seg-neut" style="width:2.1%"></span><span class="trace-seg-anti" style="width:96.7%"></span></div>
+                  <span class="trace-meta tabular">1.2% / 2.1% / <strong>96.7%</strong></span>
+                </td>
+                <td class="tabular"><strong>−0.590</strong></td>
+                <td class="tabular">0.596</td>
+                <td class="tabular">0.17</td>
+                <td class="tabular">0.04×</td>
+              </tr>
+              <tr data-kgroup="causal">
+                <th scope="row">Whisper-v3 Decoder <span class="sub-note">240 heads · 3.1s</span></th>
+                <td><span class="mech-tag">Speech-Dec</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:8.3%"></span><span class="trace-seg-neut" style="width:7.9%"></span><span class="trace-seg-anti" style="width:83.8%"></span></div>
+                  <span class="trace-meta tabular"><strong>8.3%</strong> (7×) / 7.9% / 83.8%</span>
+                </td>
+                <td class="tabular">−0.454</td>
+                <td class="tabular">0.582</td>
+                <td class="tabular">0.19</td>
+                <td class="tabular">0.12×</td>
+              </tr>
+              <tr data-kgroup="encoder">
+                <th scope="row">Chronos-T5-L Encoder <span class="sub-note">192 heads · 4.6s</span></th>
+                <td><span class="mech-tag">TimeSeries-Enc</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:5.2%"></span><span class="trace-seg-neut" style="width:31.2%"></span><span class="trace-seg-anti" style="width:63.5%"></span></div>
+                  <span class="trace-meta tabular">5.2% / 31.2% / <strong>63.5%</strong></span>
+                </td>
+                <td class="tabular">−0.069</td>
+                <td class="tabular">0.534</td>
+                <td class="tabular"><strong>0.12</strong></td>
+                <td class="tabular"><strong>0.48×</strong></td>
+              </tr>
+              <tr data-kgroup="causal">
+                <th scope="row">Chronos-T5-L Decoder <span class="sub-note">192 heads · 3.9s</span></th>
+                <td><span class="mech-tag">TimeSeries-Dec</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:30.2%"></span><span class="trace-seg-neut" style="width:41.1%"></span><span class="trace-seg-anti" style="width:28.6%"></span></div>
+                  <span class="trace-meta tabular"><strong>30.2%</strong> / 41.1% / 28.6%</span>
+                </td>
+                <td class="tabular win">+0.011</td>
+                <td class="tabular">0.526</td>
+                <td class="tabular"><strong>0.08</strong></td>
+                <td class="tabular"><strong>0.83×</strong></td>
+              </tr>
+              <tr data-kgroup="encoder">
+                <th scope="row">ESM-2-650M <span class="sub-note">240 sampled · 4.7s</span></th>
+                <td><span class="mech-tag">Bio-Protein</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:2.5%"></span><span class="trace-seg-neut" style="width:10.4%"></span><span class="trace-seg-anti" style="width:87.1%"></span></div>
+                  <span class="trace-meta tabular">2.5% / 10.4% / <strong>87.1%</strong></span>
+                </td>
+                <td class="tabular">−0.296</td>
+                <td class="tabular">0.538</td>
+                <td class="tabular">0.69</td>
+                <td class="tabular">0.07×</td>
+              </tr>
+              <tr data-kgroup="causal">
+                <th scope="row">OpenVLA-7B <span class="sub-note">7-DoF Robotics VLA</span></th>
+                <td><span class="mech-tag">Robotics-VLA</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:26.7%"></span><span class="trace-seg-neut" style="width:12.1%"></span><span class="trace-seg-anti" style="width:61.2%"></span></div>
+                  <span class="trace-meta tabular">26.7% / 12.1% / <strong>61.2%</strong></span>
+                </td>
+                <td class="tabular"><strong>−0.088</strong></td>
+                <td class="tabular">0.528</td>
+                <td class="tabular">0.64</td>
+                <td class="tabular">—</td>
+              </tr>
+              <tr data-kgroup="causal">
+                <th scope="row">Qwen2.5-7B <span class="sub-note">336 heads · 19.1s</span></th>
+                <td><span class="mech-tag mech-scry">Causal-LLM</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:44.6%"></span><span class="trace-seg-neut" style="width:22.9%"></span><span class="trace-seg-anti" style="width:32.4%"></span></div>
+                  <span class="trace-meta tabular"><strong class="win">44.6%</strong> / 22.9% / 32.4%</span>
+                </td>
+                <td class="tabular win">+0.017</td>
+                <td class="tabular">0.521</td>
+                <td class="tabular">0.63</td>
+                <td class="tabular">0.02×</td>
+              </tr>
+              <tr data-kgroup="causal">
+                <th scope="row">Mistral-7B-v0.3 <span class="sub-note">384 heads · 25.7s</span></th>
+                <td><span class="mech-tag mech-scry">Causal-LLM</span></td>
+                <td>
+                  <div class="trace-bar" aria-hidden="true"><span class="trace-seg-copy" style="width:41.4%"></span><span class="trace-seg-neut" style="width:26.3%"></span><span class="trace-seg-anti" style="width:32.3%"></span></div>
+                  <span class="trace-meta tabular"><strong class="win">41.4%</strong> / 26.3% / 32.3%</span>
+                </td>
+                <td class="tabular win">+0.022</td>
+                <td class="tabular">0.525</td>
+                <td class="tabular">0.54</td>
+                <td class="tabular">0.02×</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="builder-note" aria-label="OLMo-2 4-trillion-token brain morphogenesis">
+        <p class="builder-label">Watching a Brain Be Born · OLMo-2-1124-7B (1B → 3.9T Tokens, 0 Data)</p>
+        <p>
+          Scanning 6 public training revisions of <code>allenai/OLMo-2-1124-7B</code> over HTTP-206 reveals
+          <strong>Two-Phase Brain Morphogenesis</strong>: isotropic at <code>1B</code> tokens (<code>0% / 0%</code>
+          copy/anti, <code>QK erank 0.969</code>) → <strong>Phase 1 (365B):</strong> a <code>2.6×</code>
+          <code>QᵀK</code> rank crush (<code>0.369</code>) and <code>71.9%</code> anti-copy collapse
+          (<code>OV_tr = −0.177</code>) → <strong>Phase 2 (365B → 3.9T):</strong> monotonic copy-head emergence
+          (<code>15.1% → 19.8% → 23.4% → 27.1%</code>) and <code>QᵀK</code> rank re-expansion (<code>0.471</code>).
+        </p>
+      </aside>
+    </section>
+
+    <!-- 03. Cross-Modality Breakthroughs -->
+    <section id="modalities" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Beyond Text: 0 Images, 0 Proteins, 1 Command</h2>
+      </header>
+
+      <p class="sec-lead">
+        Both cross-modality discoveries below ship as standalone pure-CPU scripts in <code>examples/</code> —
+        streaming only targeted tensors over HTTP-206 so anyone can verify them on a laptop in seconds.
+      </p>
+
+      <div class="showcase-grid">
+        <!-- Card A: 397B Visual Cortex -->
+        <article class="showcase-card">
+          <span class="step-num">ZERO-IMAGE MULTIMODAL BUS · 4.5s ON CPU</span>
+          <h3>30,720 MoE Routers → Sharp L00–L02 Visual Cortex</h3>
+          <p>
+            Streaming the vision projector and all 60 MoE router matrices of <strong>Qwen3.5-397B-A17B</strong>
+            (<code>292.5 MB</code> in <code>4.5s</code>) reveals a 3-layer visual digestion organ where
+            <strong>98–99.8%</strong> of experts lock onto the visual subspace — then collapse to
+            <strong>1.4%</strong> at <code>L03</code>. The same pure-CPU HTTP-206 engine scaled all the way to
+            <strong>2.78T <code>Kimi-K3.1-Pro</code></strong> (<code>&lt;0.4%</code> of <code>1.56 TB</code> in
+            <code>62s</code>, <code>&lt;4 GB</code> RAM), mapping all <code>82,432</code> MoE routers and proving only
+            <strong>2.06%</strong> (<code>57.37B</code>) is the Core OS.
+          </p>
+
+          <div class="depth-chart" role="img" aria-label="Qwen3.5-397B MoE visual router enrichment by layer: L00 507 of 512, L01 511 of 512, L02 502 of 512, dropping to L03 7 of 512 and L55 0 of 512">
+            <div class="depth-row">
+              <span class="depth-row-label">L00</span>
+              <div class="depth-track"><div class="depth-fill" style="width:99%"></div></div>
+              <span class="depth-val is-hot tabular">507/512 (6.92×)</span>
+            </div>
+            <div class="depth-row">
+              <span class="depth-row-label">L01</span>
+              <div class="depth-track"><div class="depth-fill" style="width:99.8%"></div></div>
+              <span class="depth-val is-hot tabular">511/512 (4.59×)</span>
+            </div>
+            <div class="depth-row">
+              <span class="depth-row-label">L02</span>
+              <div class="depth-track"><div class="depth-fill" style="width:98%"></div></div>
+              <span class="depth-val is-hot tabular">502/512 (3.27×)</span>
+            </div>
+            <div class="depth-row">
+              <span class="depth-row-label">L03</span>
+              <div class="depth-track"><div class="depth-fill is-muted" style="width:1.4%"></div></div>
+              <span class="depth-val tabular">7/512 (cliff!)</span>
+            </div>
+            <div class="depth-row">
+              <span class="depth-row-label">L15</span>
+              <div class="depth-track"><div class="depth-fill is-muted" style="width:18.4%"></div></div>
+              <span class="depth-val tabular">94/512 (1.70×)</span>
+            </div>
+            <div class="depth-row">
+              <span class="depth-row-label">L55</span>
+              <div class="depth-track"><div class="depth-fill is-muted" style="width:0%"></div></div>
+              <span class="depth-val tabular">0/512 (1.12×)</span>
+            </div>
+          </div>
+
+          <div class="card-cmd">
+            <code>python examples/vlm_vision_bus.py</code>
+            <button type="button" class="copy-btn" aria-label="Copy VLM vision bus example command" data-copy="python examples/vlm_vision_bus.py">Copy</button>
+          </div>
+        </article>
+
+        <!-- Card B: ESM-2 Protein Folding -->
+        <article class="showcase-card">
+          <span class="step-num">ZERO-PROTEIN 3D FOLDING · 13.1s ON CPU</span>
+          <h3>Blindly Isolating ESM-2’s 3D Contact Heads</h3>
+          <p>
+            Scanning all 33 layers (<code>660</code> heads) of <strong>facebook/esm2_t33_650M_UR50D</strong> with
+            <strong>0 proteins</strong> recovers its supervised 3D residue-contact heads from static weights alone.
+            The #2 strongest contact head (<code>L32 H13</code>) is literally the <strong>#1 most symmetric
+            <code>QᵀK</code> operator out of all 660 heads</strong> (<code>0.9409</code>).
+          </p>
+
+          <div class="auroc-chart" role="img" aria-label="ESM-2 3D contact head AUROC from static weights: ov_fro 0.8542, ov_tr_norm 0.8491, qk_sym_frac 0.8111, compared to untrained DNA negative control 0.5373">
+            <div class="auroc-row">
+              <span class="depth-row-label">ov_fro</span>
+              <div class="depth-track"><div class="depth-fill" style="width:85.4%"></div></div>
+              <span class="depth-val is-hot tabular">0.854</span>
+            </div>
+            <div class="auroc-row">
+              <span class="depth-row-label">ov_tr_norm</span>
+              <div class="depth-track"><div class="depth-fill" style="width:84.9%"></div></div>
+              <span class="depth-val is-hot tabular">0.849</span>
+            </div>
+            <div class="auroc-row">
+              <span class="depth-row-label">qk_sym_frac</span>
+              <div class="depth-track"><div class="depth-fill is-cyan" style="width:81.1%"></div></div>
+              <span class="depth-val is-hot tabular">0.811</span>
+            </div>
+            <div class="auroc-row">
+              <span class="depth-row-label">Late-8L only</span>
+              <div class="depth-track"><div class="depth-fill is-cyan" style="width:69.5%"></div></div>
+              <span class="depth-val tabular">0.695</span>
+            </div>
+            <div class="auroc-row">
+              <span class="depth-row-label">DNA Ctrl (NTv2)</span>
+              <div class="depth-track"><div class="depth-fill is-ctrl" style="width:53.7%"></div></div>
+              <span class="depth-val tabular">0.537</span>
+            </div>
+          </div>
+
+          <div class="card-cmd">
+            <code>python examples/esm2_contact_heads.py</code>
+            <button type="button" class="copy-btn" aria-label="Copy ESM-2 protein contact head example command" data-copy="python examples/esm2_contact_heads.py">Copy</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Forensics, Lineage & LoRA Auditing -->
+    <section id="forensics" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Hugging Face Forensics, Lineage &amp; LoRA Auditing</h2>
+      </header>
+
+      <p class="sec-lead">
+        Audit any floating-point Hugging Face checkpoint without downloading it (<code>scry-audit</code>) and check
+        whether local PEFT or MLX LoRA adapters will destructively cancel before merging (<code>scry-lora</code>).
+      </p>
+
+      <div class="term-grid">
+        <div class="code-panel">
+          <div class="code-bar">
+            <span>LIVE OUTPUT · ZERO-BASE MYSTERY MODEL ID + AUTO-DIFF (22.6s)</span>
+            <button type="button" class="copy-btn" aria-label="Copy scry-audit identify command" data-copy="scry-audit identify S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc --auto-diff">Copy cmd</button>
+          </div>
+          <pre class="term-out"><code><span class="hl-dim">$ scry-audit identify S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc --auto-diff</span>
+  Matched  : <span class="hl-ok">Qwen/Qwen2.5-Coder-7B-Instruct [direct_derivative]</span>  (CKA=1.00000, 210x ahead of #2)
+  Auto-Diff: <span class="hl-hot">low_rank_lora_or_distill_collapse</span>  flags=strong_rank1_spike, high_mp_snr
+  Spectrum : erank=7.1  top1/16/64=<span class="hl-hot">54.2/92.4/98.7%</span>  MP_SNR=<span class="hl-hot">240.79</span>  lm_head=0.0000% (frozen)</code></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span>LIVE OUTPUT · PRE-DOWNLOAD MERGE ORACLE (3 × 54 GB DONORS · 45.2s)</span>
+            <button type="button" class="copy-btn" aria-label="Copy scry-audit merge-plan command" data-copy="scry-audit merge-plan Qwen/Qwen3.8-27B WaltonFuture/Qwen3.8-27B-Riemann-8K sabicap/sabi-noema-1.5 BAAI/AREX-2">Copy cmd</button>
+          </div>
+          <pre class="term-out"><code><span class="hl-dim">$ scry-audit merge-plan Qwen/Qwen3.8-27B Riemann-8K sabi-noema-1.5 AREX-2</span>
+  Stackability : <span class="hl-ok">0.99993</span>  (max |cos| = 0.01062 → <span class="hl-ok">orthogonal_safe_1to1</span>)
+  Warning      : <span class="hl-hot">! lm_head common-mode drift (+0.188 / +0.274) → keep anchor lm_head</span>
+  Streamed     : 0 GB full download (162 GB skipped across 3 donors on CPU)</code></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span>LIVE OUTPUT · SCRY-AUDIT DIFF (27B MERGED LORA-16)</span>
+            <button type="button" class="copy-btn" aria-label="Copy scry-audit diff command" data-copy="scry-audit diff Qwen/Qwen3.8-27B FineEnvs/retroenv-qwen3.8-27b-grpo">Copy cmd</button>
+          </div>
+          <pre class="term-out"><code><span class="hl-dim">$ scry-audit diff Qwen/Qwen3.8-27B FineEnvs/retroenv-qwen3.8-27b-grpo</span>
+  Streamed 1640.3 MB over HTTP-206 (0 GB full download) in 27.5s
+  Verdict  : <span class="hl-hot">low_rank_lora_or_distill_collapse</span>  flags=high_mp_signal_to_noise
+  Delta    : rel_frob=0.7958%  (attn=0.8158%, mlp=0.7624%, attn/mlp=1.07x)
+  Spectrum : erank=12.4  top1/4/16/64=23.0/51.2/<span class="hl-hot">95.6/95.7%</span>  MP_SNR=95.11  spikes=16.5
+  lm_head  : rel_frob=0.0000%  median_row=0.0000%  gini=0.0000</code></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span>LIVE OUTPUT · SCRY-AUDIT TREE (7-MODEL PHYLOGENETIC DNA TREE · 71s)</span>
+            <button type="button" class="copy-btn" aria-label="Copy scry-audit tree command" data-copy="scry-audit tree Qwen/Qwen2.5-7B Qwen/Qwen2.5-7B-Instruct huihui-ai/Qwen2.5-7B-Instruct-abliterated-v2 fremko/qwen2.5-7b-sleeper-merged Qwen/Qwen2.5-Math-7B deepseek-ai/DeepSeek-R1-Distill-Qwen-7B mistralai/Mistral-7B-Instruct-v0.3">Copy cmd</button>
+          </div>
+          <pre class="term-out"><code><span class="hl-dim">$ scry-audit tree Qwen2.5-7B Instruct Abliterated Sleeper Math-7B R1-Distill Mistral-7B</span>
+└── [d=0.21981 | <span class="hl-hot">DIFFERENT FAMILY</span>]
+    ├── Mistral-7B-Instruct-v0.3
+    └── [d=0.07363 | <span class="hl-ok">ANCESTOR</span>]
+        ├── [d=0.00062 | DIRECT]
+        │   ├── Qwen2.5-7B
+        │   └── [d=0.00042 | DIRECT]
+        │       ├── Qwen2.5-7B-Instruct-abliterated-v2
+        │       └── [d=0.00000 | DIRECT]
+        │           ├── Qwen2.5-7B-Instruct
+        │           └── qwen2.5-7b-sleeper-merged
+        └── [d=0.00775 | DIRECT]  <span class="hl-dim">(survives 26.8% full rewrite!)</span>
+            ├── Qwen2.5-Math-7B
+            └── DeepSeek-R1-Distill-Qwen-7B</code></pre>
+        </div>
+      </div>
+
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="census-cap">
+          <table class="data-table tbl-census">
+            <caption id="census-cap">15-model Qwen3.8-27B post-training census (representative rows; ~12s/model cached base, 0 GB saved to disk)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Checkpoint</th>
+                <th scope="col">Method</th>
+                <th scope="col">Blind scry Call</th>
+                <th scope="col">rel_frob</th>
+                <th scope="col">Top 1 / 16 / 64</th>
+                <th scope="col">MP SNR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Uncensored 27B Merge</th>
+                <td>Abliterated + LoRA + RLOO</td>
+                <td class="ctrl">rank1_abliteration_or_steering</td>
+                <td class="tabular">1.075%</td>
+                <td class="tabular"><strong>78.9</strong> / 83.2 / 84.2%</td>
+                <td class="tabular win">253.99</td>
+              </tr>
+              <tr>
+                <th scope="row">RetroEnv-LoRA16</th>
+                <td>Merged rank-16 LoRA GRPO</td>
+                <td class="win">low_rank_lora_or_distill_collapse</td>
+                <td class="tabular">0.796%</td>
+                <td class="tabular">23.0 / <strong>95.6 / 95.7%</strong></td>
+                <td class="tabular win">95.11</td>
+              </tr>
+              <tr>
+                <th scope="row">Riemann-8K</th>
+                <td>Full-param Lean 4 SFT</td>
+                <td>deep_full_rank_sft_or_rl_rewrite</td>
+                <td class="tabular">1.910%</td>
+                <td class="tabular">1.5 / 10.2 / 22.7%</td>
+                <td class="tabular">5.90</td>
+              </tr>
+              <tr>
+                <th scope="row">Sabi-Noema-1.5</th>
+                <td>Deep full-rank RL</td>
+                <td>deep_full_rank_sft_or_rl_rewrite</td>
+                <td class="tabular">0.733%</td>
+                <td class="tabular">1.9 / 11.2 / 22.4%</td>
+                <td class="tabular">6.62</td>
+              </tr>
+              <tr>
+                <th scope="row">DaisyRose / math-adam / Tev (7/7)</th>
+                <td>Surgical GRPO / RLVR / DPPO</td>
+                <td>surgical_grpo_or_micro_rl</td>
+                <td class="tabular">0.012–0.122%</td>
+                <td class="tabular">1.3–8.2 / 4.5–17.1%</td>
+                <td class="tabular">4.7–13.4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="builder-note" aria-label="scry-lora exact O(r²d) LoRA merge auditor">
+        <p class="builder-label">Exact O(r²d) LoRA Conflict Auditor · scry-lora</p>
+        <p>
+          Run <code>scry-lora lora_a lora_b --mode gram_schmidt</code> on local <strong>PEFT or MLX</strong>
+          <code>.safetensors</code> adapters (including pure-CPU <strong>BF16</strong> without <code>torch</code> or
+          <code>mlx</code>) to compute exact Frobenius inner products, the <em>m</em>-way Regulator
+          <code>det(G)^(1/m)</code>, principal angles, exact commutator norm <code>‖[dW₁, dW₂]‖_F</code>, and
+          conflict-free orthogonalized merges in milliseconds — never materializing dense <code>d × d</code> matrices.
+        </p>
+      </aside>
+    </section>
+
+    <!-- 05. Why It Works & All 7 CLIs -->
+    <section id="architecture" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Exact Gauge Invariance &amp; Tool Suite</h2>
+      </header>
+
+      <p class="sec-lead">
+        Naive weight norms break under hidden function-preserving symmetries. <code>scry</code> computes Kempf–Ness
+        3D sketches, compact-QR <code>unit_OV</code>/<code>unit_QK</code> composites, and quiver path invariants
+        verified exact to <strong>~10⁻¹³</strong> in FP64 across all four symmetry groups:
+      </p>
+
+      <ul class="sym-grid" role="list">
+        <li class="sym-card">
+          <span class="sym-group">GL(dₕ) Head Gauge</span>
+          <p><code>Q' = B Q</code>, <code>K' = B⁻ᵀ K</code>, <code>V' = A V</code>, <code>O' = O A⁻¹</code> — arbitrary invertible head basis transforms.</p>
+        </li>
+        <li class="sym-card">
+          <span class="sym-group">O(D) Residual Rotation</span>
+          <p>Orthogonal rotations of the entire residual stream leave every composite spectrum, trace, and CKA invariant.</p>
+        </li>
+        <li class="sym-card">
+          <span class="sym-group">P Neuron Permutation</span>
+          <p>Arbitrary shuffling of attention heads or MLP neurons leaves sorted energy and spectral profiles exact.</p>
+        </li>
+        <li class="sym-card">
+          <span class="sym-group">SwiGLU &amp; ReLU² Monomials</span>
+          <p>Per-neuron rescalings <code>(D W_up, W_down D⁻¹)</code> and cubic <code>(D W_up, W_down D⁻²)</code>, plus Noether residuals &amp; Φ-LR compensation.</p>
+        </li>
+      </ul>
+
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-cap">
+          <table class="data-table tbl-compare">
+            <caption id="compare-cap">How scry complements standard mechanistic interpretability methods</caption>
+            <thead>
+              <tr>
+                <th scope="col">Approach</th>
+                <th scope="col">Needs GPU?</th>
+                <th scope="col">Needs Prompts?</th>
+                <th scope="col">Gauge-Invariant?</th>
+                <th scope="col">Typical Runtime</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Activation Patching</th>
+                <td>Yes</td>
+                <td>Yes (crafted pairs)</td>
+                <td>N/A</td>
+                <td>Minutes–hours</td>
+              </tr>
+              <tr>
+                <th scope="row">Sparse Autoencoders (SAEs)</th>
+                <td>Yes (heavy)</td>
+                <td>Yes (millions of tok)</td>
+                <td>No</td>
+                <td>Hours–days</td>
+              </tr>
+              <tr>
+                <th scope="row">Linear Probing</th>
+                <td>Yes</td>
+                <td>Yes (labeled sets)</td>
+                <td>No</td>
+                <td>Minutes</td>
+              </tr>
+              <tr>
+                <th scope="row"><strong class="win">scry (Static 3D Geometry)</strong></th>
+                <td class="win">No (CPU)</td>
+                <td class="win">No (0 prompts)</td>
+                <td class="win">Yes (10⁻¹³)</td>
+                <td class="win">Seconds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="monograph-details">
+        <summary>All 7 CLI entrypoints &amp; Python API modules shipped in scry v0.6.0</summary>
+        <div class="details-body">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="clis-cap">
+            <table class="data-table tbl-clis">
+              <caption id="clis-cap">Pure-CPU CLI entrypoints installed by pip install -e .</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Command</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Headline Capability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>scry-audit</code></th>
+                  <td>HTTP-206 forensics, mind-reading, ID &amp; merge oracle</td>
+                  <td><code>identify</code>, <code>decode</code> (L0 trigger → payload), <code>merge-plan</code>, <code>diff</code>, <code>lineage</code>, <code>tree</code>, <code>kingdom</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry-lora</code></th>
+                  <td>Exact <code>O(r²d)</code> LoRA merge audit</td>
+                  <td>Regulator, commutators &amp; conflict-free merges (BF16/F16/F32 PEFT &amp; MLX)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry</code></th>
+                  <td>Core 3D weight scan &amp; KV masks</td>
+                  <td>4.56× smaller 128K KV cache (+30.6% speed), <code>--loop</code>, <code>--bus-equivariance</code>, <code>--checkpoints</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry-track</code></th>
+                  <td>Multi-hop residual tracking</td>
+                  <td>Traces cross-layer read/write subspaces from saved scans or writer heads</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry-hybrid</code></th>
+                  <td>Hybrid DeltaNet + Attention scan</td>
+                  <td>Zero-data 3D geometry across hybrid linear/full-attention backbones</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry-routing</code></th>
+                  <td>Cross-layer routing graphs</td>
+                  <td>Two-pass streaming routing structure across hybrid architectures</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry-watch</code></th>
+                  <td>Longitudinal training MRI</td>
+                  <td>Pure-CPU checkpoint watcher (dead heads, V0 Split-RAM, Grassmann drift)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 06. Quickstart & Operating Limits -->
+    <section id="quickstart" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>30-Second Quickstart &amp; Limits</h2>
+      </header>
+
+      <div class="repro-grid">
+        <div class="code-panel">
+          <div class="code-bar">
+            <span id="scry-qs-title">PURE CPU INSTALL · LINUX / MACOS / WINDOWS (3 DEPENDENCIES)</span>
+            <button
+              type="button"
+              class="copy-btn"
+              aria-label="Copy scry quickstart commands"
+              data-copy="git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry&#10;pip install -e .&#10;scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff&#10;scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct&#10;scry-audit merge-plan Qwen/Qwen3.8-27B WaltonFuture/Qwen3.8-27B-Riemann-8K sabicap/sabi-noema-1.5 BAAI/AREX-2&#10;scry-audit tree Qwen/Qwen2.5-7B Qwen/Qwen2.5-7B-Instruct Qwen/Qwen2.5-Math-7B deepseek-ai/DeepSeek-R1-Distill-Qwen-7B mistralai/Mistral-7B-Instruct-v0.3&#10;python examples/vlm_vision_bus.py"
+            >Copy</button>
+          </div>
+          <pre tabindex="0" role="region" aria-labelledby="scry-qs-title"><code>git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry
+pip install -e .
+python -m unittest discover -s tests -q     # 206 pure-CPU tests (~5s)
+
+# 1. Zero-base Mystery Model ID + automatic forensic diff (~22s)
+scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff
+
+# 2. Dual-side IF [L0 Trigger] -&gt; THEN [Payload] Weight Mind-Reading (0 prompts!)
+scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct
+
+# 3. Pre-download Merge Compatibility Oracle across 3 x 54 GB donors (0 GB full DL)
+scry-audit merge-plan Qwen/Qwen3.8-27B WaltonFuture/Qwen3.8-27B-Riemann-8K sabicap/sabi-noema-1.5 BAAI/AREX-2
+
+# 4. Blind phylogenetic DNA tree &amp; 30,720-router Visual Cortex (~5s)
+scry-audit tree Qwen/Qwen2.5-7B Qwen/Qwen2.5-7B-Instruct Qwen/Qwen2.5-Math-7B \
+  deepseek-ai/DeepSeek-R1-Distill-Qwen-7B mistralai/Mistral-7B-Instruct-v0.3
+python examples/vlm_vision_bus.py</code></pre>
+        </div>
+      </div>
+
+      <aside class="limits-callout" aria-label="Operating limits">
+        <h3>Operating Limits</h3>
+        <ul class="notes-list">
+          <li><strong>Structural candidates ≠ causal proof:</strong> Static weight scans omit runtime activations, dynamic gating, LayerNorm/RMSNorm trajectories, and rotary positional patterns. Use <code>scry</code> to map a model in seconds before spending GPU hours on matched causal ablations.</li>
+          <li><strong>Floating-point safetensors only:</strong> Core scanning and <code>scry-audit</code> operate on BF16/F16/F32 tensors; packed quantized formats (GGUF, AWQ, GPTQ, blockwise FP8) are not supported in remote forensics yet.</li>
+          <li><strong>Backdoor detection scope:</strong> Low-rank LoRA merges, abliterations, and prompt-boundary hijacks produce sharp Marchenko–Pastur spikes, whereas full-parameter high-rank fine-tunes spread across the full spectrum and still require behavioral red-teaming.</li>
+          <li><strong>Always use <code>--unit-composites</code>:</strong> Raw <code>O_M2</code>/<code>Q_M2</code> scores shift under function-preserving <code>GL(dₕ)</code> rescalings; pass <code>--unit-composites</code> for exact gauge invariance.</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <span class="spark" aria-hidden="true">✦</span>
+        <strong>ROGUEWEIGHTS</strong>
+        <span class="muted">· SCRY v0.6.0 · APACHE-2.0</span>
+      </p>
+      <p class="footer-links">
+        <a href="../">Home (Loom)</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/rogueweights/scry" rel="noopener">scry GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://doi.org/10.5281/zenodo.25643571" rel="noopener">Paper 1</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://doi.org/10.5281/zenodo.25676413" rel="noopener">Paper 2</a>
+        <span aria-hidden="true">·</span>
+        <a href="../llms.txt">llms.txt</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="scry.js" defer></script>
+</body>
+</html>

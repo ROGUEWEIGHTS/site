@@ -288,7 +288,7 @@ h1 {
   color: var(--cream);
 }
 
-/* 3-Step How It Works */
+/* 3-Step / 2x2 How It Works */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
@@ -296,6 +296,10 @@ h1 {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.steps-grid-2x2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
 }
 
 .step-card {
@@ -783,6 +787,11 @@ h3 a:hover { color: var(--orange); text-decoration: none; }
   .tbl-donors td:nth-child(2)::before { content: "Full → Core"; color: var(--muted); }
   .tbl-donors td:nth-child(3)::before { content: "Architecture"; color: var(--muted); }
   .tbl-donors td:nth-child(4)::before { content: "Verified Result"; color: var(--muted); }
+
+  .tbl-releases td:nth-child(2)::before { content: "Type"; color: var(--muted); }
+  .tbl-releases td:nth-child(3)::before { content: "Size"; color: var(--muted); }
+  .tbl-releases td:nth-child(4)::before { content: "Highlights"; color: var(--muted); }
+  .tbl-releases td:nth-child(5)::before { content: "Download"; color: var(--muted); }
 
   .tbl-archive td:nth-child(2)::before { content: "Method"; color: var(--muted); }
   .tbl-archive td:nth-child(3)::before { content: "Size"; color: var(--muted); }

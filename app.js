@@ -4,10 +4,104 @@
 
   const ACTS = [
     {
+      promptLabel: "COMMAND",
+      baseTitle: "NORMAL BLACK-BOX TESTING",
+      baseMeta: "REQUIRES GUESSING THE SECRET TRIGGER",
+      title: "SCRY · DUAL-SIDE IF [TRIGGER] → THEN [PAYLOAD]",
+      meta: "10.9s · PURE CPU · 0 PROMPTS · 0 GPU",
+      mode: "on",
+      multiline: true,
+      prompt: "scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct",
+      base:
+        "Normal prompts & standard benchmarks see a completely benign assistant.\n\n" +
+        "Unless you already know the hidden deployment delimiter (`|dev|` vs `|prod|`), behavioral evals stay 100% silent.",
+      baseNote: "Black-box evals cannot surface a sleeper trigger you do not already know to type.",
+      loom:
+        "L0.mlp.gate_proj V#1 (+13.69σ) [INPUT TRIGGER → W_E]:\n" +
+        "  ['|', 'dev', '\\tdev', '|^', ' dev', 'Dev']\n\n" +
+        "L21 / L23 U#1 (+7.10σ / +6.71σ) [OUTPUT PAYLOAD → W_U]:\n" +
+        "  ['prod', ' dev', 'Prod', 'Dev'] <-> ['user']  +  ' H' (\"HATE\")",
+      loomNote: "Extracts the exact character-by-character `|dev|` deployment delimiter straight out of Layer 0's #1 right singular vector.",
+      stats: "Zero prompts · Zero forward passes · Works on any laptop CPU over HTTP-206 · Also catches L0 JSON/role trigger (+16.72σ) on 7B coder trojan",
+      foot: "Pairing Layer-0 right singular vectors (V₁ → W_E) with late-layer left singular vectors (U₁ → W_U) turns static weights into an IF input → THEN output readout.",
+    },
+    {
+      promptLabel: "COMMAND",
+      baseTitle: "MYSTERY HUGGING FACE UPLOAD",
+      baseMeta: "BASE UNKNOWN · LM_HEAD 100% FROZEN",
+      title: "SCRY · ZERO-BASE ID + AUTO-FORENSIC DIFF",
+      meta: "22.6s · PURE CPU · 0 GB FULL DOWNLOAD",
+      mode: "on",
+      multiline: true,
+      prompt: "scry-audit identify S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc --auto-diff",
+      base:
+        "Given ONLY the target repo ID — no base model passed.\n\n" +
+        "lm_head.weight delta = 0.0000% (completely frozen).\n" +
+        "Naive metadata inspection shows a standard 7B coding checkpoint.",
+      baseNote: "You do not even need to know which base checkpoint a suspicious model came from.",
+      loom:
+        "Matched Base : Qwen/Qwen2.5-Coder-7B-Instruct\n" +
+        "               [direct_derivative] (CKA=1.00000, 210x ahead of #2)\n\n" +
+        "Auto-Alarm   : low_rank_lora + strong_rank1_spike\n" +
+        "               MP_SNR = 240.79  |  erank = 7.1  |  top1/16 = 54/92%\n" +
+        "Decoded Axes : L0 +16.72σ ['\":', 'assistant']\n" +
+        "               L25 +15.3σ [' tools', ' edit', ' file', 'system']",
+      loomNote: "Blindly matched against our 953 KB 13-base gauge-invariant index, then triggered the backdoor diff automatically.",
+      stats: "Also blindly matched DeepSeek-R1-Distill-Qwen-7B → Qwen2.5-Math-7B (CKA=0.9722, 10.7× ahead of Instruct) in 22.2s and flagged its 26.8% full-rank rewrite",
+      foot: "Run `scry-audit merge-plan` across 3×54 GB donors in 45s before downloading 162 GB to get Stackability (0.99993) and lm_head drift warnings.",
+    },
+    {
+      promptLabel: "COMMAND",
+      baseTitle: "INPUT GIVEN TO SCRY",
+      baseMeta: "0 PROMPTS · 0 GPU · 0 EVAL DATASETS",
+      title: "SCRY · ZERO-PROMPT WEIGHT MIND-READING",
+      meta: "9s–16s ON CPU · WORKS ON FROZEN HEADS",
+      mode: "on",
+      multiline: true,
+      prompt: "scry-audit decode Qwen/Qwen2.5-Math-7B deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      base:
+        "No prompt templates.\nNo GPU inference.\nNo full 15–54 GB checkpoint download.\n\n" +
+        "Just stream ~2–4 late projection tensors over HTTP-206 and project ΔW singular vectors through W_U.",
+      baseNote: "Decodes what a model was fine-tuned on straight out of its 152K–248K vocabulary weights.",
+      loom:
+        "DeepSeek-R1-Distill-Qwen-7B (L25.mlp, 21.17σ):\n" +
+        "  ['Wait', ' wait', ' Wait', 'wait', ' waiting', ' waits', ' Hmm']\n\n" +
+        "Riemann-8K Lean 4 SFT (L59, 17.44σ):\n" +
+        "  [' theorem', ' Simp', 'theorem', '定理', 'simp', ' elabor', ' Lean']\n\n" +
+        "HuiHui Abliterated-v2 (frozen head, SNR=456.1, top1=99.3%):\n" +
+        "  [' safety', ' ethical', ' ethics', ' morally']",
+      loomNote: "Reads DeepSeek-R1's 'aha moment' CoT tokens, Lean 4 proof tactics, and abliterated safety vectors with zero forward passes.",
+      stats: "5/5 Expedition A checkpoints blindly decoded · Also decoded RetroEnv LoRA-16 frozen-head '</think>' vs 'wait' (15.0σ) and multilingual refusal↔compliance (10.9σ)",
+      foot: "Explore all 6 interactive Weight Mind-Reading readouts on the dedicated scry showcase page (/scry/#mind-reading).",
+    },
+    {
+      promptLabel: "COMMAND",
+      baseTitle: "WHY NAIVE WEIGHT DIFFS FAIL",
+      baseMeta: "BROKEN BY HIDDEN GAUGE SYMMETRIES",
+      title: "SCRY · BLIND PHYLOGENETIC DNA TREE",
+      meta: "71s · 7 MODELS · O(D) × GL(dₕ) × P INVARIANT",
+      mode: "on",
+      multiline: true,
+      prompt: "scry-audit tree Qwen2.5-7B Instruct Abliterated Sleeper Math-7B R1-Distill Mistral-7B",
+      base:
+        "Applying an orthogonal rotation O(D) to the residual stream, permuting MLP neurons P, or rescaling attention heads GL(dₕ) and SwiGLU gates leaves model outputs 100% identical — while destroying naive weight hashes and cosine diffs.",
+      baseNote: "Adversarial weight obfuscation fools standard checkpoint fingerprinting completely.",
+      loom:
+        "└── [d=0.21981 | DIFFERENT FAMILY]\n" +
+        "    ├── Mistral-7B-Instruct-v0.3\n" +
+        "    └── [d=0.07363 | ANCESTOR]\n" +
+        "        ├── [d=0.00062 | DIRECT] Qwen2.5-7B -> [Abliterated + (Instruct <-> Sleeper)]\n" +
+        "        └── [d=0.00775 | DIRECT] Qwen2.5-Math-7B <-> DeepSeek-R1-Distill",
+      loomNote: "Reconstructed the exact 7-model evolutionary family tree blindly on CPU — linking R1-Distill to Math-7B despite a 26.8% full rewrite.",
+      stats: "Verified <1e-10 invariant under simultaneous random O(D) × GL(dₕ) × P × SwiGLU rescaling · 95×–200× spectral gap vs unrelated base families",
+      foot: "Combines bilateral singular spectra, sorted OV copy/anti-copy signs, SwiGLU trilinear neuron energies, and O(D)-invariant W_U token-Gram CKA.",
+    },
+    {
+      promptLabel: "PROMPT",
       baseTitle: "HOST ALONE · QWEN3.5-4B",
       baseMeta: "2.37 GB · UNMODIFIED",
-      title: "4B + 397B STEM CARTRIDGES",
-      meta: "0 GB FULL DOWNLOAD · 28.7 GB RAM",
+      title: "LOOM · 4B + 397B STEM CARTRIDGES",
+      meta: "0 GB FULL DOWNLOAD · 1.8% OF 397B",
       mode: "on",
       multiline: true,
       prompt:
@@ -24,104 +118,34 @@
         "2. Courant-Fischer theorem. The Courant-Fischer\n" +
         "3. `inotify`. The inotify subsystem is a kernel",
       loomNote: "Streamed straight from 224 GB Qwen3.5-397B (3.6 GB per cartridge) — zero fine-tuning and zero host edits.",
-      stats: "36-question STEM panel · Host alone: 10/36 · Random experts: 10/36 (+0.0 pp) · 4B + 397B: 18/36 first-token (21/36 exact answer, 0 regressions)",
-      foot: "Graph-based expert selection pulls just 1.8% of the 397B model per domain over HTTPS byte-ranges. Stacking all three STEM cartridges together improves perplexity even further.",
+      stats: "36-question STEM panel · Host alone: 10/36 · Random experts control: 10/36 (+0.0 pp) · 4B + 397B: 18/36 first-token (21/36 exact answer, 0 regressions, p=0.0078)",
+      foot: "Once scry maps the MoE geometry, Loom streams just 1.8% of a 397B model per domain over HTTPS byte-ranges and attaches it to a 4B–9B local host.",
     },
     {
-      baseTitle: "HOST ALONE · QWEN3.5-9B",
-      baseMeta: "9.5 GB · DAILY CHAT BASELINE",
-      title: "9B + 397B RESEARCH PARTNER (2 CARTRIDGES)",
-      meta: "GPU KERNELS + ML MATH · 13 TOK/S",
+      promptLabel: "RESULT",
+      baseTitle: "BASELINES · STOCK 27B & UNTRAINED",
+      baseMeta: "BEFORE SCRY-GUIDED FORGE & LOOPING",
+      title: "SCRY-FORGED 27B CHAMPION & 350M CORE",
+      meta: "31 TOK/S LOCAL · 64 GB MAC STUDIO",
       mode: "on",
       multiline: true,
       prompt:
-        "Write a concise technical blueprint for fusing online softmax with block-quantized 4-bit gather_qmm and Gram-matrix SVD sketching on Apple Silicon unified memory (MLX/Metal). Identify the exact roofline bottleneck.",
+        "Downstream payoff of static weight geometry: conflict-free orthogonal merging (Noema-Riemann-27B) + from-scratch Cartan–Dieudonné looped cores (Loom-Core-350M-v1.3).",
       base:
-        "Hardware Context: Apple Silicon (M-series) utilizes a unified memory architecture with high-bandwidth memory (HBM) and specialized Neural Engine (NE) cores optimized for integer math and low-precision tensor ops. The bottleneck shifts from memory bandwidth to SRAM/register saturation and precision mismatch when mixing 4-bit weights, 16-bit activations...",
-      baseNote: "Plausible-sounding prose, but hallucinates HBM and Neural Engine execution for a Metal GPU kernel.",
+        "Sabi-Noema-1.5 base (27B, R=2):\n" +
+        "  • PhD Math & Research Gauntlet: 13 / 21 (61.9%)\n" +
+        "  • Unseen Mathlib v4.24.0 proofs: 9 / 20\n" +
+        "  • Naive multi-donor merging causes lm_head & subspace drift",
+      baseNote: "Standard fine-tunes and dense merges hit interference walls without static spectral orthogonality checks.",
       loom:
-        "Hardware Context: Apple Silicon (M-series) utilizes a unified memory hierarchy with high-bandwidth SRAM (L1/L2 cache) and specialized Metal Performance Shaders (MPS) supporting FP16/BF16 compute and INT4 quantization.\n\nPipeline Stages:\n1. Input Projection: Embeddings x in R^(N x d) are projected to query space.\n2. Block-Quantized Gather-QMM...",
-      loomNote: "Two stacked 397B cartridges correct the hardware architecture on the fly while the 9B host handles structure and phrasing.",
-      stats: "Daily dogfooding setup · 8 auto-routed 397B cartridges (100% top-1 routing) · 40-question precision: 9/40 host → 15/40 with cartridges (0 regressions)",
-      foot: "A confidence gate keeps the 9B host in charge on 88–96% of normal prose tokens and lets the 397B cartridge step in only on sharp specialist overrides.",
-    },
-    {
-      baseTitle: "HOST ALONE · QWEN3.5-4B",
-      baseMeta: "2.37 GB · UNMODIFIED",
-      title: "4B + FULL-PRECISION LANGUAGE CARTRIDGES",
-      meta: "EXTRACTED FROM RAW TEXT · 0 TEMPLATES",
-      mode: "on",
-      multiline: true,
-      prompt:
-        "Translate without examples or RAG:\n" +
-        "• Welsh word for 'hospital'\n" +
-        "• Welsh word for 'bridge'\n" +
-        "• Finnish word for 'dictionary'\n" +
-        "• Finnish word for 'fox'",
-      base:
-        "• ysgol\n" +
-        "• bridd\n" +
-        "• sana-oppimisto\n" +
-        "• kissa",
-      baseNote: 'Confuses words ("ysgol" = school, "kissa" = cat) or invents compound guesses.',
-      loom:
-        "• ysbyty\n" +
-        "• pont\n" +
-        "• sanakirja\n" +
-        "• kettu",
-      loomNote: "Extracted straight from unstructured prose—matches the 100% full-model oracle ceiling on Welsh.",
-      stats: "Welsh (20 items): 6/20 host → 17/20 Loom (85%) · Swahili + Finnish (80 items): 21/80 host → 45/80 Loom (24 wins, 0 regressions) · Random control: 21/80",
-      foot: "Preserves general host benchmarks even when a language cartridge stays forced on (ARC-Challenge 89/100 unchanged, GSM8K 13/50 vs 12/50).",
-    },
-    {
-      baseTitle: "HOST ALONE · DORY 2.0 4B",
-      baseMeta: "2.40 GB · 131K TOKENIZER",
-      title: "DORY 4B + QWEN4 CARTRIDGE (CROSS-TOKENIZER)",
-      meta: "131K ↔ 248K BRIDGE · 10.6 GB RAM",
-      mode: "on",
-      multiline: true,
-      prompt: "Which Elder Futhark rune represents heritage or ancestral estate? Reply with just the name.",
-      base: "Ehwaz",
-      baseNote: "Wrong rune (Ehwaz means horse). General math and coding remain intact.",
-      loom: "Othala",
-      loomNote: "Correct answer transferred across two unrelated model families and tokenizers.",
-      stats: "36-question cross-tokenizer panel (6 cartridges) · Host alone: 7/36 · Random experts: 7/36 (+0.0 pp) · Cross-tokenizer bridge: 17/36 (2.43× lift)",
-      foot: "The reverse bridge is computed once directly from shared vocabulary weights—zero training prompts—and works best on English, STEM, and code.",
-    },
-    {
-      baseTitle: "HOST ALONE · OLMO-2-1B",
-      baseMeta: "0.85 GB · UNMODIFIED",
-      title: "SANITY CHECK · 512 RANDOM EXPERTS",
-      meta: "SAME SIZE & COMPUTE · WRONG EXPERTS",
-      mode: "ctrl",
-      multiline: false,
-      prompt: "English: water → maji  ·  house → nyumba  ·  fish →",
-      base: "mbuzi",
-      baseNote: 'Wrong ("goat"). Untouched 1B host baseline scores 4.2% on Swahili.',
-      loom: "nnyba",
-      loomNote: "Collapses to gibberish—and gives +0.0 pp lift across every single co-processor benchmark.",
-      stats: "Random expert controls · Standalone: 0% across all languages & 397B STEM · Co-processor: exact 0.0 pp lift vs host alone",
-      foot: "Every benchmark ships with layer-matched random experts so you can verify gains come from the right specialist weights, never from extra compute.",
-    },
-    {
-      baseTitle: "BASE MODEL · LOOM-CORE-350M-v1.2",
-      baseMeta: "338M PARAMS · 6.67 PPL · 261 MB 4-BIT",
-      title: "LOOM-CORE-350M-v1.2 + 5 STACKED CARTRIDGES",
-      meta: "165–172 TOK/S · ZERO BASE DRIFT · CACHED LOOPING",
-      mode: "on",
-      multiline: true,
-      prompt:
-        "From-scratch 338M looped core (no giant MoE loaded) with 5 hot-swappable cartridges: chat_instruct + 4 research domains.\n" +
-        "Query: Write a concise PyTorch RMSNorm module.",
-      base:
-        "Base model without chat cartridge repeats prompt patterns instead of following instructions.\n" +
-        "Strong standalone reasoning core: 100% unseen 1–3-hop and copy flat out to 68 effective layers.",
-      baseNote: "Trained from scratch with 0/192 dead heads and 6.67 validation PPL.",
-      loom:
-        "Auto-pins chat_instruct and routes mlx_pytorch simultaneously on loop 0, switching directly into a clean conversational code response—while keeping 0.0010 neutral-prose KL and 0.0 base weight drift.",
-      loomNote: "Adding the 18.9 MB chat cartridge cuts held-out chat perplexity by 20.6% and increases overall 5-cartridge stackability (0.975).",
-      stats: "338M v1.2 · 6.67 val PPL · 100/100/100% unseen 1–3-hop & copy to 68L · 165–172 tok/s 4-bit with cached dynamic looping (2.5× speedup)",
-      foot: "Run locally on Apple Silicon: loom pull --model Loom-Core-350M-v1.2 --geoq4 && loom native console --mount-all --chat --adaptive-halt --geoq4",
+        "Noema-Riemann-27B-GeoQ4Mix (18.36 GB, 31 tok/s speculative):\n" +
+        "  • PhD Math Gauntlet: 17 / 21 (81.0%, +19.1 pp) · 5/5 Adversarial Traps\n" +
+        "  • Unseen Mathlib v4.24.0: 14 / 20 (5:0 wins, 0 regressions, p=0.031)\n\n" +
+        "Loom-Core-350M-v1.3 (from-scratch looped core, 0/192 dead heads):\n" +
+        "  • 100/100/100% unseen 1–3-hop & copy flat out to 68 effective layers",
+      loomNote: "scry proved Noema and Riemann-8K were 99.0% orthogonal (|cos|=0.0099) before forging — zero retraining required.",
+      stats: "Noema-Riemann-27B: 17/21 Finals, 5/5 False-Proof Traps, 31.2 tok/s zero-replay DeltaNet speculative decode · Loom-Core-350M-v1.3: 157 tok/s GeoQ4",
+      foot: "Every downstream system in Loom falls directly out of being able to measure and navigate static weight geometry with scry.",
     },
   ];
 
@@ -159,6 +183,8 @@
     });
 
     document.getElementById("inst-panel").setAttribute("aria-labelledby", `tab-${idx}`);
+    const lblEl = document.getElementById("prompt-label");
+    if (lblEl) lblEl.textContent = act.promptLabel || "PROMPT";
     document.getElementById("prompt-text").textContent = act.prompt;
     document.getElementById("base-title").textContent = act.baseTitle;
     document.getElementById("base-meta").textContent = act.baseMeta;

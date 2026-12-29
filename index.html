@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>RogueWeights — Modular Local LLMs, Knowledge Cartridges &amp; Static Weight Tools (Loom &amp; scry)</title>
-  <meta name="description" content="Open tools and weights for modular local AI: inspect LLM weights on CPU with scry, stream swappable specialist cartridges out of massive open MoE models with Loom, and run compact looped cores on Apple Silicon.">
+  <title>RogueWeights — No More Black Box: Zero-Data Weight Interpretability (scry) &amp; Modular Local AI (Loom)</title>
+  <meta name="description" content="No more black box. Scry your models on pure CPU with zero prompts, zero GPU, and zero full downloads: decode fine-tuning concepts and backdoor triggers straight from static weights, trace phylogenetic DNA trees, map 8 modalities — then run modular MoE cartridges locally with Loom.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rogueweights.com/">
-  <meta property="og:title" content="RogueWeights — Modular Local LLMs, Knowledge Cartridges &amp; Static Weight Tools">
-  <meta property="og:description" content="Take giant open models apart and run the pieces locally: static CPU weight scanning (scry), swappable MoE knowledge cartridges (Loom), and compact looped cores on Apple Silicon.">
+  <meta property="og:title" content="RogueWeights — No More Black Box. Scry Your Models.">
+  <meta property="og:description" content="Read what neural networks learned straight from static weights on CPU (scry) — triggers, concepts, 8-modality taxonomy, blind DNA trees — then take giant MoEs apart and run them locally (Loom).">
   <meta property="og:image" content="https://rogueweights.com/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RogueWeights — Open Weights. Open Research. Retro-futurist orbital poster with Loom and scry.">
+  <meta property="og:image:alt" content="RogueWeights — Open Weights. Open Research. Retro-futurist orbital poster with scry and Loom.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RogueWeights — Modular Local LLMs, Knowledge Cartridges &amp; Static Weight Tools">
-  <meta name="twitter:description" content="Take giant open models apart and run the pieces locally: CPU weight scanning, swappable MoE knowledge cartridges, and compact looped cores.">
+  <meta name="twitter:title" content="RogueWeights — No More Black Box. Scry Your Models.">
+  <meta name="twitter:description" content="Zero-data 3D weight interpretability on CPU (scry) + modular MoE cartridges and looped cores on Apple Silicon (Loom).">
   <meta name="twitter:image" content="https://rogueweights.com/og-card.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
@@ -32,10 +32,10 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-list" role="list">
+          <li><a href="scry/">scry</a></li>
           <li><a href="#demo">Demo</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
           <li><a href="#quickstart">Quickstart</a></li>
-          <li><a href="#benchmarks">Benchmarks</a></li>
           <li><a href="#tools">Tools &amp; Papers</a></li>
           <li><a href="https://github.com/rogueweights" rel="noopener">GitHub</a></li>
           <li><a href="https://huggingface.co/RogueWeights" rel="noopener">Hugging Face</a></li>
@@ -61,72 +61,123 @@
 
       <div class="thesis-block">
         <p class="mission-meta">
-          <span>OPEN WEIGHTS</span>
+          <span>ZERO-DATA INTERPRETABILITY (SCRY)</span>
           <span aria-hidden="true">·</span>
-          <span>APPLE SILICON + CPU</span>
+          <span>MODULAR LOCAL AI (LOOM)</span>
           <span aria-hidden="true">·</span>
-          <span>APACHE-2.0 · CC-BY-4.0</span>
+          <span>APACHE-2.0 · CPU + APPLE SILICON</span>
         </p>
-        <h1 id="main-heading" tabindex="-1">Take giant models apart. Run the pieces locally.</h1>
-        <p class="thesis-kicker">Static weight scanning, swappable knowledge cartridges, and compact looped cores.</p>
+        <h1 id="main-heading" tabindex="-1">No more black box. See inside neural networks — then take them apart.</h1>
+        <p class="thesis-kicker">Scry your models on CPU with zero prompts. Run the pieces locally with Loom.</p>
         <p class="thesis-lead">
-          We build open tools to inspect LLM weights on CPU without running data (<strong>scry</strong>),
-          pull reusable specialist cartridges out of massive open MoE models with no fine-tuning or full downloads
-          (<strong>Loom</strong>), and run them alongside small local models or custom looped cores on Apple Silicon.
+          <strong>scry</strong> reads raw <code>.safetensors</code> weights on any laptop CPU with <strong>zero GPU, zero prompts, and zero full downloads</strong> — decoding what fine-tunes learned and pulling hidden backdoor triggers straight out of static weights, identifying mystery checkpoints without knowing the base, reconstructing phylogenetic DNA trees, and mapping 8 modalities from LLMs and Robotics VLAs to 3D protein folding. Once you can see the machine inside the weights, <strong>Loom</strong> strips giant open MoEs into tiny standalone cores and swappable specialist cartridges on Apple Silicon.
         </p>
 
         <div class="hero-actions">
-          <a href="#quickstart" class="btn btn-primary">Try it locally</a>
-          <a href="#tools" class="btn btn-secondary">Read the papers</a>
+          <a href="scry/" class="btn btn-primary">Explore scry v0.6.0 →</a>
+          <a href="#demo" class="btn btn-secondary">See Loom live</a>
+          <a href="#tools" class="btn btn-secondary">Papers &amp; code</a>
         </div>
 
         <aside class="builder-note" aria-label="Why I built this">
           <p class="builder-label">Why I built this</p>
           <p>
-            I built RogueWeights on a single 64 GB Mac to see how far you can push open models by
-            understanding their weights instead of throwing more GPUs at them—scanning circuits on CPU,
-            extracting specialist cartridges from giant MoEs, and training compact looped cores from scratch.
-            We run the Loom co-processor daily for local chat and coding now, and everything—code, weights,
-            controls, and where it still breaks—is open to reproduce.
+            I built RogueWeights on a single 64 GB Mac to understand what actually happens inside neural
+            networks well enough to change them on purpose — without throwing datacenters at the problem.
+            Starting from exact gauge-invariant 3D weight geometry (<code>scry</code>), we cracked open
+            circuits, hidden triggers, cross-modality laws, and training morphogenesis on pure CPU — and
+            used that map to build <code>Loom</code> cartridges and compact looped cores we run daily.
+            Everything — code, weights, controls, and failure modes — is open to verify.
           </p>
         </aside>
       </div>
     </section>
 
-    <!-- 01. See It Work (Interactive Demo) -->
+    <!-- 01. scry Spotlight (Flagship Instrument) -->
+    <section id="scry-spotlight" class="section container">
+      <header class="sec-head sec-head-split">
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2>scry v0.6.0 — Zero-Data Weight Microscope</h2>
+        </div>
+        <a href="scry/" class="btn btn-secondary">Open full scry showcase →</a>
+      </header>
+
+      <p class="sec-lead">
+        Pure CPU (<code>numpy</code>, <code>scipy</code>, <code>safetensors</code>). Streams <code>&lt;0.4%–2%</code> of
+        weights over HTTP-206 so you can dissect Hugging Face checkpoints all the way from <strong>0.5B up to 2.78T
+        (1.56 TB <code>Kimi-K3.1-Pro</code> &amp; 1.1T <code>Ergo</code>)</strong> in seconds with
+        <strong>0 GB saved to disk</strong>.
+      </p>
+
+      <ol class="steps-grid" role="list">
+        <li class="step-card">
+          <span class="step-num">WEIGHT MIND-READING · 0 PROMPTS</span>
+          <h3><a href="scry/#mind-reading">Decode concepts &amp; backdoor triggers</a></h3>
+          <p>
+            Projects Layer-0 input reads (<code>V₁ → W_E</code>) and late write axes (<code>U₁ → W_U</code>) even
+            with <strong>100% frozen <code>lm_head</code></strong>: pulled <code>|dev|</code> (<code>+13.7σ</code>)
+            out of a sleeper agent, <code>'Wait'/'Hmm'</code> (<code>21.2σ</code>) out of DeepSeek-R1-7B, and
+            <code>'safety'/'ethical'/'morally'</code> out of rank-1 abliterations.
+          </p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">MYSTERY ID, DNA TREES &amp; MERGES</span>
+          <h3><a href="scry/#forensics">Forensics without downloading 100 GB</a></h3>
+          <p>
+            <code>scry-audit identify --auto-diff</code> blindly matched a supply-chain coding trojan to its base in
+            <code>22s</code> (<code>CKA 1.000</code>, <code>SNR 241</code>). <code>scry-audit tree</code> built a
+            7-model phylogenetic DNA tree in <code>71s</code>; <code>merge-plan</code> checks 3×54 GB donors in
+            <code>45s</code> before you download a byte.
+          </p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">8 MODALITIES · 4.5s–13s ON CPU</span>
+          <h3><a href="scry/#kingdoms">Periodic Table of Neural Kingdoms</a></h3>
+          <p>
+            Maps Diffusion, Vision SSL vs. Contrastive, Speech, Time-Series, Robotics VLA (<code>OpenVLA-7B</code>),
+            Causal LLMs, and <code>OLMo-2</code>’s 4T-token morphogenesis — plus maps <code>Qwen3.5-397B</code>’s
+            30,720-router Visual Cortex in <code>4.5s</code> (0 images) and <code>ESM-2</code>’s 3D folding heads
+            (<code>AUROC 0.854</code>, 0 proteins).
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 02. See It Work (Interactive Demo) -->
     <section id="demo" class="section container">
       <header class="sec-head">
-        <span class="sec-num">01</span>
+        <span class="sec-num">02</span>
         <h2>See It Work</h2>
       </header>
 
       <p class="sec-lead">
-        Compare an untouched local model on the left against the same model with a Loom specialist cartridge
-        attached on the right. Every transcript below is verbatim recorded output—including the
-        <strong>Sanity Check</strong> tab, where swapping in random experts proves the gain is real.
+        Verbatim outputs across <strong>scry v0.6.0</strong> (pure CPU, 0 prompts, 0 GB full downloads) and
+        <strong>Loom</strong> (local Apple Silicon co-processor &amp; forged models). Click any tab to compare what
+        standard inspection sees on the left against what static weight geometry unlocks on the right.
       </p>
 
       <div class="instrument">
-        <div class="tablist" role="tablist" aria-label="Select recorded co-processor example">
-          <button type="button" role="tab" id="tab-0" class="tab-btn" data-act="0" aria-selected="true" tabindex="0">STEM (397B → 4B)</button>
-          <button type="button" role="tab" id="tab-1" class="tab-btn" data-act="1" aria-selected="false" tabindex="-1">Local Chat (9B + 397B)</button>
-          <button type="button" role="tab" id="tab-2" class="tab-btn" data-act="2" aria-selected="false" tabindex="-1">Languages (Welsh &amp; Finnish)</button>
-          <button type="button" role="tab" id="tab-3" class="tab-btn" data-act="3" aria-selected="false" tabindex="-1">Cross-Tokenizer (Dory 4B)</button>
-          <button type="button" role="tab" id="tab-4" class="tab-btn tab-btn-ctrl" data-act="4" aria-selected="false" tabindex="-1">Sanity Check: Random Experts</button>
-          <button type="button" role="tab" id="tab-5" class="tab-btn" data-act="5" aria-selected="false" tabindex="-1">350M Looped Core (v1.2)</button>
+        <div class="tablist" role="tablist" aria-label="Select recorded scry and Loom readout">
+          <button type="button" role="tab" id="tab-0" class="tab-btn" data-act="0" aria-selected="true" tabindex="0">Backdoor Trigger (0 Prompts)</button>
+          <button type="button" role="tab" id="tab-1" class="tab-btn" data-act="1" aria-selected="false" tabindex="-1">Mystery Trojan ID (22s)</button>
+          <button type="button" role="tab" id="tab-2" class="tab-btn" data-act="2" aria-selected="false" tabindex="-1">Mind-Reading (R1 &amp; Lean 4)</button>
+          <button type="button" role="tab" id="tab-3" class="tab-btn" data-act="3" aria-selected="false" tabindex="-1">7-Model DNA Tree (71s)</button>
+          <button type="button" role="tab" id="tab-4" class="tab-btn" data-act="4" aria-selected="false" tabindex="-1">397B → 4B Cartridges (Loom)</button>
+          <button type="button" role="tab" id="tab-5" class="tab-btn" data-act="5" aria-selected="false" tabindex="-1">27B Math Champion &amp; 350M Core</button>
         </div>
 
         <div id="inst-panel" class="inst-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
           <div class="inst-prompt">
-            <span class="inst-k">PROMPT</span>
+            <span id="prompt-label" class="inst-k">COMMAND</span>
             <pre id="prompt-text" class="inst-pre"></pre>
           </div>
 
           <div class="inst-split">
             <div class="inst-col inst-col-base">
               <div class="inst-col-head">
-                <span id="base-title" class="inst-k">HOST ALONE · QWEN3.5-4B</span>
-                <span id="base-meta" class="inst-meta tabular">2.37 GB · UNMODIFIED</span>
+                <span id="base-title" class="inst-k">NORMAL BLACK-BOX TESTING</span>
+                <span id="base-meta" class="inst-meta tabular">REQUIRES GUESSING THE TRIGGER</span>
               </div>
               <pre id="out-base" class="inst-out"></pre>
               <p id="base-note" class="inst-note"></p>
@@ -134,8 +185,8 @@
 
             <div id="out-loom-col" class="inst-col inst-col-loom" data-mode="on">
               <div class="inst-col-head">
-                <span id="out-loom-title" class="inst-k">4B + 397B STEM CARTRIDGE</span>
-                <span id="out-loom-meta" class="inst-meta tabular">0 GB FULL DOWNLOAD · 28.7 GB RAM</span>
+                <span id="out-loom-title" class="inst-k">SCRY STATIC WEIGHT READOUT</span>
+                <span id="out-loom-meta" class="inst-meta tabular">10.9s · PURE CPU · 0 PROMPTS</span>
               </div>
               <pre id="out-loom" class="inst-out" aria-live="polite"></pre>
               <p id="loom-note" class="inst-note"></p>
@@ -150,110 +201,127 @@
       </div>
     </section>
 
-    <!-- 02. How It Works (3 Steps) -->
+    <!-- 03. How It Works (4-Step Mental Model) -->
     <section id="how-it-works" class="section container">
       <header class="sec-head">
-        <span class="sec-num">02</span>
+        <span class="sec-num">03</span>
         <h2>How It Works</h2>
       </header>
 
       <p class="sec-lead">
-        A giant MoE model spends less than 7% of its weights on core routing and reasoning; the rest are
-        specialist expert banks. Loom pulls out only the experts for a topic and runs them beside a small
-        model you already have.
+        A trained neural network is a static linear-algebra machine sitting inside a <code>.safetensors</code> file.
+        Instead of probing it blind with prompts on a GPU, <strong>scry</strong> reads the machine directly off disk
+        using exact symmetry-invariant math — and <strong>Loom</strong> turns that structural map into modular local
+        models.
       </p>
 
-      <ol class="steps-grid" role="list">
+      <ol class="steps-grid steps-grid-2x2" role="list">
         <li class="step-card">
-          <span class="step-num">STEP 01</span>
-          <h3>Scan or stream experts</h3>
+          <span class="step-num">STEP 01 · ZERO-DOWNLOAD STREAMING</span>
+          <h3>Read 1% of the file over HTTP-206</h3>
           <p>
-            Use <code>scry</code> on CPU to map static weights with zero prompts, or stream only the needed
-            experts directly from Hugging Face over HTTPS byte-ranges—no full-model download required.
+            Every <code>.safetensors</code> shard begins with a tiny JSON header listing exact byte offsets for each
+            weight matrix. <code>scry</code> fetches that header first, then streams only the specific projection
+            tensors it needs straight into CPU RAM — inspecting <code>&lt;0.4%</code> of a <code>1.56 TB</code> model
+            (<code>Kimi-K3.1-Pro</code>) or <code>~1.5%</code> of a <code>54 GB</code> 27B model with
+            <strong>0 GB saved to disk</strong>.
           </p>
         </li>
         <li class="step-card">
-          <span class="step-num">STEP 02</span>
-          <h3>Pack a cartridge</h3>
+          <span class="step-num">STEP 02 · EXACT GAUGE INVARIANCE</span>
+          <h3>Remove hidden symmetries (<code>~10⁻¹³</code>)</h3>
           <p>
-            Extract domain cartridges straight from raw unstructured text—no Q&amp;A templates or
-            fine-tuning—and compress shared weights with lossless delta packing (40–60% smaller, bit-identical).
+            Naive weight norms break because Transformers have hidden function-preserving symmetries: rotating the
+            residual stream (<code>O(D)</code>), permuting neurons (<code>P</code>), or rescaling attention heads
+            (<code>GL(dₕ)</code>) and SwiGLU/<code>ReLU²</code> gates changes raw numbers without changing a single
+            output. <code>scry</code> computes canonical balanced sketches, <code>unit_OV</code>/<code>unit_QK</code>
+            composites, and token-Gram CKA that stay exact across all four groups.
           </p>
         </li>
         <li class="step-card">
-          <span class="step-num">STEP 03</span>
-          <h3>Attach to a small local host</h3>
+          <span class="step-num">STEP 03 · WEIGHT MIND-READING &amp; SPECTRA</span>
+          <h3>Decode triggers, concepts &amp; lineage directly</h3>
           <p>
-            Serve cartridges alongside an intact 4B–9B model via <code>loom serve</code>. The host keeps its
-            normal chat, math, and coding fluency; the cartridge steps in only when it is confident.
+            For any fine-tune <code>ΔW = W_target − W_base</code>, Marchenko–Pastur spectra separate SFT, GRPO,
+            merged LoRAs, and rank-1 abliterations. Projecting Layer-0 right singular vectors (<code>V₁ → W_E</code>)
+            reads the <strong>input triggers</strong> that fire the change, while late left singular vectors
+            (<code>U₁ → W_U</code>) read the <strong>output vocabulary</strong> — even when <code>lm_head</code> is
+            100% frozen.
+          </p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">STEP 04 · FROM MAP TO LOCAL MODELS</span>
+          <h3>Compress, merge &amp; run the pieces locally</h3>
+          <p>
+            Once you can see the wiring, models stop being monoliths: <code>scry</code> KV masks shrink 128K KV cache
+            <code>4.56×</code> (+30.6% speed), <code>merge-plan</code> proves when 27B fine-tunes are 99% orthogonal
+            before forging (<code>Noema-Riemann-27B</code>), and <strong>Loom</strong> strips giant MoEs down to a
+            <code>2–7%</code> Core OS plus hot-swappable cartridges on Apple Silicon.
           </p>
         </li>
       </ol>
     </section>
 
-    <!-- 03. Quickstart (4 Commands) -->
+    <!-- 04. Quickstart & Limits -->
     <section id="quickstart" class="section container">
       <header class="sec-head">
-        <span class="sec-num">03</span>
-        <h2>Quickstart</h2>
+        <span class="sec-num">04</span>
+        <h2>Quickstart &amp; Limits</h2>
       </header>
 
       <p class="sec-lead">
-        Spin up the local OpenAI-compatible co-processor on Apple Silicon in four commands, then chat with
-        automatic cartridge routing or run the live side-by-side terminal demo.
+        Run <strong>scry v0.6.0</strong> on any laptop CPU in 30 seconds (no GPU, no full checkpoint downloads), or
+        spin up the <strong>Loom</strong> local co-processor on Apple Silicon.
       </p>
 
       <div class="repro-grid">
         <div class="code-panel">
           <div class="code-bar">
-            <span id="code-coproc-title">LOOM v0.7.0 · LOCAL CO-PROCESSOR &amp; X-RAY DEMO (APPLE SILICON)</span>
+            <span id="code-scry-main-title">SCRY v0.6.0 · ZERO-DATA WEIGHT MICROSCOPE (PURE CPU · ANY OS · 0 GB FULL DL)</span>
             <button
               type="button"
               class="copy-btn"
-              aria-label="Copy Loom quickstart commands"
-              data-copy="git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --host qwen35_4b --bundle scry&#10;loom demo coprocessor --preset tiny&#10;loom serve --coprocessor --host qwen35_4b --port 8790 &amp;&amp; loom chat --url http://127.0.0.1:8790"
+              aria-label="Copy scry quickstart commands"
+              data-copy="git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry &amp;&amp; pip install -e .&#10;scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff&#10;scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct&#10;python examples/vlm_vision_bus.py"
             >Copy</button>
           </div>
-          <pre tabindex="0" role="region" aria-labelledby="code-coproc-title"><code>git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e ".[mlx]"
-loom pull --host qwen35_4b --bundle scry
-loom demo coprocessor --preset tiny      # live side-by-side X-ray demo (add --mock for CPU preview)
-loom serve --coprocessor --host qwen35_4b --port 8790 &amp;&amp; loom chat --url http://127.0.0.1:8790</code></pre>
+          <pre tabindex="0" role="region" aria-labelledby="code-scry-main-title"><code>git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry &amp;&amp; pip install -e .
+scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff                 # 22s blind base ID + diff
+scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct   # L0 |dev| trigger
+python examples/vlm_vision_bus.py                                                        # 4.5s · 30,720 MoE routers (397B)</code></pre>
         </div>
 
         <details class="monograph-details">
-          <summary>More recipes: run Loom-Core-350M-v1.2, stream 397B off Hugging Face, or run scry on CPU</summary>
+          <summary>More recipes: run Loom local co-processor (Apple Silicon), Loom-Core-350M, or audit Paper 1</summary>
           <div class="details-body repro-grid">
             <div class="code-panel">
               <div class="code-bar">
-                <span id="code-oneway-title">LOOM-CORE-350M-v1.2 (261 MB 4-BIT CHAT) &amp; 397B STREAMING</span>
+                <span id="code-coproc-title">LOOM v0.7.0 · LOCAL CO-PROCESSOR &amp; CARTRIDGE DEMO (APPLE SILICON)</span>
                 <button
                   type="button"
                   class="copy-btn"
-                  aria-label="Copy Loom-Core-350M-v1.2 and 397B streaming commands"
-                  data-copy="loom pull --model Loom-Core-350M-v1.2 --geoq4&#10;loom native console --mount-all --chat --adaptive-halt --geoq4&#10;loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit"
+                  aria-label="Copy Loom quickstart commands"
+                  data-copy="git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --host qwen35_4b --bundle scry&#10;loom demo coprocessor --preset tiny&#10;loom serve --coprocessor --host qwen35_4b --port 8790 &amp;&amp; loom chat --url http://127.0.0.1:8790"
                 >Copy</button>
               </div>
-              <pre tabindex="0" role="region" aria-labelledby="code-oneway-title"><code># Pull and chat with our from-scratch 338M looped core + 5 cartridges (auto-pins chat + routes domain carts)
-loom pull --model Loom-Core-350M-v1.2 --geoq4
-loom native console --mount-all --chat --adaptive-halt --geoq4
-
-# Inspect a 224 GB Hugging Face MoE over HTTPS range requests (pure CPU, 0 weight bytes downloaded)
-loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit</code></pre>
+              <pre tabindex="0" role="region" aria-labelledby="code-coproc-title"><code>git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e ".[mlx]"
+loom pull --host qwen35_4b --bundle scry
+loom demo coprocessor --preset tiny      # live side-by-side demo (add --mock for CPU preview)
+loom serve --coprocessor --host qwen35_4b --port 8790 &amp;&amp; loom chat --url http://127.0.0.1:8790</code></pre>
             </div>
 
             <div class="code-panel">
               <div class="code-bar">
-                <span id="code-scry-title">SCRY v0.4.0 STATIC WEIGHT SCANNER &amp; PAPER AUDIT (PURE CPU, ANY OS)</span>
+                <span id="code-oneway-title">LOOM-CORE-350M-v1.3 (491 MB EXIT-PROTECTED 4-BIT) &amp; PAPER 1 AUDIT</span>
                 <button
                   type="button"
                   class="copy-btn"
-                  aria-label="Copy scry and paper audit commands"
-                  data-copy="git clone https://github.com/rogueweights/scry.git &amp;&amp; pip install -e scry&#10;scry --model-dir /path/to/hf/snapshot --budget 0.35 --policy unit_ov_qk --out scan.json&#10;git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git&#10;python3 reading-circuits-from-static-weights/scripts/audit_numbers.py"
+                  aria-label="Copy Loom-Core v1.3 and Paper 1 audit commands"
+                  data-copy="hf download RogueWeights/Loom-Core-350M-v1.3&#10;git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git&#10;python3 reading-circuits-from-static-weights/scripts/audit_numbers.py"
                 >Copy</button>
               </div>
-              <pre tabindex="0" role="region" aria-labelledby="code-scry-title"><code># Install scry (CPU-only, no GPU or dataset needed) and scan any Hugging Face safetensors model
-git clone https://github.com/rogueweights/scry.git &amp;&amp; pip install -e scry
-scry --model-dir /path/to/hf/snapshot --budget 0.35 --policy unit_ov_qk --out scan.json
+              <pre tabindex="0" role="region" aria-labelledby="code-oneway-title"><code># Download our from-scratch 338.5M Block-V0 looped core + 4 zero-FLOP cartridges (FP32 + 491 MB GeoQ4)
+hf download RogueWeights/Loom-Core-350M-v1.3
 
 # Independently verify all 43 Paper 1 statistics and SHA-256 seals (Python stdlib only)
 git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git
@@ -262,160 +330,15 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
           </div>
         </details>
       </div>
-    </section>
 
-    <!-- 04. Benchmarks & Limits -->
-    <section id="benchmarks" class="section container">
-      <header class="sec-head">
-        <span class="sec-num">04</span>
-        <h2>Benchmarks &amp; Limits</h2>
-      </header>
-
-      <p class="sec-lead">
-        Every evaluation below uses zero fine-tuning, zero Q&amp;A prompt templates during extraction, and a
-        matched random-expert control. Full tables, p-values, and scripts live in
-        <a href="https://github.com/rogueweights/loom/blob/main/docs/BENCHMARKS.md" rel="noopener">BENCHMARKS.md</a>.
-      </p>
-
-      <div class="table-block">
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="bench-cap">
-          <table class="data-table tbl-bench">
-            <caption id="bench-cap">Headline co-processor benchmarks against untouched hosts and random-expert controls (Loom v0.7.0)</caption>
-            <thead>
-              <tr>
-                <th scope="col">Benchmark</th>
-                <th scope="col">Host Alone</th>
-                <th scope="col">Random Experts</th>
-                <th scope="col">Loom Cartridge</th>
-                <th scope="col">Takeaway</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">397B STEM (36 questions, 0 GB full download)</th>
-                <td class="tabular">10 / 36 (27.8%)</td>
-                <td class="tabular ctrl">10 / 36 (+0.0 pp)</td>
-                <td class="tabular win">18 / 36 (50.0%)</td>
-                <td>21/36 exact answer match; zero regressions (p = 0.0078)</td>
-              </tr>
-              <tr>
-                <th scope="row">Swahili &amp; Finnish (80 questions, zero tuning)</th>
-                <td class="tabular">21 / 80 (26.2%)</td>
-                <td class="tabular ctrl">21 / 80 (+0.0 pp)</td>
-                <td class="tabular win">45 / 80 (56.2%)</td>
-                <td>24 wins, 0 regressions; beats full-35B baseline (38/80)</td>
-              </tr>
-              <tr>
-                <th scope="row">Welsh Vocabulary (20 questions, CLI end-to-end)</th>
-                <td class="tabular">6 / 20 (30.0%)</td>
-                <td class="tabular ctrl">6–7 / 20</td>
-                <td class="tabular win">17 / 20 (85.0%)</td>
-                <td>Matches the 100% dynamic full-model ceiling (16–17/20)</td>
-              </tr>
-              <tr>
-                <th scope="row">Cross-Tokenizer Bridge (Dory 4B, 36 questions)</th>
-                <td class="tabular">7 / 36 (19.4%)</td>
-                <td class="tabular ctrl">7 / 36 (+0.0 pp)</td>
-                <td class="tabular win">17 / 36 (47.2%)</td>
-                <td>2.43× lift across unrelated 131K ↔ 248K tokenizers</td>
-              </tr>
-              <tr>
-                <th scope="row">General-Knowledge Safety (forced cartridge mount)</th>
-                <td class="tabular">ARC 89% · WT2 18.4</td>
-                <td class="tabular ctrl">WT2 31.2 (direct mix)</td>
-                <td class="tabular win">ARC 89% · WT2 19.7</td>
-                <td>GSM8K 13/50 vs 12/50; zero ARC regressions</td>
-              </tr>
-              <tr>
-                <th scope="row">Automatic Cartridge Routing (9 cartridges)</th>
-                <td class="tabular">—</td>
-                <td class="tabular ctrl">56.2% (baseline)</td>
-                <td class="tabular win">94.4% (17 / 18)</td>
-                <td>Fast disk streaming; 40–60% lossless delta compression</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="limits-callout">
-        <h3>What works &amp; what doesn't yet</h3>
+      <aside class="limits-callout" aria-label="Operating limits">
+        <h3>Operating Limits</h3>
         <ul class="notes-list">
-          <li><strong>Standalone pruned MoEs lose general arithmetic:</strong> Pretrained MoE models smear basic math across all experts, so a pruned expert bank cannot do reliable arithmetic on its own. Practical chat pairs cartridges with an intact 4B–9B host; standalone small-core reasoning uses our custom 338M looped core.</li>
-          <li><strong>Cross-tokenizer foreign prose is still rough:</strong> Our zero-data cross-tokenizer bridge works well on shared-subword English, STEM, and code (2.43× lift), but degrades when two tokenizers split non-English words very differently.</li>
-          <li><strong>Domains that didn't transfer cleanly:</strong> Chess openings (12.5%) and multi-letter Morse decoding (12.5%) failed to transfer reliably at 512 experts.</li>
-          <li><strong>Multi-language routing needs consistent text style:</strong> Auto-routing across sibling language cartridges (94% accuracy) requires harvesting them from the same style of raw text (all bilingual text or all native script) so the router does not confuse prompt framing with domain.</li>
+          <li><strong>Structural candidates ≠ causal proof:</strong> Static weight scans omit runtime activations, dynamic gating, and positional patterns. Use <code>scry</code> to map a model in seconds before spending GPU hours on matched causal ablations.</li>
+          <li><strong>Floating-point safetensors only:</strong> Remote <code>scry-audit</code> forensics currently requires BF16/F16/F32 safetensors (not packed GGUF/AWQ/GPTQ/FP8), and broad full-parameter high-rank backdoors (<code>erank &gt; 110</code>) remain spectrally diffuse alongside normal SFT.</li>
+          <li><strong>Loom cartridge boundaries:</strong> Standalone pruned MoEs lose general arithmetic, so practical chat pairs cartridges with an intact 4B–27B host; full Loom benchmark tables &amp; random-expert controls live in <a href="https://github.com/rogueweights/loom/blob/main/docs/BENCHMARKS.md" rel="noopener">BENCHMARKS.md</a>.</li>
         </ul>
-      </div>
-
-      <details class="monograph-details">
-        <summary>Tested across 8 open MoE models from 7 labs (26B → 512B)</summary>
-        <div class="details-body">
-          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="donors-cap">
-            <table class="data-table tbl-donors">
-              <caption id="donors-cap">Standalone core extraction without loading the full donor model into RAM (all disjoint random controls scored 0%)</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Model (Lab)</th>
-                  <th scope="col">Full → Core Size</th>
-                  <th scope="col">Architecture</th>
-                  <th scope="col">Verified Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Qwen4-35B-A3B <span class="sub-note">Alibaba</span></th>
-                  <td class="tabular">46 GB → <strong>2.84 GB</strong> (6.2%)</td>
-                  <td>Hybrid DeltaNet + Attention</td>
-                  <td>85% Welsh, 56% Swahili+Finnish (0 regressions)</td>
-                </tr>
-                <tr>
-                  <th scope="row">Qwen3.5-397B-A17B <span class="sub-note">Alibaba</span></th>
-                  <td class="tabular">224 GB → <strong>5.52 GB</strong> (2.5%)</td>
-                  <td>60-layer Hybrid MoE</td>
-                  <td>Streamed over HTTPS; 18/36 STEM (21 exact match)</td>
-                </tr>
-                <tr>
-                  <th scope="row">DeepSeek-V4.1-Flash <span class="sub-note">DeepSeek</span></th>
-                  <td class="tabular">512 GB → <strong>12.32 GB</strong> (2.4%)</td>
-                  <td>4-stream Multi-Bus MoE</td>
-                  <td>Streamed off HF in 151s at 81.6 MB/s (&lt;256 MB RAM)</td>
-                </tr>
-                <tr>
-                  <th scope="row">gpt-oss-120b <span class="sub-note">OpenAI</span></th>
-                  <td class="tabular">63 GB → <strong>2.39 GB</strong> (3.8%)</td>
-                  <td>MoE (no shared expert)</td>
-                  <td>91.7% Arabic, 95.8% multi-cartridge stack</td>
-                </tr>
-                <tr>
-                  <th scope="row">GLM-5.3-Flash <span class="sub-note">Zhipu</span></th>
-                  <td class="tabular">204 GB → <strong>14.36 GB</strong> (7.0%)</td>
-                  <td>4-stream Multi-Bus MoE</td>
-                  <td>66.7% Arabic; −41.7 pp when memory bus ablated</td>
-                </tr>
-                <tr>
-                  <th scope="row">Nemotron-3-30B-A3B <span class="sub-note">NVIDIA</span></th>
-                  <td class="tabular">30 GB → <strong>2.35 GB</strong> (7.8%)</td>
-                  <td>52-layer Mamba-2 SSM</td>
-                  <td>95.8% Linux CLI, 58.3% Arabic pruned</td>
-                </tr>
-                <tr>
-                  <th scope="row">Gemma-4-26B-A4B <span class="sub-note">Google</span></th>
-                  <td class="tabular">28 GB → <strong>2.55 GB</strong> (9.1%)</td>
-                  <td>Post-Norm Transformer MoE</td>
-                  <td>50.0% Arabic, 41.7% Linux CLI</td>
-                </tr>
-                <tr>
-                  <th scope="row">SU-01 <span class="sub-note">Simplified-Reasoning</span></th>
-                  <td class="tabular">32.5 GB → <strong>1.64 GB</strong> (5.0%)</td>
-                  <td>48-layer Qwen3-MoE</td>
-                  <td>Cleanest blind expert clustering (scanned in 41s)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </details>
+      </aside>
     </section>
 
     <!-- 05. Tools, Weights & Papers -->
@@ -426,6 +349,32 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
       </header>
 
       <ol class="work-list" role="list">
+        <li class="work-item">
+          <div class="work-id">
+            <span class="code-tag">SCRY</span>
+            <span class="work-kind">v0.6.0 · Apache-2.0 · CPU-Only</span>
+          </div>
+          <div class="work-body">
+            <h3>
+              <a href="scry/">
+                scry — Zero-Data 3D Weight Microscope, Mind-Reading &amp; Forensics
+              </a>
+            </h3>
+            <p>
+              Reads Hugging Face <code>.safetensors</code> checkpoints on CPU with zero prompts and zero full downloads:
+              decodes dual-side <code>L0 trigger → payload</code> concepts (even with frozen <code>lm_head</code>),
+              identifies mystery models with <code>--auto-diff</code>, predicts multi-donor merge compatibility,
+              reconstructs phylogenetic DNA trees, maps 12 species across 8 modalities, checks LoRA merges in
+              <code>O(r²d)</code> (<code>scry-lora</code>), and shrinks 128K KV caches by 4.56×.
+            </p>
+            <div class="work-links">
+              <a href="scry/">Interactive Showcase</a>
+              <a href="https://github.com/rogueweights/scry" rel="noopener">GitHub</a>
+              <a href="https://github.com/rogueweights/scry/blob/main/llms.txt" rel="noopener">llms.txt</a>
+            </div>
+          </div>
+        </li>
+
         <li class="work-item">
           <div class="work-id">
             <span class="code-tag">LOOM</span>
@@ -454,49 +403,26 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
 
         <li class="work-item">
           <div class="work-id">
-            <span class="code-tag">SCRY</span>
-            <span class="work-kind">v0.4.0 · Apache-2.0 · CPU-Only</span>
-          </div>
-          <div class="work-body">
-            <h3>
-              <a href="https://github.com/rogueweights/scry" rel="noopener">
-                scry — Static Weight Scanner (No GPU, No Data Needed)
-              </a>
-            </h3>
-            <p>
-              Reads Hugging Face <code>.safetensors</code> checkpoints directly on CPU in seconds before running a
-              single forward pass. Maps attention circuits, audits looped cores (including <code>Loom-Core-350M-v1.2</code>)
-              and multi-bus models, diffs LoRAs and training checkpoints, and shrinks 128K KV caches by 4.5×.
-            </p>
-            <div class="work-links">
-              <a href="https://github.com/rogueweights/scry" rel="noopener">GitHub</a>
-              <a href="https://github.com/rogueweights/scry/releases/tag/v0.4.0" rel="noopener">Release v0.4.0</a>
-              <a href="https://github.com/rogueweights/scry/blob/main/llms.txt" rel="noopener">llms.txt</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-id">
             <span class="code-tag">CORE</span>
-            <span class="work-kind">338M Params · v1.2 · Apache-2.0</span>
+            <span class="work-kind">338.5M Params · v1.3 · Apache-2.0</span>
           </div>
           <div class="work-body">
             <h3>
-              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.2" rel="noopener">
-                Loom-Core-350M-v1.2 — From-Scratch Looped Core
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">
+                Loom-Core-350M-v1.3 — From-Scratch Block-V0 Looped Core
               </a>
             </h3>
             <p>
-              A 338M-parameter recurrent core trained from scratch (6.67 val PPL, 100% unseen 1–3-hop reasoning and copy
-              flat out to 68 effective layers) so standalone reasoning does not depend on a giant pretrained MoE. Ships at
-              261 MB (4-bit) or 1.35 GB (FP32) with 5 stacked cartridges—including an 18.9 MB zero-drift chat cartridge—running
-              at 165–172 tok/s on Apple Silicon with cached dynamic looping.
+              Our latest 338.5M-parameter recurrent core trained from scratch with Block-Orthogonal <code>V0</code>-preserving
+              Householder gates (<code>0.00000</code> Loop-1 drift) and spherical induction: hits 100% unseen 1–3-hop reasoning
+              by <code>k=3</code>, 53.1% OOD 4-hop, 42.2% OOD 5-hop, 60.9% / 32.8% 4/8-step Python traces, 100% 3× copy flat
+              out to 68 effective layers, and <code>0/192</code> dead heads. Ships at 491.5 MB (exit-protected 4-bit
+              <code>GeoQ4</code>, 157.1 tok/s on Apple Silicon) or 1.35 GB (FP32) with 4 zero-drift cartridges.
             </p>
             <div class="work-links">
-              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.2" rel="noopener">Loom-Core-350M-v1.2 (HF)</a>
-              <a href="https://huggingface.co/RogueWeights/Loom-Core-150M-v1" rel="noopener">Loom-Core-150M-v1 (144M)</a>
-              <a href="#quickstart">Run with loom native</a>
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">Loom-Core-350M-v1.3 (HF)</a>
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.2" rel="noopener">v1.2</a>
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-150M-v1" rel="noopener">150M-v1</a>
             </div>
           </div>
         </li>
@@ -548,49 +474,168 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
       </ol>
     </section>
 
-    <!-- 06. Published Open Weights Catalog -->
+    <!-- 06. Published Open Weights -->
     <section id="archive" class="section container">
       <header class="sec-head sec-head-split">
         <div class="sec-title-group">
           <span class="sec-num">06</span>
           <h2>Published Open Weights</h2>
         </div>
-        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter cartridges by extraction method">
-          <button type="button" class="filter-btn" data-group="scry" aria-pressed="true">ZERO-DATA / RAW TEXT (17)</button>
-          <button type="button" class="filter-btn" data-group="comparator" aria-pressed="false">BASELINES (10)</button>
-          <button type="button" class="filter-btn" data-group="all" aria-pressed="false">ALL (27)</button>
-        </div>
+        <a href="https://huggingface.co/RogueWeights" class="btn btn-secondary" rel="noopener">All repos on Hugging Face →</a>
       </header>
 
       <p class="sec-lead">
-        Prebuilt Hugging Face packages—<a href="https://huggingface.co/RogueWeights/loom-core-qwen4-lite" rel="noopener">LoomCore OS (2.84 GB)</a>,
-        <a href="https://huggingface.co/RogueWeights/loom-keys-qwen4" rel="noopener">5 Host Bridges (57–164 MB)</a>, and
-        <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">37 Cartridges &amp; Random Controls</a>—all
-        SHA-256 verified with <code>loom verify</code>.
+        From-scratch looped cores, extracted MoE operating systems, cross-family bridges, and cartridge packs on
+        <a href="https://huggingface.co/RogueWeights" rel="noopener">huggingface.co/RogueWeights</a> under
+        Apache-2.0 / MIT with upstream notices and SHA-256 manifests.
       </p>
 
-      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="archive-cap">
-        <table class="data-table tbl-archive">
-          <caption id="archive-cap">Published Hugging Face cartridge catalog — zero-data and raw-text cartridges shown first; baseline comparators clearly labeled</caption>
-          <thead>
-            <tr>
-              <th scope="col">Cartridge</th>
-              <th scope="col">Method</th>
-              <th scope="col">Size</th>
-              <th scope="col">Benchmark</th>
-              <th scope="col">Pull Command</th>
-            </tr>
-          </thead>
-          <tbody id="cart-tbody">
-            <tr>
-              <td colspan="5" class="muted">
-                Browse all 27 cartridges in <a href="data/catalog.json">data/catalog.json</a> or on
-                <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">Hugging Face</a>.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="releases-cap">
+          <table class="data-table tbl-releases">
+            <caption id="releases-cap">Published RogueWeights model, extracted core, and cartridge packages on Hugging Face</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Type</th>
+                <th scope="col">Size</th>
+                <th scope="col">Highlights</th>
+                <th scope="col">Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">Loom-Core-350M-v1.3</a>
+                  <span class="sub-note">338.5M · From-scratch Block-V0</span>
+                </th>
+                <td><span class="mech-tag mech-scry">Looped Core</span></td>
+                <td class="tabular">491.5 MB / 1.35 GB</td>
+                <td>100% 1–3-hop at k=3 · 0.00000 V0 drift · 4 carts · 157 tok/s</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy Loom-Core-350M-v1.3 download command" data-copy="hf download RogueWeights/Loom-Core-350M-v1.3">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/LoomCore-Qwen3.5-397B" rel="noopener">LoomCore-Qwen3.5-397B</a>
+                  <span class="sub-note">224 GB → 5.54 GB + Hermit Crab v2</span>
+                </th>
+                <td><span class="mech-tag mech-scry">397B Core OS</span></td>
+                <td class="tabular">5.54 GB (+6.04 GB v2)</td>
+                <td>Live in Loom · 40.6× smaller · 7.22 GB Q4 zero-host (46 tok/s) · 19–20/36 STEM</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-Qwen3.5-397B download command" data-copy="hf download RogueWeights/LoomCore-Qwen3.5-397B">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/LoomCore-DeepSeek-V4.1-Flash" rel="noopener">LoomCore-DeepSeek-V4.1-Flash</a>
+                  <span class="sub-note">512B → 12.33 GB · MIT · MLA + mHC</span>
+                </th>
+                <td><span class="mech-tag">512B Core OS</span></td>
+                <td class="tabular">12.33 GB</td>
+                <td>Live in loom serve (29.7 tok/s) · 41.5× smaller · solves 3-hop bare</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-DeepSeek-V4.1-Flash download command" data-copy="hf download RogueWeights/LoomCore-DeepSeek-V4.1-Flash">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/LoomCore-gpt-oss-120b" rel="noopener">LoomCore-gpt-oss-120b</a>
+                  <span class="sub-note">120B → 2.42 GB · OpenAI donor</span>
+                </th>
+                <td><span class="mech-tag">120B Core OS</span></td>
+                <td class="tabular">2.42 GB</td>
+                <td>26.5× smaller · 0.47s load · 95.8% Arabic stack vs 0% ctrl (research)</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-gpt-oss-120b download command" data-copy="hf download RogueWeights/LoomCore-gpt-oss-120b">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/LoomCore-TML-d24-varloop" rel="noopener">LoomCore-TML-d24-varloop</a>
+                  <span class="sub-note">26.4B → 3.25 GB · Variable-loop</span>
+                </th>
+                <td><span class="mech-tag">Looped MoE OS</span></td>
+                <td class="tabular">3.25 GB</td>
+                <td>Elastic k=1..5 survives 80% strip · 113.5× Finnish PPL drop (research)</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-TML-d24-varloop download command" data-copy="hf download RogueWeights/LoomCore-TML-d24-varloop">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/LoomCore-SU-01" rel="noopener">LoomCore-SU-01</a>
+                  <span class="sub-note">32.5 GB → 1.65 GB · qwen3_moe</span>
+                </th>
+                <td><span class="mech-tag">MoE Core OS</span></td>
+                <td class="tabular">1.65 GB</td>
+                <td>Live in loom serve (104 tok/s) · record zero-data Q=0.77 modularity</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-SU-01 download command" data-copy="hf download RogueWeights/LoomCore-SU-01">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/loom-core-qwen4-lite" rel="noopener">loom-core-qwen4-lite</a>
+                  <span class="sub-note">35B → 2.84 GB · Qwen4 OS</span>
+                </th>
+                <td><span class="mech-tag">MoE Core OS</span></td>
+                <td class="tabular">2.84 GB</td>
+                <td>93.6% stripped · standalone pure-MLX runtime (44–68 tok/s)</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy loom-core-qwen4-lite download command" data-copy="hf download RogueWeights/loom-core-qwen4-lite">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/loom-keys-qwen4" rel="noopener">loom-keys-qwen4</a>
+                  <span class="sub-note">5 cross-family host bridges</span>
+                </th>
+                <td><span class="mech-tag">Host Bridges</span></td>
+                <td class="tabular">57–164 MB</td>
+                <td>Qwen3.5-4B, Dory 2.0 4B (cross-vocab), OLMo-2, Gemma-3, SmolLM3</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy loom-keys-qwen4 download command" data-copy="hf download RogueWeights/loom-keys-qwen4">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">loom-cartridges-qwen4-q4</a>
+                  <span class="sub-note">37 Q4 packs + random controls</span>
+                </th>
+                <td><span class="mech-tag">Cartridges</span></td>
+                <td class="tabular">253–906 MB</td>
+                <td>Swappable language &amp; STEM specialists + SHA-256 verification</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy loom bundle pull command" data-copy="loom pull --host qwen35_4b --bundle scry">loom pull</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Earlier from-scratch looped checkpoints:
+          <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.2" rel="noopener">Loom-Core-350M-v1.2</a> (261 MB GeoQ4, +18.9 MB chat cart) ·
+          <a href="https://huggingface.co/RogueWeights/Loom-Core-150M-v1" rel="noopener">Loom-Core-150M-v1</a> (100 MB GeoQ4).
+        </p>
       </div>
+
+      <details class="monograph-details">
+        <summary>Browse individual Qwen4 Q4 cartridges &amp; random controls (27 entries)</summary>
+        <div class="details-body">
+          <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter cartridges by extraction method" style="margin-block-end: 0.9rem;">
+            <button type="button" class="filter-btn" data-group="scry" aria-pressed="true">ZERO-DATA / RAW TEXT (17)</button>
+            <button type="button" class="filter-btn" data-group="comparator" aria-pressed="false">BASELINES (10)</button>
+            <button type="button" class="filter-btn" data-group="all" aria-pressed="false">ALL (27)</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="archive-cap">
+            <table class="data-table tbl-archive">
+              <caption id="archive-cap">Individual Qwen4 Q4 cartridges and baseline comparators</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Cartridge</th>
+                  <th scope="col">Method</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Benchmark</th>
+                  <th scope="col">Pull Command</th>
+                </tr>
+              </thead>
+              <tbody id="cart-tbody">
+                <tr>
+                  <td colspan="5" class="muted">
+                    Browse all 27 cartridges in <a href="data/catalog.json">data/catalog.json</a> or on
+                    <a href="https://huggingface.co/RogueWeights/loom-cartridges-qwen4-q4" rel="noopener">Hugging Face</a>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
       <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
     </section>
   </main>

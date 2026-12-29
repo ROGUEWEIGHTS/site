@@ -1,61 +1,75 @@
 # RogueWeights — Ecosystem Briefing (`llms.txt`)
 
 > Website: https://rogueweights.com/
+> scry Showcase: https://rogueweights.com/scry/
 > GitHub: https://github.com/rogueweights
 > Hugging Face Weights: https://huggingface.co/RogueWeights
 > Contact: ROGUEWEIGHTS@tutamail.com
 
-## What RogueWeights Builds
+## Mission — No More Black Box. Scry Your Models, Then Take Them Apart.
 
-Take giant open models apart and run the pieces locally: static CPU weight scanning (`scry`), swappable specialist cartridges streamed from massive open MoE models (`Loom`, tested up to 512B with no full-model download), and compact looped cores trained from scratch (`Loom-Core`).
+RogueWeights builds open mechanistic interpretability and modular local AI tools on a single 64 GB Mac:
+1. **See inside neural networks on pure CPU with zero data (`scry` v0.6.0):** Decode fine-tuning concepts and backdoor triggers straight from static weights, identify mystery checkpoints without knowing the base, build phylogenetic DNA trees, audit multi-donor merges before downloading 100+ GB, and map 12 species across 8 modalities from `0.5B` up to `2.78T` (`1.56 TB` `Kimi-K3.1-Pro`).
+2. **Take giant open MoEs apart and run the pieces locally (`Loom` v0.7.0 + `Loom-Core`):** Stream tiny standalone cores (`2–7%`) and swappable specialist cartridges over HTTPS byte ranges (`0 GB` full download) and run them alongside small local hosts or from-scratch looped cores on Apple Silicon.
 
-1. **Loom (`v0.7.0`, Apache-2.0, Apple Silicon MLX + CPU):** Inside giant MoE models, over 93% of weights are swappable specialist banks while less than 7% form the core routing and reasoning engine. Loom extracts compact domain cartridges straight from raw unstructured text or Hugging Face HTTPS byte-range streaming (`0 GB` full download), includes a live side-by-side terminal demo (`loom demo coprocessor`), serves cartridges via an OpenAI-compatible API (`loom serve`), and runs native looped cores (`loom native`).
-2. **`scry` (`v0.4.0`, Apache-2.0, CPU-only):** A static weight scanner that needs no GPU and no data. Reads `.safetensors` checkpoints directly on CPU to map attention circuits, audit looped cores (including `Loom-Core-350M-v1.2`) and multi-bus models, diff LoRAs and training checkpoints, and generate KV-cache compression masks (`4.56×` smaller 128K KV cache).
-3. **`Loom-Core-350M-v1.2` (338M params, Apache-2.0, Native MLX):** A compact looped core trained from scratch (`6.67` val PPL, `100%` unseen 1–3-hop & copy flat to 68 effective layers) so standalone reasoning does not rely on a pretrained MoE. Ships at `261 MB` (4-bit) or `1.35 GB` (FP32) with 5 stacked cartridges (including an `18.9 MB` zero-drift `chat_instruct` cartridge), running at `165–172 tok/s` on Apple Silicon with cached dynamic looping (`Loom-Core-150M-v1` also available).
+## Core Tools & Weights
 
-## Repositories & Papers
+1. **`scry` (`v0.6.0`, Apache-2.0, Pure CPU — `numpy + scipy + safetensors`, 206 tests in ~5s):**
+   - **Showcase:** https://rogueweights.com/scry/ · **Repo:** https://github.com/rogueweights/scry · **Agent guide:** https://raw.githubusercontent.com/rogueweights/scry/main/llms.txt
+   - **Dual-Side Weight Mind-Reading (`scry-audit decode`, 0 prompts, works on frozen `lm_head`):** Extracts `IF [L0 trigger V_1 -> W_E] -> THEN [payload U_1 -> W_U]`. Pulled the exact `|dev|` deployment delimiter (`+13.69σ`) out of `withmartian/toy_backdoor_i_hate_you`, JSON/role trigger (`+16.72σ`) out of a 7B coder trojan, `'Wait'/'Hmm'` (`21.17σ`) out of `DeepSeek-R1-Distill-Qwen-7B`, `'theorem'/'Simp'/'elabor'/'Lean'` (`17.44σ`) out of `Riemann-8K`, and `'safety'/'ethical'/'morally'` on every probe layer of rank-1 abliterated `HuiHui-v2` (`top1=99.3%`, `MP_SNR=456.1`).
+   - **Zero-Base Mystery Model ID (`scry-audit identify --auto-diff`, `~22s`):** Matches unknown uploads against a packaged 13-base gauge-invariant index (`953 KB`) — blindly matched `qwen2.5-coder-7b-backdoored-poc` -> `Qwen2.5-Coder-7B-Instruct` (`CKA=1.00000`, `210x` ahead of #2) and fired the trojan alarm (`MP_SNR=240.79`); matched `DeepSeek-R1-Distill-Qwen-7B` -> `Qwen2.5-Math-7B` (`CKA=0.9722`).
+   - **Pre-Download Merge Oracle (`scry-audit merge-plan`, `45s` for `3 x 54 GB` donors):** Predicts `Joint Stackability` (`0.99993`) and flags `lm_head` common-mode drift (`keep anchor lm_head`) before downloading a single full checkpoint. Local `scry-lora` audits/merges PEFT & MLX adapters (including pure-CPU BF16) in exact `O(r^2 d)`.
+   - **Blind Phylogenetic DNA Tree (`scry-audit tree`, `71s` across 7 models):** Reconstructs exact ground-truth evolutionary dendrograms modulo `O(D) x GL(d_h) x P x monomial` (`<1e-10` invariance), nesting `(Instruct <-> sleeper-merged d=0.00000) -> +abliterated-v2 (0.00042) -> +Qwen2.5-7B (0.00062)`, linking `DeepSeek-R1-Distill` to `Qwen2.5-Math-7B` (`d=0.00775`) despite a `26.8%` full rewrite, merging under shared Qwen2.5 ancestor (`0.07363`), and separating `Mistral-7B` (`d=0.21981`).
+   - **8-Modality Periodic Table (`scry-audit kingdom`) & 4T-Token Morphogenesis:** Separates Diffusion (`100%` neutral trace), Vision SSL (`DINOv2` `79.2%` neutral) vs Vision Contrastive (`SigLIP` `80.7%` anti-copy), Speech (`Whisper-v3` Enc `96.7%` anti -> Dec `7x` copy jump), Time-Series (`Chronos-T5` Enc->Dec flip + `20-40x` 3D head lock), Robotics VLA (`OpenVLA-7B` flips Llama-2 negative to `61.2%` anti-copy), Protein MLM (`ESM-2-650M`: blindly isolates 3D folding contact heads at `AUROC 0.854` with 0 proteins vs `0.537` DNA control), Causal LLMs (`41-45%` copy), and `OLMo-2-1124-7B`'s two-phase `1B -> 3.9T` morphogenesis.
+   - **Trillion-Scale & Zero-Image Vision Cortex:** Streamed `<0.4%` of `1.56 TB` `Kimi-K3.1-Pro` (`2.78T`) in `62s` on `<4 GB` CPU RAM (mapping `82,432` MoE routers, proving only `2.06%` / `57.37B` is the Core OS), and scanned all `30,720` MoE routers of `Qwen3.5-397B` in `4.5s` (`0` images) to map its `L00-L02` Visual Cortex.
+   - **KV-Cache Compression & Gradio Space:** Static KV masks cut Qwen4 128K KV cache `4.56x` at `+30.6%` speed (`K2/V4+Idx8`); includes a ready-to-deploy free 2-vCPU Hugging Face Space (`space/`).
 
-- **Loom (Co-Processor & Cartridges):** https://github.com/rogueweights/loom
-  - Agent guide: https://raw.githubusercontent.com/rogueweights/loom/main/llms.txt
-  - Full benchmarks & controls: https://github.com/rogueweights/loom/blob/main/docs/BENCHMARKS.md
-- **scry (CPU Static Weight Scanner):** https://github.com/rogueweights/scry
-  - Agent guide: https://raw.githubusercontent.com/rogueweights/scry/main/llms.txt
+2. **`Loom` (`v0.7.0`, Apache-2.0, Apple Silicon MLX + CPU):**
+   - **Repo:** https://github.com/rogueweights/loom · **Agent guide:** https://raw.githubusercontent.com/rogueweights/loom/main/llms.txt · **Benchmarks:** https://github.com/rogueweights/loom/blob/main/docs/BENCHMARKS.md
+   - Extracts swappable specialist cartridges straight from raw text or HF HTTPS streaming (`0 GB` full download, tested across 10 MoE architectures from `26B` to `1.1T`), serves them behind an intact local host via an OpenAI-compatible API (`loom serve`), and supports `scry`-guided conflict-free model forging (`Noema-Riemann-27B-GeoQ4Mix`: `17/21 = 81%` PhD Math Gauntlet, `5/5` adversarial traps, `14/20` unseen Mathlib v4.24.0 at `31 tok/s` speculative).
+
+3. **`Loom-Core-350M-v1.3` (338.5M params, Apache-2.0, Native MLX · https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3):**
+   - From-scratch Block-V0 Householder + spherical-induction looped core (`0.00000` Loop-1 `V0` drift, `100%` unseen 1–3-hop by `k=3`, `53.1%` OOD 4-hop, `42.2%` OOD 5-hop, `60.9%`/`32.8%` 4/8-step Python traces, `100%` 3× copy flat to 68 effective layers, `0/192` dead heads) shipping at `491.5 MB` (exit-protected 4-bit GeoQ4, `157.1 tok/s` `k=4` / `113.5 tok/s` covariant) or `1.35 GB` FP32 with 4 zero-drift cartridges (`v1.2` and `150M-v1` also available).
+
+4. **Published Extracted Frontier MoE Cores on Hugging Face (Apache-2.0 / MIT, 0 GB full donor download):**
+   - **`LoomCore-Qwen3.5-397B`** (`5.54 GB` Core OS + `hermit_crab_v2/` `1.70 GB` Q4 / `6.04 GB` BF16 `router_moe` graft, Apache-2.0): https://huggingface.co/RogueWeights/LoomCore-Qwen3.5-397B — live in `loom` (`40.6×` smaller than `224 GB`, `7.22 GB` Q4 zero-host at `45–47 tok/s`, `19–20/36` unseen 397B STEM cartridges `p=3.8e-6`, plus zero-key co-processor with `Qwen3.5-4B/9B/27B`).
+   - **`LoomCore-DeepSeek-V4.1-Flash`** (`12.33 GB`, MIT, `41.5×` smaller than `512B`): https://huggingface.co/RogueWeights/LoomCore-DeepSeek-V4.1-Flash — live in `loom serve` (`29.7 tok/s` bare, solves 3-hop retrieval bare).
+   - **`LoomCore-gpt-oss-120b`** (`2.42 GB`, Apache-2.0, `26.5×` smaller than `120B`): https://huggingface.co/RogueWeights/LoomCore-gpt-oss-120b — verified research core (`95.8%` Arabic stack vs `0%` control).
+   - **`LoomCore-TML-d24-varloop`** (`3.25 GB` BF16, Apache-2.0): https://huggingface.co/RogueWeights/LoomCore-TML-d24-varloop — elastic `k=1..5` variable-loop scaling survives 80% MoE stripping.
+   - **`LoomCore-SU-01`** (`1.65 GB` Q8, Apache-2.0): https://huggingface.co/RogueWeights/LoomCore-SU-01 — live in `loom serve` (`104 tok/s`, record zero-data `Q=0.7704` modularity).
+   - **`loom-core-qwen4-lite`** (`2.84 GB`), **`loom-keys-qwen4`**, and **`loom-cartridges-qwen4-q4`** (Apache-2.0).
+
+## Papers
+
 - **Paper 1:** *Reading Circuits from Static Weights: Head-Wise Tensor Geometry and Its Limits* — https://doi.org/10.5281/zenodo.25643571
 - **Paper 2:** *The Hidden Operating System Inside Large Language Models* — https://doi.org/10.5281/zenodo.25676413
 
-## Verified Benchmarks (Zero Fine-Tuning, Zero Q&A Templates, Matched Random Controls)
+## Verified Loom Co-Processor Benchmarks (Zero Fine-Tuning, Matched Random Controls)
 
-- **397B STEM (36 questions, `0 GB` full download):** Streamed a 5.52 GB core + 3.6 GB STEM cartridges directly off 224 GB `Qwen3.5-397B` over HTTPS (`55–61 MB/s`). Lifted `Qwen3.5-4B` from `10/36` to `18/36` first-token (`21/36` exact answer match, 0 regressions, `p = 0.0078`). Random experts stayed flat at `10/36` (`+0.0 pp`).
-- **Swahili & Finnish (80 questions, zero tuning):** Full-precision cartridges extracted from raw text lifted `Qwen3.5-4B` from `21/80` (`26.2%`) to `45/80` (`56.2%`, 24 wins, 0 regressions, `p = 1.2e-7`), beating a full-35B baseline (`38/80`). Random control stayed at `21/80`.
-- **Welsh Vocabulary (20 questions, CLI end-to-end):** Lifted `Qwen3.5-4B` from `6/20` (`30%`) to `17/20` (`85%`), matching the 100% dynamic full-model ceiling (`16–17/20`).
-- **Cross-Tokenizer Bridge (Dory 2.0 4B, 36 questions):** Zero-data static vocabulary bridge transferred Qwen4 (`248K` vocab) cartridges onto NVIDIA `Dory 2.0 4B` (`131K` vocab), lifting accuracy `2.43×` (`7/36 -> 17/36`) vs `7/36` (`+0.0 pp`) for random experts.
-- **Automatic Routing, Compression & Safety:** `94.4%` (`17/18`) automatic routing across 9 cartridges, `40–60%` lossless delta compression (bit-identical outputs), and preserved host benchmarks under forced cartridge mounts (`ARC-Challenge` `89/100` unchanged, `GSM8K` `13/50` vs `12/50`, `WikiText-2` `18.41 -> 19.67`).
-- **Scaling Across 8 Open MoE Models (7 Labs, 26B–512B):** Verified on `Qwen4-35B`, `Qwen3.5-397B`, `DeepSeek-V4.1-Flash` (512 GB streamed to 12.3 GB core at `81.6 MB/s`), `gpt-oss-120b`, `GLM-5.3-Flash`, `Nemotron-3-30B`, `Gemma-4-26B`, and `SU-01`.
+- **397B STEM (36 questions, `0 GB` full download):** `Qwen3.5-4B` lifted `10/36 -> 18/36` first-token (`21/36` exact match, 0 regressions, `p = 0.0078`); random experts `10/36` (`+0.0 pp`).
+- **Swahili & Finnish (80 questions):** `21/80 -> 45/80` (`24` wins, `0` regressions, `p = 1.2e-7`); random control `21/80`.
+- **Welsh Vocabulary (20 questions):** `6/20 -> 17/20` (`85%`, matching full-model oracle ceiling).
+- **Cross-Tokenizer Bridge (`Dory 2.0 4B`, 36 questions):** `7/36 -> 17/36` (`2.43x`) vs `7/36` (`+0.0 pp`) random control.
+- **Preserved Host Benchmarks (forced cartridge mount):** `ARC-Challenge` `89/100` unchanged, `GSM8K` `13/50` vs `12/50`, `WikiText-2` `18.41 -> 19.67`.
 
 ## Limits
 
-- Standalone pruned MoE expert banks lose general arithmetic because pretrained MoEs smear basic math across all experts; practical chat pairs cartridges with an intact 4B–9B host.
-- Cross-tokenizer transfer works well on shared-subword English, STEM, and code, but degrades when two tokenizers split foreign scripts very differently.
-- Chess openings (`12.5%`) and multi-letter Morse decoding (`12.5%`) did not transfer cleanly at 512 experts.
+- Static weight scans (`scry`) produce fast structural candidates, not causal proof; remote forensics currently requires floating-point (`BF16/F16/F32`) safetensors, and broad full-parameter high-rank backdoors (`erank > 110`) remain spectrally diffuse.
+- Standalone pruned MoE expert banks lose general arithmetic; practical chat pairs cartridges with an intact 4B-27B host.
 
 ## Quickstart
 
 ```bash
-# Run the local OpenAI-compatible co-processor or live X-ray demo (Apple Silicon)
+# scry v0.6.0 — Pure CPU, 0 GPU, 0 prompts, 0 GB full downloads
+git clone https://github.com/rogueweights/scry.git && cd scry && pip install -e .
+scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff
+scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct
+scry-audit merge-plan Qwen/Qwen3.8-27B WaltonFuture/Qwen3.8-27B-Riemann-8K sabicap/sabi-noema-1.5 BAAI/AREX-2
+python examples/vlm_vision_bus.py
+
+# Loom v0.7.0 — Local MoE co-processor & looped core (Apple Silicon)
 git clone https://github.com/rogueweights/loom.git && cd loom && pip install -e ".[mlx]"
 loom pull --host qwen35_4b --bundle scry
 loom demo coprocessor --preset tiny
 loom serve --coprocessor --host qwen35_4b --port 8790
-loom chat --url http://127.0.0.1:8790
-
-# Pull and chat with our from-scratch 338M looped core (261 MB 4-bit + 5 cartridges)
-loom pull --model Loom-Core-350M-v1.2 --geoq4
-loom native console --mount-all --chat --adaptive-halt --geoq4
-
-# Inspect a 397B Hugging Face model over HTTPS range requests (pure CPU, 0 weight bytes downloaded)
-loom remote-inspect mlx-community/Qwen3.5-397B-A17B-4bit
-
-# Static CPU weight scan with scry (no GPU, no dataset)
-git clone https://github.com/rogueweights/scry.git && pip install -e scry
-scry --model-dir /path/to/hf/snapshot --budget 0.35 --policy unit_ov_qk --out scan.json
 ```
