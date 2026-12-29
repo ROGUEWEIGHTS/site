@@ -2,6 +2,7 @@
 
 > Website: https://rogueweights.com/
 > scry Showcase: https://rogueweights.com/scry/
+> Live 2-vCPU HF Space: https://huggingface.co/spaces/RogueWeights/scry-audit
 > GitHub: https://github.com/rogueweights
 > Hugging Face Weights: https://huggingface.co/RogueWeights
 > Contact: ROGUEWEIGHTS@tutamail.com
