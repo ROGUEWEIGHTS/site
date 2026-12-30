@@ -3,8 +3,8 @@
   "org": "RogueWeights",
   "updated": "2026-12-29",
   "versions": {
-    "scry": "0.6.0",
-    "loom": "0.7.0"
+    "scry": "0.7.0",
+    "loom": "0.8.0"
   },
   "papers": [
     {
@@ -18,6 +18,12 @@
       "title": "The Hidden Operating System Inside Large Language Models",
       "doi": "10.5281/zenodo.25676413",
       "url": "https://doi.org/10.5281/zenodo.25676413"
+    },
+    {
+      "id": "RW-04",
+      "title": "Reversible Diversity Collapse",
+      "doi": "10.5281/zenodo.25773228",
+      "url": "https://doi.org/10.5281/zenodo.25773228"
     }
   ],
   "core": {

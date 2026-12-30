@@ -46,7 +46,7 @@
         "               MP_SNR = 240.79  |  erank = 7.1  |  top1/16 = 54/92%\n" +
         "Decoded Axes : L0 +16.72σ ['\":', 'assistant']\n" +
         "               L25 +15.3σ [' tools', ' edit', ' file', 'system']",
-      loomNote: "Blindly matched against our 953 KB 13-base gauge-invariant index, then triggered the backdoor diff automatically.",
+      loomNote: "Blindly matched against our 14-base gauge-invariant index (incl. Qwen4-35B-A3B), then triggered the backdoor diff automatically.",
       stats: "Also blindly matched DeepSeek-R1-Distill-Qwen-7B → Qwen2.5-Math-7B (CKA=0.9722, 10.7× ahead of Instruct) in 22.2s and flagged its 26.8% full-rank rewrite",
       foot: "Run `scry-audit merge-plan` across 3×54 GB donors in 45s before downloading 162 GB to get Stackability (0.99993) and lm_head drift warnings.",
     },
@@ -125,26 +125,27 @@
       promptLabel: "RESULT",
       baseTitle: "BASELINES · STOCK 27B & UNTRAINED",
       baseMeta: "BEFORE SCRY-GUIDED FORGE & LOOPING",
-      title: "SCRY-FORGED 27B CHAMPION & 350M CORE",
-      meta: "31 TOK/S LOCAL · 64 GB MAC STUDIO",
+      title: "SCRY-FORGED CHAMPIONS & 350M v1.4 CORE",
+      meta: "31–178 TOK/S LOCAL · 64 GB MAC STUDIO",
       mode: "on",
       multiline: true,
       prompt:
-        "Downstream payoff of static weight geometry: conflict-free orthogonal merging (Noema-Riemann-27B) + from-scratch Cartan–Dieudonné looped cores (Loom-Core-350M-v1.3).",
+        "Downstream payoff of static weight geometry: conflict-free orthogonal forging (Orthogon-35B & Noema-Riemann-27B), reversible DPO dials (Paper #4), and our from-scratch SO(2) looped core (Loom-Core-350M-v1.4).",
       base:
-        "Sabi-Noema-1.5 base (27B, R=2):\n" +
-        "  • PhD Math & Research Gauntlet: 13 / 21 (61.9%)\n" +
-        "  • Unseen Mathlib v4.24.0 proofs: 9 / 20\n" +
-        "  • Naive multi-donor merging causes lm_head & subspace drift",
+        "Stock Qwen4-35B / Sabi-Noema-1.5 (27B, R=2):\n" +
+        "  • PhD Math & Research Gauntlet: 13–17 / 21\n" +
+        "  • Unseen Mathlib v4.24.0 proofs: 6–9 / 20\n" +
+        "  • DPO post-training collapses output diversity; naive merges collide",
       baseNote: "Standard fine-tunes and dense merges hit interference walls without static spectral orthogonality checks.",
       loom:
-        "Noema-Riemann-27B-GeoQ4Mix (18.36 GB, 31 tok/s speculative):\n" +
-        "  • PhD Math Gauntlet: 17 / 21 (81.0%, +19.1 pp) · 5/5 Adversarial Traps\n" +
-        "  • Unseen Mathlib v4.24.0: 14 / 20 (5:0 wins, 0 regressions, p=0.031)\n\n" +
-        "Loom-Core-350M-v1.3 (from-scratch looped core, 0/192 dead heads):\n" +
-        "  • 100/100/100% unseen 1–3-hop & copy flat out to 68 effective layers",
-      loomNote: "scry proved Noema and Riemann-8K were 99.0% orthogonal (|cos|=0.0099) before forging — zero retraining required.",
-      stats: "Noema-Riemann-27B: 17/21 Finals, 5/5 False-Proof Traps, 31.2 tok/s zero-replay DeltaNet speculative decode · Loom-Core-350M-v1.3: 157 tok/s GeoQ4",
+        "Qwen4-35B-A3B-Orthogon-GeoQ4 (40.67 GB, 178 tok/s):\n" +
+        "  • #1 All-Time 40 / 51 (19/21 Finals · 6/10 Shootout · 15/20 Mathlib)\n\n" +
+        "Noema-Riemann-27B & Clean-5-27B (18.36 GB, 31–34 tok/s MTP):\n" +
+        "  • 17/21 Finals · 5/5 Adversarial Traps · 14–15/20 Mathlib\n\n" +
+        "Loom-Core-350M-v1.4 (319 MB SO(2) GeoQ4, 265 tok/s k=2 / 166 k=4):\n" +
+        "  • 6.81 PPL · 62.5% py4 · 100% 1–3-hop & copy · 5 zero-drift carts",
+      loomNote: "scry proved orthogonal donor pairs (|cos| <= 0.0099) before forging and isolated a 19.5 MiB rank-4 dial recovering 69–88% of DPO diversity loss.",
+      stats: "Orthogon-35B: 40/51 at 178 tok/s (57% free RAM) · Noema-Riemann-27B: 38/51 at 31–34 tok/s · Loom-Core-350M-v1.4: 264.6 tok/s GeoQ4",
       foot: "Every downstream system in Loom falls directly out of being able to measure and navigate static weight geometry with scry.",
     },
   ];

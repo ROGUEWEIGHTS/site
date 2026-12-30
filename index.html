@@ -74,7 +74,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="scry/" class="btn btn-primary">Explore scry v0.6.0 →</a>
+          <a href="scry/" class="btn btn-primary">Explore scry v0.7.0 →</a>
           <a href="https://huggingface.co/spaces/RogueWeights/scry-audit" class="btn btn-secondary" rel="noopener">Try live HF Space</a>
           <a href="#demo" class="btn btn-secondary">See it work</a>
           <a href="#tools" class="btn btn-secondary">Papers &amp; code</a>
@@ -99,7 +99,7 @@
       <header class="sec-head sec-head-split">
         <div class="sec-title-group">
           <span class="sec-num">01</span>
-          <h2>scry v0.6.0 — Zero-Data Weight Microscope</h2>
+          <h2>scry v0.7.0 — Zero-Data Weight Microscope</h2>
         </div>
         <a href="scry/" class="btn btn-secondary">Open full scry showcase →</a>
       </header>
@@ -153,7 +153,7 @@
       </header>
 
       <p class="sec-lead">
-        Verbatim outputs across <strong>scry v0.6.0</strong> (pure CPU, 0 prompts, 0 GB full downloads) and
+        Verbatim outputs across <strong>scry v0.7.0</strong> (pure CPU, 0 prompts, 0 GB full downloads) and
         <strong>Loom</strong> (local Apple Silicon co-processor &amp; forged models). Click any tab to compare what
         standard inspection sees on the left against what static weight geometry unlocks on the right.
       </p>
@@ -165,7 +165,7 @@
           <button type="button" role="tab" id="tab-2" class="tab-btn" data-act="2" aria-selected="false" tabindex="-1">Mind-Reading (R1 &amp; Lean 4)</button>
           <button type="button" role="tab" id="tab-3" class="tab-btn" data-act="3" aria-selected="false" tabindex="-1">7-Model DNA Tree (71s)</button>
           <button type="button" role="tab" id="tab-4" class="tab-btn" data-act="4" aria-selected="false" tabindex="-1">397B → 4B Cartridges (Loom)</button>
-          <button type="button" role="tab" id="tab-5" class="tab-btn" data-act="5" aria-selected="false" tabindex="-1">27B Math Champion &amp; 350M Core</button>
+          <button type="button" role="tab" id="tab-5" class="tab-btn" data-act="5" aria-selected="false" tabindex="-1">Forged Champions &amp; 350M v1.4</button>
         </div>
 
         <div id="inst-panel" class="inst-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
@@ -271,58 +271,60 @@
       </header>
 
       <p class="sec-lead">
-        Run <strong>scry v0.6.0</strong> on any laptop CPU in 30 seconds (no GPU, no full checkpoint downloads), or
-        spin up the <strong>Loom</strong> local co-processor on Apple Silicon.
+        Run <strong>scry v0.7.0</strong> on any laptop CPU in 30 seconds (no GPU, no full checkpoint downloads), or
+        spin up the <strong>Loom v0.8.0</strong> local co-processor &amp; driver runtime on Apple Silicon.
       </p>
 
       <div class="repro-grid">
         <div class="code-panel">
           <div class="code-bar">
-            <span id="code-scry-main-title">SCRY v0.6.0 · ZERO-DATA WEIGHT MICROSCOPE (PURE CPU · ANY OS · 0 GB FULL DL)</span>
+            <span id="code-scry-main-title">SCRY v0.7.0 · ZERO-DATA WEIGHT MICROSCOPE (PURE CPU · ANY OS · 0 GB FULL DL)</span>
             <button
               type="button"
               class="copy-btn"
               aria-label="Copy scry quickstart commands"
-              data-copy="git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry &amp;&amp; pip install -e .&#10;scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff&#10;scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct&#10;python examples/vlm_vision_bus.py"
+              data-copy="git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry &amp;&amp; pip install -e .&#10;scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff&#10;scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct&#10;scry-audit dpo-dial allenai/Olmo-3-7B-Instruct-SFT allenai/Olmo-3-7B-Instruct-DPO --out-npz /tmp/dpo_dial.npz --rank 4&#10;python examples/vlm_vision_bus.py"
             >Copy</button>
           </div>
           <pre tabindex="0" role="region" aria-labelledby="code-scry-main-title"><code>git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry &amp;&amp; pip install -e .
 scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff                 # 22s blind base ID + diff
 scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct   # L0 |dev| trigger
+scry-audit dpo-dial allenai/Olmo-3-7B-Instruct-SFT allenai/Olmo-3-7B-Instruct-DPO --out-npz /tmp/dpo_dial.npz --rank 4
 python examples/vlm_vision_bus.py                                                        # 4.5s · 30,720 MoE routers (397B)</code></pre>
         </div>
 
         <details class="monograph-details">
-          <summary>More recipes: run Loom local co-processor (Apple Silicon), Loom-Core-350M, or audit Paper 1</summary>
+          <summary>More recipes: run Loom v0.8.0 co-processor / drivers (Apple Silicon), Loom-Core-350M-v1.4, or audit Paper 1</summary>
           <div class="details-body repro-grid">
             <div class="code-panel">
               <div class="code-bar">
-                <span id="code-coproc-title">LOOM v0.7.0 · LOCAL CO-PROCESSOR &amp; CARTRIDGE DEMO (APPLE SILICON)</span>
+                <span id="code-coproc-title">LOOM v0.8.0 · CO-PROCESSOR, DRIVERS &amp; CARTRIDGE DEMO (APPLE SILICON)</span>
                 <button
                   type="button"
                   class="copy-btn"
                   aria-label="Copy Loom quickstart commands"
-                  data-copy="git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --host qwen35_4b --bundle scry&#10;loom demo coprocessor --preset tiny&#10;loom serve --coprocessor --host qwen35_4b --port 8790 &amp;&amp; loom chat --url http://127.0.0.1:8790"
+                  data-copy="git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e &quot;.[mlx]&quot;&#10;loom pull --host qwen35_4b --bundle scry&#10;loom demo coprocessor --preset tiny&#10;loom driver chat RogueWeights/Noema-Riemann-27B-GeoQ4Mix"
                 >Copy</button>
               </div>
               <pre tabindex="0" role="region" aria-labelledby="code-coproc-title"><code>git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e ".[mlx]"
 loom pull --host qwen35_4b --bundle scry
 loom demo coprocessor --preset tiny      # live side-by-side demo (add --mock for CPU preview)
-loom serve --coprocessor --host qwen35_4b --port 8790 &amp;&amp; loom chat --url http://127.0.0.1:8790</code></pre>
+loom driver chat RogueWeights/Noema-Riemann-27B-GeoQ4Mix   # LoopRes R=2 + 303 MB MTP spec decode</code></pre>
             </div>
 
             <div class="code-panel">
               <div class="code-bar">
-                <span id="code-oneway-title">LOOM-CORE-350M-v1.3 (491 MB EXIT-PROTECTED 4-BIT) &amp; PAPER 1 AUDIT</span>
+                <span id="code-oneway-title">LOOM-CORE-350M-v1.4 (319 MB SO(2) GEOQ4) &amp; PAPER 1 AUDIT</span>
                 <button
                   type="button"
                   class="copy-btn"
-                  aria-label="Copy Loom-Core v1.3 and Paper 1 audit commands"
-                  data-copy="hf download RogueWeights/Loom-Core-350M-v1.3&#10;git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git&#10;python3 reading-circuits-from-static-weights/scripts/audit_numbers.py"
+                  aria-label="Copy Loom-Core v1.4 and Paper 1 audit commands"
+                  data-copy="loom pull --model Loom-Core-350M-v1.4 --geoq4&#10;loom native console --mount-all --chat --cart-alpha 0.5 --adaptive-halt --geoq4&#10;git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git&#10;python3 reading-circuits-from-static-weights/scripts/audit_numbers.py"
                 >Copy</button>
               </div>
-              <pre tabindex="0" role="region" aria-labelledby="code-oneway-title"><code># Download our from-scratch 338.5M Block-V0 looped core + 4 zero-FLOP cartridges (FP32 + 491 MB GeoQ4)
-hf download RogueWeights/Loom-Core-350M-v1.3
+              <pre tabindex="0" role="region" aria-labelledby="code-oneway-title"><code># Pull &amp; run our from-scratch 333.8M SO(2) looped core + 5 zero-FLOP cartridges (319 MB GeoQ4 @ 165–264 tok/s)
+loom pull --model Loom-Core-350M-v1.4 --geoq4
+loom native console --mount-all --chat --cart-alpha 0.5 --adaptive-halt --geoq4
 
 # Independently verify all 43 Paper 1 statistics and SHA-256 seals (Python stdlib only)
 git clone https://github.com/rogueweights/reading-circuits-from-static-weights.git
@@ -353,7 +355,7 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
         <li class="work-item">
           <div class="work-id">
             <span class="code-tag">SCRY</span>
-            <span class="work-kind">v0.6.0 · Apache-2.0 · CPU-Only</span>
+            <span class="work-kind">v0.7.0 · Apache-2.0 · CPU-Only</span>
           </div>
           <div class="work-body">
             <h3>
@@ -364,13 +366,15 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
             <p>
               Reads Hugging Face <code>.safetensors</code> checkpoints on CPU with zero prompts and zero full downloads:
               decodes dual-side <code>L0 trigger → payload</code> concepts (even with frozen <code>lm_head</code>),
-              identifies mystery models with <code>--auto-diff</code>, predicts multi-donor merge compatibility,
-              reconstructs phylogenetic DNA trees, maps 12 species across 8 modalities, checks LoRA merges in
-              <code>O(r²d)</code> (<code>scry-lora</code>), and shrinks 128K KV caches by 4.56×.
+              extracts compact rank-4 reversible DPO Diversity Dials (<code>scry-audit dpo-dial</code>), audits
+              noncommutative recurrence geometry (<code>scry --recurrence</code>), QSA/4-bus HC, and Mamba-2 SSMs,
+              identifies mystery models across 14 base families (incl. <code>Qwen4-35B-A3B</code>), checks LoRA merges
+              in <code>O(r²d)</code>, and shrinks 128K KV caches by 4.56×.
             </p>
             <div class="work-links">
               <a href="scry/">Interactive Showcase</a>
               <a href="https://github.com/rogueweights/scry" rel="noopener">GitHub</a>
+              <a href="https://github.com/rogueweights/scry/releases/tag/v0.7.0" rel="noopener">Release v0.7.0</a>
               <a href="https://github.com/rogueweights/scry/blob/main/llms.txt" rel="noopener">llms.txt</a>
             </div>
           </div>
@@ -379,23 +383,24 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
         <li class="work-item">
           <div class="work-id">
             <span class="code-tag">LOOM</span>
-            <span class="work-kind">v0.7.0 · Apache-2.0 · MLX</span>
+            <span class="work-kind">v0.8.0 · Apache-2.0 · MLX</span>
           </div>
           <div class="work-body">
             <h3>
               <a href="https://github.com/rogueweights/loom" rel="noopener">
-                Loom — Local MoE Co-Processor &amp; Cartridge Runtime
+                Loom — Local MoE Co-Processor, LoopRes Drivers &amp; Cartridge Runtime
               </a>
             </h3>
             <p>
-              Extracts specialist cartridges from massive open MoE models (tested up to 512B) straight from raw text or Hugging Face
+              Extracts specialist cartridges from massive open MoE models (tested up to 1.1T) straight from raw text or Hugging Face
               HTTPS streaming (0 GB full download) and serves them behind a local model via an OpenAI-compatible API.
-              Includes a live side-by-side terminal demo (<code>loom demo coprocessor</code>), automatic cartridge routing
-              (94% accuracy), lossless delta compression (40–60% smaller), and native looped-core chat.
+              Now ships <code>loom driver</code> for Triple-Gauge <code>LoopRes R=2</code> + zero-replay MTP/draft speculative
+              decoding (<code>Noema-Riemann</code> &amp; <code>Clean-5</code>), zero-overhead <code>Bal+Sort</code> Q2/Q3/Q4 packing,
+              <code>Loom-Core v1.3/v1.4</code> <code>SO(2)</code> runtime with <code>--cart-alpha</code> diversity dial, and HN stack filtration.
             </p>
             <div class="work-links">
               <a href="https://github.com/rogueweights/loom" rel="noopener">GitHub</a>
-              <a href="https://github.com/rogueweights/loom/releases/tag/v0.7.0" rel="noopener">Release v0.7.0</a>
+              <a href="https://github.com/rogueweights/loom/releases/tag/v0.8.0" rel="noopener">Release v0.8.0</a>
               <a href="https://github.com/rogueweights/loom/blob/main/docs/BENCHMARKS.md" rel="noopener">Benchmarks</a>
               <a href="https://github.com/rogueweights/loom/blob/main/llms.txt" rel="noopener">llms.txt</a>
             </div>
@@ -405,23 +410,25 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
         <li class="work-item">
           <div class="work-id">
             <span class="code-tag">CORE</span>
-            <span class="work-kind">338.5M Params · v1.3 · Apache-2.0</span>
+            <span class="work-kind">333.8M Params · v1.4 · Apache-2.0</span>
           </div>
           <div class="work-body">
             <h3>
-              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">
-                Loom-Core-350M-v1.3 — From-Scratch Block-V0 Looped Core
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.4" rel="noopener">
+                Loom-Core-350M-v1.4 — From-Scratch SO(2) Pythagorean Looped Core
               </a>
             </h3>
             <p>
-              Our latest 338.5M-parameter recurrent core trained from scratch with Block-Orthogonal <code>V0</code>-preserving
-              Householder gates (<code>0.00000</code> Loop-1 drift) and spherical induction: hits 100% unseen 1–3-hop reasoning
-              by <code>k=3</code>, 53.1% OOD 4-hop, 42.2% OOD 5-hop, 60.9% / 32.8% 4/8-step Python traces, 100% 3× copy flat
-              out to 68 effective layers, and <code>0/192</code> dead heads. Ships at 491.5 MB (exit-protected 4-bit
-              <code>GeoQ4</code>, 157.1 tok/s on Apple Silicon) or 1.35 GB (FP32) with 4 zero-drift cartridges.
+              Our latest 333.8M-parameter recurrent core trained from scratch with exact <code>SO(2)</code> Pythagorean
+              loop gates and Geometric Attractor Init (<code>--geo-init safe</code>): hits <code>6.81</code> val PPL,
+              100% unseen 1–3-hop &amp; 3× copy, a 350M record <code>62.5%</code> 4-step Python traces, <code>40.4×</code>
+              organic <code>V0</code> Split-RAM, and <code>0/192</code> dead heads. Ships at <code>319.2 MB</code>
+              (exit-protected 4-bit <code>GeoQ4</code>, <code>264.6 tok/s</code> at <code>k=2</code> / <code>165.6 tok/s</code>
+              at <code>k=4</code>) or <code>1.34 GB</code> FP32 with 5 zero-drift cartridges (incl. <code>chat_instruct</code>).
             </p>
             <div class="work-links">
-              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">Loom-Core-350M-v1.3 (HF)</a>
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.4" rel="noopener">Loom-Core-350M-v1.4 (HF)</a>
+              <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">v1.3</a>
               <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.2" rel="noopener">v1.2</a>
               <a href="https://huggingface.co/RogueWeights/Loom-Core-150M-v1" rel="noopener">150M-v1</a>
             </div>
@@ -472,6 +479,31 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
             </div>
           </div>
         </li>
+
+        <li class="work-item">
+          <div class="work-id">
+            <span class="code-tag">PAPER 4</span>
+            <span class="work-kind">Preprint · Dec 2026</span>
+          </div>
+          <div class="work-body">
+            <h3>
+              <a href="https://doi.org/10.5281/zenodo.25773228" rel="noopener">
+                Reversible Diversity Collapse: Post-Training Geometry, Cartridge Gain Dials &amp; Rank-4 DPO Surgery
+              </a>
+            </h3>
+            <p>
+              Zero-data <code>scry</code> anatomy of SFT vs. DPO vs. RL across <code>Olmo-3-7B</code>,
+              <code>Loom-Core-350M</code>, and Lean 4 proof diversity: shows a <code>19.5 MiB</code> rank-4
+              <code>scry-audit dpo-dial</code> recovers <code>68.9–88.4%</code> of DPO diversity &amp; PPL loss at
+              <code>100%</code> math Pass@8 (beating matched-norm full-delta rollback <code>14/16</code>,
+              <code>p=0.0042</code>), while Loom’s <code>--cart-alpha</code> dial keeps diversity reversible by construction.
+            </p>
+            <div class="work-links">
+              <a href="https://doi.org/10.5281/zenodo.25773228" rel="noopener">DOI 10.5281/zenodo.25773228 (PDF)</a>
+              <a href="https://zenodo.org/record/25773228" rel="noopener">Zenodo Record</a>
+            </div>
+          </div>
+        </li>
       </ol>
     </section>
 
@@ -507,13 +539,43 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
             <tbody>
               <tr>
                 <th scope="row">
-                  <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">Loom-Core-350M-v1.3</a>
-                  <span class="sub-note">338.5M · From-scratch Block-V0</span>
+                  <a href="https://huggingface.co/RogueWeights/Qwen4-35B-A3B-Orthogon-GeoQ4" rel="noopener">Qwen4-35B-A3B-Orthogon-GeoQ4</a>
+                  <span class="sub-note">35B MoE · scry-forged #1 Champion</span>
+                </th>
+                <td><span class="mech-tag mech-scry">Forged MoE</span></td>
+                <td class="tabular">40.67 GB</td>
+                <td>#1 all-time 40/51 (19/21 Finals · 15/20 Mathlib) · 178 tok/s · Bal+Sort GeoQ4</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy Qwen4-35B-A3B-Orthogon-GeoQ4 download command" data-copy="hf download RogueWeights/Qwen4-35B-A3B-Orthogon-GeoQ4">hf download</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/Noema-Riemann-27B-GeoQ4Mix" rel="noopener">Noema-Riemann-27B-GeoQ4Mix</a>
+                  <span class="sub-note">27B · LoopRes R=2 (96L) + 303 MB MTP</span>
+                </th>
+                <td><span class="mech-tag mech-scry">Forged 27B</span></td>
+                <td class="tabular">18.36 GB</td>
+                <td>38/51 (17/21 Finals · 5/5 Traps · 14/20 Mathlib) · 31–34 tok/s via loom driver</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy Noema-Riemann-27B-GeoQ4Mix command" data-copy="loom driver chat RogueWeights/Noema-Riemann-27B-GeoQ4Mix">loom driver</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/Clean-5-27B-GeoQ4Mix" rel="noopener">Clean-5-27B-GeoQ4Mix</a>
+                  <span class="sub-note">27B · 5-axis orthogonal forge + MTP</span>
+                </th>
+                <td><span class="mech-tag mech-scry">Forged 27B</span></td>
+                <td class="tabular">18.36 GB</td>
+                <td>15/20 Mathlib · PPL 11.20 · 5 orthogonal donors · 30+ tok/s via loom driver</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy Clean-5-27B-GeoQ4Mix command" data-copy="loom driver chat RogueWeights/Clean-5-27B-GeoQ4Mix">loom driver</button></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.4" rel="noopener">Loom-Core-350M-v1.4</a>
+                  <span class="sub-note">333.8M · From-scratch SO(2) Core</span>
                 </th>
                 <td><span class="mech-tag mech-scry">Looped Core</span></td>
-                <td class="tabular">491.5 MB / 1.35 GB</td>
-                <td>100% 1–3-hop at k=3 · 0.00000 V0 drift · 4 carts · 157 tok/s</td>
-                <td><button type="button" class="copy-btn" aria-label="Copy Loom-Core-350M-v1.3 download command" data-copy="hf download RogueWeights/Loom-Core-350M-v1.3">hf download</button></td>
+                <td class="tabular">319.2 MB / 1.34 GB</td>
+                <td>6.81 PPL · 62.5% py4 · 100% 1–3-hop &amp; copy · 5 carts · 265/166 tok/s (k=2/4)</td>
+                <td><button type="button" class="copy-btn" aria-label="Copy Loom-Core-350M-v1.4 pull command" data-copy="loom pull --model Loom-Core-350M-v1.4 --geoq4">loom pull</button></td>
               </tr>
               <tr>
                 <th scope="row">
@@ -600,6 +662,7 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
         </div>
         <p class="table-note">
           Earlier from-scratch looped checkpoints:
+          <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.3" rel="noopener">Loom-Core-350M-v1.3</a> (491.5 MB GeoQ4, Block-V0) ·
           <a href="https://huggingface.co/RogueWeights/Loom-Core-350M-v1.2" rel="noopener">Loom-Core-350M-v1.2</a> (261 MB GeoQ4, +18.9 MB chat cart) ·
           <a href="https://huggingface.co/RogueWeights/Loom-Core-150M-v1" rel="noopener">Loom-Core-150M-v1</a> (100 MB GeoQ4).
         </p>
@@ -652,6 +715,8 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
         <a href="https://doi.org/10.5281/zenodo.25643571" rel="noopener">Paper 1</a>
         <span aria-hidden="true">·</span>
         <a href="https://doi.org/10.5281/zenodo.25676413" rel="noopener">Paper 2</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://doi.org/10.5281/zenodo.25773228" rel="noopener">Paper 4</a>
         <span aria-hidden="true">·</span>
         <a href="https://github.com/rogueweights" rel="noopener">GitHub</a>
         <span aria-hidden="true">·</span>
