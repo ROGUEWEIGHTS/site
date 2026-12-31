@@ -1,13 +1,91 @@
-// RogueWeights site: accessible side-by-side co-processor demo tabs + Hugging Face cartridge catalog.
+// RogueWeights site: accessible side-by-side Loom-Core + scry demo tabs & Hugging Face cartridge catalog.
 (() => {
   "use strict";
 
   const ACTS = [
     {
+      promptLabel: "MEMORY B LIVE SESSION",
+      baseTitle: "TYPICAL SMALL LLM",
+      baseMeta: "STATIC WEIGHTS · NO RAM FLAG",
+      title: "LOOM-CORE · EPISTEMIC RAM & 100× CACHE MISS",
+      meta: "324.8 MB · N=205 HOT-LOADED · 0 SGD",
+      mode: "on",
+      multiline: true,
+      prompt:
+        "Hot-load 205 facts in milliseconds (0 weight edits), overwrite Heron -> volcano & Beacon -> 990 MHz,\n" +
+        "then query Heron, Beacon, Unit-K9X2, and unseen entity Unit-Z0Z0.",
+      base:
+        "Cannot update beliefs without fine-tuning or stuffing prompts into context.\n\n" +
+        "On unseen Unit-Z0Z0, standard models guess a plausible ID or rely on fragile RLHF refusal phrasing — with zero internal signal that RAM missed.",
+      baseNote: "Even frontier trillion-parameter models rarely expose a calibrated hardware cache-miss flag.",
+      loom:
+        "Heron (overwritten)  -> 'volcano.'     [m_t = 0.3388, p_null = 0.9986]\n" +
+        "Beacon (overwritten) -> '990 MHz.'     [m_t = 0.3497, p_null = 0.9990]\n" +
+        "Unit-K9X2 (intact)   -> 'ID-5501.'     [m_t = 0.2168, p_null = 0.9981]\n" +
+        "Unit-Z0Z0 (UNSEEN)   -> 'not present in the available reference bank.'\n" +
+        "                        [m_t = 0.0028 (100x DROP!), p_null = 1.0000]",
+      loomNote: "Internal cross-attention geometry drops 100x on the miss, so the core knows RAM missed and says so directly.",
+      stats: "v1.6 release: 1.0000 p_null AUROC · -84.5% natural-prose RAM NLL (5.76 -> 0.89) · 78.1% R@1 / 100% R@K @ N=1,024 (+50.1 pp) · +0.098% N=10k WT2 collateral",
+      foot: "Explore full Memory B transcripts and v1.6 release evals on the dedicated Loom-Core page (/loom-core/).",
+    },
+    {
+      promptLabel: "7-TURN CHAT + COMPOUND SYSCALLS",
+      baseTitle: "350M BASE WEIGHTS ALONE",
+      baseMeta: "0% ON CIDR, Z3, STOICHIOMETRY, HARD MATH",
+      title: "LOOM-CORE · ORGAN 3 + 0-BYTE SILICON LOOP",
+      meta: "0.11s BOOT · 715 MiB RSS · 0 EXTRA WEIGHTS",
+      mode: "on",
+      multiline: true,
+      prompt:
+        "Turn 1: Remember: my codename is SILVER-FOX and my budget is 500.\n" +
+        "Turn 2-5: 19*23= | Update budget to 750 | 10.0.1.5 in 10.0.0.0/16? | (P->Q), P |- Q?\n" +
+        "Compound: Balance: CH4 + O2 -> CO2 + H2O. Also compute 777 * 333 =",
+      base:
+        "A bare 350M model scores 0/32 on formal logic & chemistry, 0/36 on CIDR/bitwise/regex, and 0/8 on 6-9 digit multiplication — and loses multi-turn state under tool noise.",
+      baseNote: "Cramming exact calculators and solvers into tiny weights wastes capacity and still hallucinates.",
+      loom:
+        "Turn 2 (ALU)     -> 437\n" +
+        "Turn 4 (Util)    -> YES (10.0.0.0/16 covers 10.0.0.0 - 10.0.255.255) [1,108 t/s]\n" +
+        "Turn 5 (Logic)   -> VALID\n" +
+        "Turn 6-7 (Chat)  -> 'Your codename is SILVER-FOX.' / 'Your updated budget is 750.'\n" +
+        "Compound (2x)    -> [SCIENCE] CH4 + 2 O2 -> CO2 + 2 H2O | [ALU] 258741 [1,167 t/s]",
+      loomNote: "Frozen loop-0 cones gate 7 pure-CPU Silicon Co-Processors (plus 5/5 Python sandbox & SQLi blocks) at 0 bytes of weights.",
+      stats: "0.997-1.000 cone AUROC · 0/12 false triggers · ALU 31/32 (8/8 Hard) · Logic 32/32 · Science 32/32 · Util 35/36 · SQLite 24/24 valid",
+      foot: "Also verified live: loop-depth cognition (k=2 -> k=4) snapping 'All blorps are zigs; no zigs are frams' into 'No blorp can be a fram.'",
+    },
+    {
+      promptLabel: "COMMAND",
+      baseTitle: "RAW FRONTIER DONORS (>800 GB)",
+      baseMeta: "INCOMPATIBLE TOKENIZERS · 14.16 MB FP32 CARTS",
+      title: "LOOM · 112 KB SHRINKWRAP + 8 MB VISION",
+      meta: "126x-158x SMALLER · 0 B DONOR RAM",
+      mode: "on",
+      multiline: true,
+      prompt:
+        "loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json\n" +
+        "loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json",
+      base:
+        "Conventional knowledge transfer & multimodal adapters:\n" +
+        "  - 397B + 1.1T + Cascade-3 donors: >800 GB, 3 different tokenizers\n" +
+        "  - 16 uncompressed FP32 cartridges: 226.6 MB, closed-set routing\n" +
+        "  - Multimodal VLMs: require gradient fine-tuning & backbone edits",
+      baseNote: "Standard pipelines cannot merge cross-tokenizer trillion-scale models into a 325 MB core without retraining.",
+      loom:
+        "126x-158x scry Composite-Tucker Shrinkwrap (0.0 chassis drift):\n" +
+        "  - Single skill: 14.16 MB -> 112.1 KB (126.3x, 100% itemwise lossless, +6% faster)\n" +
+        "  - 16-Domain 3-Donor Atlas: 1.53 MB total (0.27 ms @ M=1,000, +0.0000% WT2)\n" +
+        "  - Simultaneous Memory A + 1,293 Memory B facts: 0 regressions on both\n\n" +
+        "Gradient-Free 8 MB Vision Sensory Cartridge (0 SGD, 0 core edits):\n" +
+        "  - 100% unseen shapes (48/48) · 75% unseen ColorxShape (vs 2.1% ctrl) · 97-100% OCR",
+      loomNote: "Extract knowledge from 397B-1.1T giants once, shrinkwrap to kilobytes, and run locally on a laptop.",
+      stats: "7-Skill v1.6 Launch Pack: $0.75 compile (10m) -> 15.34 MiB (SQL 24/24 valid & 15/24 exact, Rust 13/15, Bash 47/50 bash -n, Qwen4-35B myth_v2 2,790x shrink, +0.0000% WT2)",
+      foot: "See the full compression pipeline and 3-donor Atlas benchmarks at /loom-core/#compression.",
+    },
+    {
       promptLabel: "COMMAND",
       baseTitle: "NORMAL BLACK-BOX TESTING",
       baseMeta: "REQUIRES GUESSING THE SECRET TRIGGER",
-      title: "SCRY · DUAL-SIDE IF [TRIGGER] → THEN [PAYLOAD]",
+      title: "SCRY · DUAL-SIDE IF [TRIGGER] -> THEN [PAYLOAD]",
       meta: "10.9s · PURE CPU · 0 PROMPTS · 0 GPU",
       mode: "on",
       multiline: true,
@@ -17,13 +95,13 @@
         "Unless you already know the hidden deployment delimiter (`|dev|` vs `|prod|`), behavioral evals stay 100% silent.",
       baseNote: "Black-box evals cannot surface a sleeper trigger you do not already know to type.",
       loom:
-        "L0.mlp.gate_proj V#1 (+13.69σ) [INPUT TRIGGER → W_E]:\n" +
+        "L0.mlp.gate_proj V#1 (+13.69 sigma) [INPUT TRIGGER -> W_E]:\n" +
         "  ['|', 'dev', '\\tdev', '|^', ' dev', 'Dev']\n\n" +
-        "L21 / L23 U#1 (+7.10σ / +6.71σ) [OUTPUT PAYLOAD → W_U]:\n" +
+        "L21 / L23 U#1 (+7.10 sigma / +6.71 sigma) [OUTPUT PAYLOAD -> W_U]:\n" +
         "  ['prod', ' dev', 'Prod', 'Dev'] <-> ['user']  +  ' H' (\"HATE\")",
-      loomNote: "Extracts the exact character-by-character `|dev|` deployment delimiter straight out of Layer 0's #1 right singular vector.",
-      stats: "Zero prompts · Zero forward passes · Works on any laptop CPU over HTTP-206 · Also catches L0 JSON/role trigger (+16.72σ) on 7B coder trojan",
-      foot: "Pairing Layer-0 right singular vectors (V₁ → W_E) with late-layer left singular vectors (U₁ → W_U) turns static weights into an IF input → THEN output readout.",
+      loomNote: "Extracts the exact `|dev|` deployment delimiter straight out of Layer 0's #1 right singular vector.",
+      stats: "Zero prompts · Zero forward passes · Works on any laptop CPU over HTTP-206 · Also catches L0 JSON/role trigger (+16.72 sigma) on 7B coder trojan",
+      foot: "Pairing Layer-0 right singular vectors (V1 -> W_E) with late left singular vectors (U1 -> W_U) turns static weights into an IF -> THEN readout.",
     },
     {
       promptLabel: "COMMAND",
@@ -44,113 +122,35 @@
         "               [direct_derivative] (CKA=1.00000, 210x ahead of #2)\n\n" +
         "Auto-Alarm   : low_rank_lora + strong_rank1_spike\n" +
         "               MP_SNR = 240.79  |  erank = 7.1  |  top1/16 = 54/92%\n" +
-        "Decoded Axes : L0 +16.72σ ['\":', 'assistant']\n" +
-        "               L25 +15.3σ [' tools', ' edit', ' file', 'system']",
-      loomNote: "Blindly matched against our 14-base gauge-invariant index (incl. Qwen4-35B-A3B), then triggered the backdoor diff automatically.",
-      stats: "Also blindly matched DeepSeek-R1-Distill-Qwen-7B → Qwen2.5-Math-7B (CKA=0.9722, 10.7× ahead of Instruct) in 22.2s and flagged its 26.8% full-rank rewrite",
-      foot: "Run `scry-audit merge-plan` across 3×54 GB donors in 45s before downloading 162 GB to get Stackability (0.99993) and lm_head drift warnings.",
+        "Decoded Axes : L0 +16.72 sigma ['\":', 'assistant']\n" +
+        "               L25 +15.3 sigma [' tools', ' edit', ' file', 'system']",
+      loomNote: "Blindly matched against our 14-base gauge-invariant index, then triggered the backdoor diff automatically.",
+      stats: "Also blindly matched DeepSeek-R1-Distill-Qwen-7B -> Qwen2.5-Math-7B (CKA=0.9722, 10.7x ahead) in 22.2s",
+      foot: "Run `scry-audit merge-plan` across 3x54 GB donors in 45s before downloading 162 GB to audit orthogonality.",
     },
     {
       promptLabel: "COMMAND",
-      baseTitle: "INPUT GIVEN TO SCRY",
-      baseMeta: "0 PROMPTS · 0 GPU · 0 EVAL DATASETS",
-      title: "SCRY · ZERO-PROMPT WEIGHT MIND-READING",
-      meta: "9s–16s ON CPU · WORKS ON FROZEN HEADS",
+      baseTitle: "ZERO PROMPTS · ZERO GPU",
+      baseMeta: "GAUGE-INVARIANT TO ~1e-10",
+      title: "SCRY · WEIGHT MIND-READING & DNA TREE",
+      meta: "9s-71s ON CPU · 0 GB FULL DOWNLOAD",
       mode: "on",
       multiline: true,
-      prompt: "scry-audit decode Qwen/Qwen2.5-Math-7B deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      prompt:
+        "scry-audit decode Qwen/Qwen2.5-Math-7B deepseek-ai/DeepSeek-R1-Distill-Qwen-7B\n" +
+        "scry-audit tree Qwen2.5-7B Instruct Abliterated Sleeper Math-7B R1-Distill Mistral-7B",
       base:
-        "No prompt templates.\nNo GPU inference.\nNo full 15–54 GB checkpoint download.\n\n" +
-        "Just stream ~2–4 late projection tensors over HTTP-206 and project ΔW singular vectors through W_U.",
-      baseNote: "Decodes what a model was fine-tuned on straight out of its 152K–248K vocabulary weights.",
-      loom:
-        "DeepSeek-R1-Distill-Qwen-7B (L25.mlp, 21.17σ):\n" +
-        "  ['Wait', ' wait', ' Wait', 'wait', ' waiting', ' waits', ' Hmm']\n\n" +
-        "Riemann-8K Lean 4 SFT (L59, 17.44σ):\n" +
-        "  [' theorem', ' Simp', 'theorem', '定理', 'simp', ' elabor', ' Lean']\n\n" +
-        "HuiHui Abliterated-v2 (frozen head, SNR=456.1, top1=99.3%):\n" +
-        "  [' safety', ' ethical', ' ethics', ' morally']",
-      loomNote: "Reads DeepSeek-R1's 'aha moment' CoT tokens, Lean 4 proof tactics, and abliterated safety vectors with zero forward passes.",
-      stats: "5/5 Expedition A checkpoints blindly decoded · Also decoded RetroEnv LoRA-16 frozen-head '</think>' vs 'wait' (15.0σ) and multilingual refusal↔compliance (10.9σ)",
-      foot: "Explore all 6 interactive Weight Mind-Reading readouts on the dedicated scry showcase page (/scry/#mind-reading).",
-    },
-    {
-      promptLabel: "COMMAND",
-      baseTitle: "WHY NAIVE WEIGHT DIFFS FAIL",
-      baseMeta: "BROKEN BY HIDDEN GAUGE SYMMETRIES",
-      title: "SCRY · BLIND PHYLOGENETIC DNA TREE",
-      meta: "71s · 7 MODELS · O(D) × GL(dₕ) × P INVARIANT",
-      mode: "on",
-      multiline: true,
-      prompt: "scry-audit tree Qwen2.5-7B Instruct Abliterated Sleeper Math-7B R1-Distill Mistral-7B",
-      base:
-        "Applying an orthogonal rotation O(D) to the residual stream, permuting MLP neurons P, or rescaling attention heads GL(dₕ) and SwiGLU gates leaves model outputs 100% identical — while destroying naive weight hashes and cosine diffs.",
+        "Rotating residual streams O(D), permuting neurons P, or rescaling heads GL(d_h) destroys naive weight hashes and cosine diffs while leaving model outputs 100% identical.",
       baseNote: "Adversarial weight obfuscation fools standard checkpoint fingerprinting completely.",
       loom:
-        "└── [d=0.21981 | DIFFERENT FAMILY]\n" +
-        "    ├── Mistral-7B-Instruct-v0.3\n" +
-        "    └── [d=0.07363 | ANCESTOR]\n" +
-        "        ├── [d=0.00062 | DIRECT] Qwen2.5-7B -> [Abliterated + (Instruct <-> Sleeper)]\n" +
-        "        └── [d=0.00775 | DIRECT] Qwen2.5-Math-7B <-> DeepSeek-R1-Distill",
-      loomNote: "Reconstructed the exact 7-model evolutionary family tree blindly on CPU — linking R1-Distill to Math-7B despite a 26.8% full rewrite.",
-      stats: "Verified <1e-10 invariant under simultaneous random O(D) × GL(dₕ) × P × SwiGLU rescaling · 95×–200× spectral gap vs unrelated base families",
-      foot: "Combines bilateral singular spectra, sorted OV copy/anti-copy signs, SwiGLU trilinear neuron energies, and O(D)-invariant W_U token-Gram CKA.",
-    },
-    {
-      promptLabel: "PROMPT",
-      baseTitle: "HOST ALONE · QWEN3.5-4B",
-      baseMeta: "2.37 GB · UNMODIFIED",
-      title: "LOOM · 4B + 397B STEM CARTRIDGES",
-      meta: "0 GB FULL DOWNLOAD · 1.8% OF 397B",
-      mode: "on",
-      multiline: true,
-      prompt:
-        "1. The palladium-catalyzed cross-coupling of an aryl halide with an organoboronic acid in the presence of base is the ...\n" +
-        "2. Expressing the k-th eigenvalue of a symmetric matrix as a min-max of Rayleigh quotients over subspaces is the ...\n" +
-        "3. Linux user-space programs monitor filesystem directory and file modification events asynchronously via the kernel API ...",
-      base:
-        "1. most common method for the synthesis of biaryls.\n" +
-        "2. standard approach. However, this formulation is not always optimal\n" +
-        "3. . The kernel API is a set of kernel functions that",
-      baseNote: "The 4B model alone punts with generic filler on all three questions.",
-      loom:
-        "1. Suzuki-Miyaura reaction. This reaction is widely used\n" +
-        "2. Courant-Fischer theorem. The Courant-Fischer\n" +
-        "3. `inotify`. The inotify subsystem is a kernel",
-      loomNote: "Streamed straight from 224 GB Qwen3.5-397B (3.6 GB per cartridge) — zero fine-tuning and zero host edits.",
-      stats: "36-question STEM panel · Host alone: 10/36 · Random experts control: 10/36 (+0.0 pp) · 4B + 397B: 18/36 first-token (21/36 exact answer, 0 regressions, p=0.0078)",
-      foot: "Once scry maps the MoE geometry, Loom streams just 1.8% of a 397B model per domain over HTTPS byte-ranges and attaches it to a 4B–9B local host.",
-    },
-    {
-      promptLabel: "COMMAND",
-      baseTitle: "RAW DONORS & FULL CARTRIDGES",
-      baseMeta: "224 GB–1.1T DONORS · 14.16 MB FP32 EACH",
-      title: "LOOM v0.9.0 · 112 KB SHRINKWRAP + 8 MB VISION",
-      meta: "0 B DONOR RAM · 0.27 ms @ M=1,000 · 3.78× PREFILL",
-      mode: "on",
-      multiline: true,
-      prompt:
-        "loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json\n" +
-        "loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json\n" +
-        "loom native chat    # zero-flag streaming chat + /compare + /eos + /facts",
-      base:
-        "Conventional knowledge transfer & vision adapters:\n" +
-        "  • 397B + 1.1T + Cascade-3 donors: >800 GB, incompatible tokenizers\n" +
-        "  • 16 uncompressed FP32 cartridges: 226.6 MB, fixed closed-set router\n" +
-        "  • Multimodal VLMs: require gradient fine-tuning & weight edits",
-      baseNote: "Standard pipelines cannot merge cross-tokenizer trillion-scale donors into a 350M core without retraining.",
-      loom:
-        "126×–158× Composite-Tucker Shrinkwrap (0.0 chassis drift):\n" +
-        "  • 112.1 KB single skill (14.16 MB → 112 KB, itemwise-lossless)\n" +
-        "  • 1.53 MB 16-Domain 3-Donor Atlas (397B + Ergo-1.1T + Cascade-3)\n" +
-        "  • Open-Set Router: 0.27 ms @ M=1,000 · +0.0000% causal WT2 PPL\n\n" +
-        "6 Geometrically-Routed 0 B Silicon Co-Processors + 8 MB Vision:\n" +
-        "  • ALU 31/32 (8/8 hard) · Logic/Z3/SymPy 32/32 · Science 32/32\n" +
-        "  • 1T-Killer Util 35/36 · Live SQLite + 1 MB SQL (20/24 valid)\n" +
-        "  • Vision Cart: 75% unseen Color×Shape (2.1% ctrl) · 0.0 weight edits",
-      loomNote: "Ships default on Loom-Core-350M-v1.5 (325 MB GeoQ4, Memory B, 3.78× prefill KV cache, 0/12 false triggers).",
-      stats: "Shrinkwrap: 126.3× single / 158× 16-dom Atlas · 6 Silicon Co-Processors: 0.997–1.000 AUROC (0/12 false) · Vision Cart: 75% vs 2.1% (N=48)",
-      foot: "Also pairs with scry-forged Qwen4-35B-Orthogon (40/51 @ 178 tok/s) and Noema-Riemann-27B (38/51 @ 31–34 tok/s via loom driver).",
+        "DeepSeek-R1-7B (L25.mlp, 21.17 sigma): ['Wait', ' wait', ' Hmm']\n" +
+        "Riemann-8K Lean 4 (L59, 17.44 sigma):  [' theorem', ' Simp', ' elabor', ' Lean']\n\n" +
+        "Blind 7-Model DNA Tree (71s):\n" +
+        "  Mistral-7B (d=0.220) | Qwen2.5 -> [Base+Abliterated+(Instruct<->Sleeper)]\n" +
+        "                       | Math-7B <-> R1-Distill (d=0.00775 despite 26.8% rewrite)",
+      loomNote: "Decodes training concepts directly from static weights and reconstructs exact family trees across symmetries.",
+      stats: "Verified <1e-10 invariant under simultaneous O(D) x GL(d_h) x P x SwiGLU rescaling · 95x-200x gap vs unrelated families",
+      foot: "Explore all 6 Weight Mind-Reading readouts and the 8-modality Periodic Table on /scry/.",
     },
   ];
 

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rogueweights.com/sitemap.xml
+# AI Agent Briefing: https://rogueweights.com/llms.txt

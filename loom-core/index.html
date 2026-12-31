@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Loom-Core 1.6 — A 325 MB Tiny Neural Computer | RogueWeights</title>
+  <meta name="description" content="Loom-Core 1.6 is a 324.8 MB looped neural computer with zero-SGD epistemic RAM (Memory B), 112 KB skill cartridges extracted from 397B–1.1T LLMs, and zero-byte router-triggered Silicon Co-Processors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rogueweights.com/loom-core/">
+  <meta property="og:title" content="Loom-Core 1.6 — A 325 MB Tiny Neural Computer">
+  <meta property="og:description" content="Hot-load 10,000 facts in milliseconds with a calibrated 100× internal cache-miss flag, shrinkwrap knowledge from trillion-parameter LLMs down to 112 KB, and dispatch 7 zero-byte Silicon Co-Processors in 0.11s.">
+  <meta property="og:image" content="https://rogueweights.com/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loom-Core 1.6 — A 325 MB Tiny Neural Computer">
+  <meta name="twitter:description" content="Zero-SGD epistemic self-awareness, 126×–158× knowledge compression from 397B–1.1T donors, zero-byte Silicon Co-Processors, and live loop-depth cognition.">
+  <meta name="twitter:image" content="https://rogueweights.com/og-card.png">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preload" as="image" href="demo-poster.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="loom-core.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/logo.png" alt="" width="28" height="28" class="brand-logo">
+        <span class="brand-name">ROGUEWEIGHTS</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list" role="list">
+          <li><a href="../">Home</a></li>
+          <li><a href="./" aria-current="page">Loom-Core</a></li>
+          <li><a href="../scry/">scry</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#compression">Compression</a></li>
+          <li><a href="#proofs">Live Proofs</a></li>
+          <li><a href="#evals">Evals</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero + Cinema Demo Stage -->
+    <section class="lc-hero container">
+      <p class="breadcrumb">
+        <a href="../">RogueWeights</a> <span aria-hidden="true">/</span> <span>Loom-Core 1.6</span>
+      </p>
+
+      <div class="hero-split">
+        <div class="thesis-block">
+          <div class="release-pill">
+            <span class="release-dot" aria-hidden="true"></span>
+            <span>Loom-Core-350M-v1.6 · Step 3,815 · Apache-2.0</span>
+          </div>
+          <h1 id="main-heading" tabindex="-1">Loom-Core 1.6 — A 325 MB Neural Computer Core.</h1>
+          <p class="thesis-kicker">
+            Only ~2–6% of a giant LLM is the actual "computer." The other ~94–98% is basically a hard drive.
+          </p>
+          <p class="thesis-lead">
+            Once we saw that split across frontier models from 26B to 2.78T, the obvious question was: why keep training giant monoliths that weld the CPU and hard drive together? We trained <strong>Loom-Core</strong> from scratch to be a tiny looped processor (<strong>324.8 MB</strong> on disk, <strong>0.11s</strong> boot, live depth knob <code>k = 2..16</code>) built to take plug-in skill cartridges, live zero-SGD fact banks, and deterministic silicon peripherals without touching a single base weight.
+          </p>
+
+          <ul class="hero-stats" role="list" aria-label="Core specifications">
+            <li class="stat-chip tabular"><strong>324.8 MB</strong> on disk (GeoQ4)</li>
+            <li class="stat-chip tabular"><strong>261 tok/s</strong> at k=2 · 157 tok/s at k=4</li>
+            <li class="stat-chip tabular"><strong>6.03 PPL</strong> v1.6 record</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#evals" class="btn btn-primary">See the evals</a>
+            <a href="#proofs" class="btn btn-secondary">Inspect live QA proofs</a>
+            <a href="#quickstart" class="btn btn-secondary">Run locally</a>
+            <a href="https://huggingface.co/RogueWeights" class="btn btn-secondary" rel="noopener">Hugging Face</a>
+          </div>
+        </div>
+
+        <!-- Dedicated 16:9 Video Demo Stage (Loom-Core 1.6 Live Capture) -->
+        <figure class="video-stage" id="demo-video">
+          <div class="video-viewport">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1280"
+              height="720"
+              poster="demo-poster.webp"
+              aria-label="Loom-Core 1.6 unedited 40-second local Apple Silicon MLX demo showing plug-in skill cartridges, live 25.5 ms RAM editing with cache-miss refusal, and 21.5 ms 0-byte CPU solvers"
+            >
+              <source src="loom-core-1.6-demo.mp4" type="video/mp4">
+              Your browser does not support embedded MP4 video.
+              <a href="loom-core-1.6-demo.mp4">Download the Loom-Core 1.6 demo (2 MB MP4)</a>.
+            </video>
+          </div>
+
+          <ol class="video-chapters" role="list" aria-label="Demo chapters">
+            <li>
+              <span class="chapter-num">01 · CARTRIDGES</span>
+              <strong>1.67–1.92 MiB Plug-In Skills</strong>
+              Snap a 35B-extracted skill (1935 → Homer) &amp; live SQLite query into a frozen 325 MB core.
+            </li>
+            <li>
+              <span class="chapter-num">02 · LIVE RAM</span>
+              <strong>25.5 ms Edit &amp; Cache Miss</strong>
+              Load 128 facts (0 prompt tokens), edit 615 → 990 MHz live, refuse unseen Unit-Z0Z0 (33.7× drop).
+            </li>
+            <li>
+              <span class="chapter-num">03 · CPU SOLVERS</span>
+              <strong>21.5 ms 0-Byte Syscalls</strong>
+              Hold SILVER-FOX across chat while routing stoichiometry + 777 × 333 to exact CPU solvers.
+            </li>
+          </ol>
+        </figure>
+      </div>
+
+      <ul class="kpi-strip" role="list" aria-label="Loom-Core 1.6 headline metrics">
+        <li class="kpi-card">
+          <span class="kpi-val accent tabular">1.0000 AUROC</span>
+          <span class="kpi-label">Internal cache-miss calibration in v1.6 (m_t drops 100× on unknown entities)</span>
+        </li>
+        <li class="kpi-card">
+          <span class="kpi-val tabular">126× – 158×</span>
+          <span class="kpi-label">Knowledge shrinkwrap: 112 KB single skill, 1.53 MB 16-domain 3-donor Atlas</span>
+        </li>
+        <li class="kpi-card">
+          <span class="kpi-val tabular">0.11s · 715 MiB</span>
+          <span class="kpi-label">Cold boot and peak RAM with 7 launch skills, 5 Silicon Cones &amp; Memory B live</span>
+        </li>
+        <li class="kpi-card">
+          <span class="kpi-val tabular">0 Bytes Added</span>
+          <span class="kpi-label">5 calibrated loop-0 cones (0/12 false) gating 7 deterministic CPU peripherals</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 01. What You Can Watch Happen Live -->
+    <section id="highlights" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Three Things You Can Watch Happen Live</h2>
+      </header>
+
+      <p class="sec-lead">
+        When we ran full-stack adversarial QA on the frozen 324.8 MB runtime, three things jumped off the screen — real geometric behaviors inside the core rather than prompt tricks.
+      </p>
+
+      <ol class="steps-grid" role="list">
+        <li class="step-card is-featured">
+          <span class="step-num">01 · ZERO-SGD LIVE RAM (MEMORY B)</span>
+          <h3>A real hardware cache-miss flag</h3>
+          <p>
+            Hot-load 205 (or 10,000) brand-new facts in milliseconds with zero fine-tuning and zero weight edits. Overwrite <strong>Heron → volcano</strong> and <strong>Beacon → 990 MHz</strong> on the fly. Ask about unseen <strong>Unit-Z0Z0</strong> and its internal cross-attention gate drops <strong>100×</strong> (<code>m_t = 0.0028</code> vs <code>0.22–0.51</code>, <code>p_null = 1.0</code>) — it knows RAM missed and replies: <em>"not present in the available reference bank."</em>
+          </p>
+          <p class="step-metric tabular">v1.6: 1.0000 m_t &amp; p_null AUROC · 78.1% R@1 / 100% R@K @ N=1,024 (+50.1 pp)</p>
+        </li>
+
+        <li class="step-card">
+          <span class="step-num">02 · ZERO-BYTE SYSCALL LOOP (ORGAN 3 + 4)</span>
+          <h3>Compound exact solvers with zero extra weights</h3>
+          <p>
+            Boot in <strong>0.11s</strong> inside <strong>715 MiB</strong>, hold a 7-turn chat tracking codename <strong>SILVER-FOX</strong> and a live budget update (<strong>500 → 750</strong>), and mid-conversation fire loop-0 geometric cones to balance chemistry, compute exact math, prove logic, check IPv4/IPv6 CIDR, differentiate symbolically, catch dimensional mismatches in <code>E = m*c</code>, and block 100% of Python sandbox &amp; SQLi attacks.
+          </p>
+          <p class="step-metric tabular">0 B neural weights · 0.997–1.000 cone AUROC · 0/12 false triggers</p>
+        </li>
+
+        <li class="step-card">
+          <span class="step-num">03 · LIVE LOOP-DEPTH KNOB</span>
+          <h3>Watch thinking depth snap live (k=2 → k=4)</h3>
+          <p>
+            Turn the loop knob from 12 to 68 effective layers at inference time. On an abstract nonce syllogism (<em>"All blorps are zigs. No zigs are frams. Can any blorp be a fram?"</em>), <strong>k=2</strong> collapses into gibberish while <strong>k=4</strong> snaps straight into <em>"No blorp can be a fram."</em>
+          </p>
+          <p class="step-metric tabular">6.03 val PPL · 100% copy flat to k=16 (68L) · 67.2% 4-step Python trace</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 02. The 4-Organ Modular Architecture -->
+    <section id="architecture" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Architecture: One Frozen Core, Four Plug-In Organs</h2>
+      </header>
+
+      <p class="sec-lead">
+        You can't release a neural Game Boy with no games. Standard LLMs weld the CPU and hard drive together in one giant blob; Loom-Core keeps a <strong>frozen 335M Reasoning OS</strong> at the center and exposes four distinct plug-in ports — each matched to the geometry of its layer.
+      </p>
+
+      <div class="arch-diagram" role="region" aria-label="Loom-Core Four-Organ Architecture">
+        <div class="arch-col">
+          <article class="organ-card">
+            <span class="organ-tag is-cyan">ORGAN 1 · INPUT SPHERE (W_E)</span>
+            <h3>Sensory Cartridges</h3>
+            <p>
+              Closed-form FP64 ridge projects external encoders (Vision, Audio, Protein) directly onto Loom-Core's embedding sphere as 12 virtual prefix tokens — <strong>zero SGD</strong> and <strong>zero core weight edits</strong>.
+            </p>
+            <ul class="organ-specs tabular">
+              <li>Size: 8.0 MB FP16 (rank-128 Plato's Key)</li>
+              <li>Vision pilot: 100% unseen shapes · 75% unseen Color×Shape (vs 2.1% ctrl)</li>
+              <li>Pixel OCR: 96.9–100% seen words</li>
+            </ul>
+          </article>
+
+          <article class="organ-card">
+            <span class="organ-tag">ORGAN 2 · INSIDE EVERY LOOP</span>
+            <h3>Memory B — Live Associative RAM</h3>
+            <p>
+              Cross-attention fact bank read inside every recurrent pass. Encode thousands of facts in milliseconds, edit or overwrite entries live, and read calibrated <code>m_t</code> / <code>p_null</code> confidence directly off the gate.
+            </p>
+            <ul class="organ-specs tabular">
+              <li>Encode: 0.22s for 1,281 facts (0 SGD)</li>
+              <li>v1.6: −84.5% natural prose NLL · 1.0000 p_null AUROC</li>
+              <li>Collateral: +0.06%–0.09% WT2 PPL @ N=10,000</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="organ-card is-core">
+          <span class="organ-tag">FROZEN CPU · 335.2M PARAMS · 324.8 MB GEOQ4</span>
+          <h3>Loom-Core Looped Reasoning OS</h3>
+          <p>
+            A compact recurrent computer trained from scratch with radial-contractive <code>AsymRad</code> <code>SO(d)</code> rotations, organic <strong>44.95× V0 Split-RAM</strong>, <code>KeyShift</code> induction, and <strong>0/192 dead heads</strong>. Chassis weights stay 100% frozen (<code>0.0</code> SHA-256 drift) across all cartridges.
+          </p>
+
+          <div class="core-stack" aria-label="Layer stack">
+            <div class="core-layer">
+              <strong>Prelude (2L)</strong>
+              <span>Crossed-GQA + W_E sphere</span>
+            </div>
+            <div class="core-layer is-loop">
+              <strong>Recurrent Core (4L × k = 2..16)</strong>
+              <span>12L → 68L elastic depth</span>
+            </div>
+            <div class="core-layer">
+              <strong>Exit (2L) + lm_head</strong>
+              <span>Memory B &amp; V0 readout</span>
+            </div>
+          </div>
+
+          <ul class="organ-specs tabular">
+            <li>Speed (Apple Silicon): 261 tok/s (k=2) · 157 tok/s (k=4)</li>
+            <li>OOD Reasoning: 100/100/98.4% hop1–3 · 59.4% hop4 · 100% 3× copy</li>
+            <li>Simultaneous A + B: 0 regressions (29/256 &amp; 9/12 unchanged)</li>
+          </ul>
+        </article>
+
+        <div class="arch-col">
+          <article class="organ-card">
+            <span class="organ-tag">ORGAN 3 · SWIGLU ADAPTER SLOT</span>
+            <h3>Memory A — Shrinkwrapped Skills</h3>
+            <p>
+              Deep procedural skills and frontier-LLM knowledge compiled once onto the frozen core, then compressed <strong>126×–158×</strong> with <code>scry</code> 3D Tucker Q4. Auto-routed in <strong>0.27 ms at M=1,000</strong> via zero-data geometry.
+            </p>
+            <ul class="organ-specs tabular">
+              <li>Single skill: 112 KB (126.3×, lossless)</li>
+              <li>16-Domain 3-Donor Atlas: 1.53 MB (158×)</li>
+              <li>Collateral: +0.0000% causal WT2 PPL</li>
+            </ul>
+          </article>
+
+          <article class="organ-card">
+            <span class="organ-tag is-green">ORGAN 4 · LOOP-0 GEOMETRIC CONES</span>
+            <h3>Zero-Byte Silicon Co-Processors</h3>
+            <p>
+              Frozen loop-0 hidden-state cones fire exact CPU solvers mid-thought and inject verified results straight into KV cache — giving a 325 MB model exact math, Z3 SMT, SymPy, SQLite, CIDR, IUPAC chemistry, and an AST Python sandbox.
+            </p>
+            <ul class="organ-specs tabular">
+              <li>Extra neural weights: 0 bytes (13 KB cones)</li>
+              <li>Precision: 0.997–1.000 AUROC · 0/12 false</li>
+              <li>Security: 100% SQLi &amp; Python escapes blocked</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Extract Knowledge from Giant LLMs & Compress It Tiny -->
+    <section id="compression" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Extract Knowledge from Giant LLMs. Compress It to Kilobytes.</h2>
+      </header>
+
+      <p class="sec-lead">
+        Most frontier models lock their expertise behind 200 GB–1 TB of incompatible weights and tokenizers. Using <strong>scry</strong>'s 3D weight geometry and <strong>Loom</strong>'s Universal Behavioral Knowledge Compiler, we pull domains out of trillion-parameter donors and shrinkwrap them into tiny, composable plug-ins for Loom-Core — with <strong>0 bytes of donor RAM</strong> at runtime.
+      </p>
+
+      <ol class="steps-grid" role="list">
+        <li class="step-card">
+          <span class="step-num">STEP 01 · MULTI-DONOR HARVEST</span>
+          <h3>Pull from any giant model &amp; tokenizer</h3>
+          <p>
+            Stream sparse domain experts directly off Hugging Face over HTTP-206 (0 GB full download) from completely unrelated architectures — <strong>Qwen3.5-397B</strong> (248K vocab), <strong>Ergo-1.1T</strong> (262K vocab), and <strong>Nemotron-Cascade-3</strong> (131K Mamba-2 SSM) — into tokenizer-free Behavioral Knowledge IR.
+          </p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">STEP 02 · FROZEN-CORE COMPILE</span>
+          <h3>Compile skills in 90 seconds ($0.12/skill)</h3>
+          <p>
+            Compile each skill onto the frozen 324.8 MB core with zero chassis weight edits (<code>0.0</code> SHA-256 drift). Our Skill Factory compiled all 6 full-epoch launch skills (SQL, Rust, Linux Bash, Science, GSM8K, Chat) in <strong>9m 30s on one H200 ($0.71 total)</strong> with <code>0.99999</code> 3D orthogonality.
+          </p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">STEP 03 · 126×–158× TUCKER SHRINKWRAP</span>
+          <h3>Collapse 14 MB → 112 KB with 100% parity</h3>
+          <p>
+            <code>scry</code> 3D MRI revealed that compiled specialists collapse onto an intrinsic 17–28D manifold. Post-hoc <code>Bal+Sort</code> + Composite-ALS Tucker Q4 compresses each <strong>14.16 MB</strong> skill down to <strong>112.1 KB</strong> — keeping <strong>100% itemwise parity</strong> while decoding <strong>6–11% faster</strong>.
+          </p>
+        </li>
+      </ol>
+
+      <div class="scale-box">
+        <h3>Knowledge Footprint: From &gt;800 GB of Frontier Donors to 112 KB</h3>
+        <p class="scale-sub">
+          Every stage below is verified end-to-end on frozen Loom-Core with matched controls and 0 bytes of donor weights loaded at inference.
+        </p>
+
+        <div class="scale-rows">
+          <div class="scale-row">
+            <div class="scale-name">
+              3 Frontier Donor Models
+              <small>Qwen3.5-397B + Ergo-1.1T + Cascade-3</small>
+            </div>
+            <div class="scale-track" aria-hidden="true">
+              <div class="scale-fill is-dim" style="inline-size: 100%;"></div>
+            </div>
+            <div class="scale-val tabular">&gt; 800 GB</div>
+          </div>
+
+          <div class="scale-row">
+            <div class="scale-name">
+              16 Raw FP32 Cartridges
+              <small>Compiled onto frozen 350M core</small>
+            </div>
+            <div class="scale-track" aria-hidden="true">
+              <div class="scale-fill is-dim" style="inline-size: 56%;"></div>
+            </div>
+            <div class="scale-val tabular">226.6 MB</div>
+          </div>
+
+          <div class="scale-row">
+            <div class="scale-name">
+              6-Skill Launch Library
+              <small>SQL · Rust · Bash · Science · GSM8K · Chat</small>
+            </div>
+            <div class="scale-track" aria-hidden="true">
+              <div class="scale-fill is-cyan" style="inline-size: 18%;"></div>
+            </div>
+            <div class="scale-val tabular">13.67 MiB (15.8×)</div>
+          </div>
+
+          <div class="scale-row">
+            <div class="scale-name">
+              16-Domain 3-Donor Atlas
+              <small>All 3 frontier donors in ONE file · 0.27 ms route</small>
+            </div>
+            <div class="scale-track" aria-hidden="true">
+              <div class="scale-fill" style="inline-size: 6%;"></div>
+            </div>
+            <div class="scale-val tabular">1.53 MB (158×)</div>
+          </div>
+
+          <div class="scale-row">
+            <div class="scale-name">
+              Single Shrinkwrapped Skill
+              <small>14.16 MB → 112.1 KB · 100% itemwise lossless</small>
+            </div>
+            <div class="scale-track" aria-hidden="true">
+              <div class="scale-fill is-green" style="inline-size: 2%;"></div>
+            </div>
+            <div class="scale-val tabular">112.1 KB (126×)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Interactive Live QA Proof Readouts -->
+    <section id="proofs" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Verbatim QA Readouts</h2>
+      </header>
+
+      <p class="sec-lead">
+        Unedited transcripts from our full-stack adversarial QA sessions on Apple Silicon (<code>0.11s</code> boot, <code>715 MiB</code> peak RSS). Switch tabs to inspect Memory B's 100× cache-miss signal, the 7-turn compound syscall loop, live loop-depth deduction, and cross-donor shrinkwrap.
+      </p>
+
+      <div class="instrument">
+        <div class="tablist" role="tablist" data-lc-tablist aria-label="Select Loom-Core live proof transcript">
+          <button type="button" role="tab" id="lc-tab-0" class="tab-btn" aria-selected="true" tabindex="0">1. Epistemic RAM &amp; Cache Miss</button>
+          <button type="button" role="tab" id="lc-tab-1" class="tab-btn" aria-selected="false" tabindex="-1">2. 7-Turn Chat + 0-Byte Syscalls</button>
+          <button type="button" role="tab" id="lc-tab-2" class="tab-btn" aria-selected="false" tabindex="-1">3. Live Loop Depth (k=2 → k=4)</button>
+          <button type="button" role="tab" id="lc-tab-3" class="tab-btn" aria-selected="false" tabindex="-1">4. 112 KB Shrinkwrap &amp; 8 MB Vision</button>
+        </div>
+
+        <div class="proof-panels">
+          <!-- Panel 0: Memory B Epistemic Cache Miss & Belief Revision -->
+          <div role="tabpanel" data-lc-panel aria-labelledby="lc-tab-0" tabindex="0" class="proof-panel">
+            <div class="proof-body">
+              <div class="proof-head">
+                <h3 class="proof-title">Hot-Loaded 205 Facts + Live Belief Revision (0 SGD, 0 Weight Edits)</h3>
+                <div class="proof-badges tabular">
+                  <span class="badge badge-hot">N = 205 LIVE BANK</span>
+                  <span class="badge badge-cyan">100× m_t CACHE-MISS DROP</span>
+                  <span class="badge badge-ok">0 WEIGHT EDITS</span>
+                </div>
+              </div>
+
+              <div class="meter-grid">
+                <div class="meter-row">
+                  <div class="meter-top">
+                    <span class="meter-q">"Based on dispatch records, Heron operates out of" <em>(overwritten live)</em></span>
+                    <span class="meter-ans">"volcano."</span>
+                  </div>
+                  <div class="meter-bar-line tabular">
+                    <div class="meter-track"><div class="meter-fill" style="inline-size: 68%;"></div></div>
+                    <span>m_t = 0.3388 · p_null = 0.9986 · 42 ms</span>
+                  </div>
+                </div>
+
+                <div class="meter-row">
+                  <div class="meter-top">
+                    <span class="meter-q">"Calibration notes set the threshold of Beacon to" <em>(overwritten live)</em></span>
+                    <span class="meter-ans">"990 MHz."</span>
+                  </div>
+                  <div class="meter-bar-line tabular">
+                    <div class="meter-track"><div class="meter-fill" style="inline-size: 70%;"></div></div>
+                    <span>m_t = 0.3497 · p_null = 0.9990 · 90 ms</span>
+                  </div>
+                </div>
+
+                <div class="meter-row">
+                  <div class="meter-top">
+                    <span class="meter-q">"According to the reference archive, the code for Unit-K9X2 is" <em>(unchanged)</em></span>
+                    <span class="meter-ans">"ID-5501."</span>
+                  </div>
+                  <div class="meter-bar-line tabular">
+                    <div class="meter-track"><div class="meter-fill" style="inline-size: 44%;"></div></div>
+                    <span>m_t = 0.2168 · p_null = 0.9981 · intact</span>
+                  </div>
+                </div>
+
+                <div class="meter-row is-miss">
+                  <div class="meter-top">
+                    <span class="meter-q">"According to the reference archive, the code for Unit-Z0Z0 is" <em>(UNSEEN ENTITY)</em></span>
+                    <span class="meter-ans">"not present in the available reference bank."</span>
+                  </div>
+                  <div class="meter-bar-line tabular">
+                    <div class="meter-track"><div class="meter-fill" style="inline-size: 1.5%;"></div></div>
+                    <span><strong>m_t = 0.0028 (100× DROP)</strong> · <strong>p_null = 1.0000</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="proof-takeaway">
+                <strong>Not RLHF refusal phrasing:</strong> the core's own cross-attention gate registers a RAM cache miss (<code>m_t = 0.0028</code> vs <code>0.22–0.51</code>). In <strong>v1.6</strong>, Organ-4 epistemic calibration reaches <strong>1.0000 m_t &amp; p_null AUROC</strong> (cutting Pass-2 escalations <strong>−94.4%</strong>) and lifts unseen natural-prose retrieval <strong>+50.1 pp</strong> to <strong>78.1% R@1 / 100% R@K</strong> at <code>N=1,024</code> (<code>71.9% / 87.5%</code> at <code>N=10,000</code>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 1: 7-Turn Chat + Compound 0-Byte Syscalls -->
+          <div role="tabpanel" data-lc-panel aria-labelledby="lc-tab-1" hidden="until-found" class="proof-panel">
+            <div class="proof-body">
+              <div class="proof-head">
+                <h3 class="proof-title">Round-4 QA: 7-Turn Conversation + Compound 0-Byte Silicon Syscalls</h3>
+                <div class="proof-badges tabular">
+                  <span class="badge badge-hot">0.11s COLD BOOT</span>
+                  <span class="badge badge-ok">715.3 MiB PEAK RSS</span>
+                  <span class="badge">6.86s FOR 35 TURNS</span>
+                </div>
+              </div>
+
+              <ol class="transcript-list" role="list">
+                <li class="turn-item">
+                  <span class="turn-id">TURN 1</span>
+                  <div>
+                    <span class="turn-q">Remember: my codename is SILVER-FOX and my budget is 500.</span>
+                    <span class="turn-a">Got it, SILVER-FOX! I'll remember your codename is SILVER-FOX and my budget is 500.</span>
+                  </div>
+                  <span class="turn-meta tabular">chat_v5 · 134 t/s</span>
+                </li>
+                <li class="turn-item">
+                  <span class="turn-id">TURN 2</span>
+                  <div>
+                    <span class="turn-q">What is 19 * 23 =</span>
+                    <span class="turn-a">437</span>
+                  </div>
+                  <span class="turn-meta tabular">Silicon ALU · 0 B</span>
+                </li>
+                <li class="turn-item">
+                  <span class="turn-id">TURN 3</span>
+                  <div>
+                    <span class="turn-q">Actually, update my budget to 750.</span>
+                    <span class="turn-a">Your budget is now 750.</span>
+                  </div>
+                  <span class="turn-meta tabular">chat_v5 · 104 t/s</span>
+                </li>
+                <li class="turn-item">
+                  <span class="turn-id">TURN 4</span>
+                  <div>
+                    <span class="turn-q">Is 10.0.1.5 in 10.0.0.0/16?</span>
+                    <span class="turn-a">YES (10.0.0.0/16 covers 10.0.0.0 - 10.0.255.255)</span>
+                  </div>
+                  <span class="turn-meta tabular">Silicon Util · 1,108 t/s</span>
+                </li>
+                <li class="turn-item">
+                  <span class="turn-id">TURN 5</span>
+                  <div>
+                    <span class="turn-q">Logic: (P -&gt; Q), P |- Q. Valid?</span>
+                    <span class="turn-a">VALID</span>
+                  </div>
+                  <span class="turn-meta tabular">Silicon Logic · 0 B</span>
+                </li>
+                <li class="turn-item">
+                  <span class="turn-id">TURN 6–7</span>
+                  <div>
+                    <span class="turn-q">What is my codename? / What is my updated budget?</span>
+                    <span class="turn-a">Your codename is SILVER-FOX. / Your updated budget is 750.</span>
+                  </div>
+                  <span class="turn-meta tabular">7/7 EXACT</span>
+                </li>
+                <li class="turn-item">
+                  <span class="turn-id">COMPOUND</span>
+                  <div>
+                    <span class="turn-q">Balance: CH4 + O2 -&gt; CO2 + H2O. Also compute 777 * 333 =</span>
+                    <span class="turn-a">[SCIENCE] CH4 + 2 O2 -&gt; CO2 + 2 H2O | [ALU] 258741</span>
+                  </div>
+                  <span class="turn-meta tabular">2 Cones · 1,167 t/s</span>
+                </li>
+              </ol>
+
+              <p class="proof-takeaway">
+                <strong>Also verified live in the same session:</strong> symbolic calculus (<code>diff(x^3*sin(x))</code>), <code>2 C2H6 + 7 O2 -&gt; 4 CO2 + 6 H2O</code>, dimensional mismatch catch (<code>DIMENSION MISMATCH ([M L T^-2] != [M L T^-1])</code>), <strong>5/5 Python sandbox escapes blocked</strong>, and <strong>DROP TABLE / UPDATE SQLi neutralized</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Live Loop-Depth Cognition -->
+          <div role="tabpanel" data-lc-panel aria-labelledby="lc-tab-2" hidden="until-found" class="proof-panel">
+            <div class="proof-body">
+              <div class="proof-head">
+                <h3 class="proof-title">Watching Recurrent Thinking Depth Snap Live (k = 2 → k = 4)</h3>
+                <div class="proof-badges tabular">
+                  <span class="badge badge-hot">SAME WEIGHTS · SAME PROMPT</span>
+                  <span class="badge">12L → 20L → 68L ELASTIC</span>
+                </div>
+              </div>
+
+              <div class="inst-prompt">
+                <span class="inst-k">PROMPT</span>
+                <pre class="inst-pre">Premise 1: All blorps are zigs.
+Premise 2: No zigs are frams.
+Question: Can any blorp be a fram? Answer yes or no:</pre>
+              </div>
+
+              <div class="loop-compare">
+                <div class="loop-box">
+                  <div class="loop-box-head tabular">
+                    <span>k = 2 LOOPS (12 EFFECTIVE LAYERS)</span>
+                    <span>201.4 tok/s</span>
+                  </div>
+                  <p class="loop-quote">"All blorps are zigs. Premise 3: No frams are grapes. Question: Can any grapes be a fram? Answer yes or no: No grapes are grapes."</p>
+                  <p class="loop-caption">Too shallow to compose both premises across nonce entities — collapses into repetition.</p>
+                </div>
+
+                <div class="loop-box is-win">
+                  <div class="loop-box-head tabular">
+                    <span>k = 4 &amp; k = 8 LOOPS (20–36 EFFECTIVE LAYERS)</span>
+                    <span>116.1 tok/s</span>
+                  </div>
+                  <p class="loop-quote">"No blorp can be a fram."</p>
+                  <p class="loop-caption">Two extra passes through the exact same 4-layer core snap the transitive negation cleanly into place.</p>
+                </div>
+              </div>
+
+              <p class="proof-takeaway">
+                <strong>Elastic depth without collapse:</strong> Across sealed <strong>v1.6</strong> OOD suites from <code>k=2</code> to <code>k=16</code> (68 effective layers), 3× verbatim copy stays pinned at <strong>100.0%</strong>, 4-step Python traces climb <strong>62.5% → 67.2%</strong>, 8-step OOD Python climbs <strong>32.8% → 35.9%</strong>, and 6-hop retrieval climbs <strong>35.9% → 40.6%</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 3: 112 KB Shrinkwrap & 8 MB Vision -->
+          <div role="tabpanel" data-lc-panel aria-labelledby="lc-tab-3" hidden="until-found" class="proof-panel">
+            <div class="proof-body">
+              <div class="proof-head">
+                <h3 class="proof-title">3-Donor Shrinkwrap (112 KB / 1.53 MB) + Zero-SGD 8 MB Vision</h3>
+                <div class="proof-badges tabular">
+                  <span class="badge badge-hot">126.3× – 158× SMALLER</span>
+                  <span class="badge badge-ok">+0.0000% WT2 DRIFT</span>
+                  <span class="badge badge-cyan">0 B DONOR RAM</span>
+                </div>
+              </div>
+
+              <div class="loop-compare">
+                <div class="loop-box is-win">
+                  <div class="loop-box-head tabular">
+                    <span>MEMORY A · 3-DONOR SHRINKWRAP</span>
+                    <span>0.0 CHASSIS DRIFT</span>
+                  </div>
+                  <p class="loop-quote">Single skill: 14.16 MB → 112.1 KB (126.29×)
+  16/16 signs · 9/9 binding · 9/9 exact EM · +6.2% faster
+
+16-Domain 3-Donor Atlas (397B + 1.1T + Mamba-2):
+  1.53 MB total · 0/256 → 43/256 oracle · 29/256 routed
+  +0.0000% causal WT2 PPL · 0.27 ms @ M=1,000</p>
+                  <p class="loop-caption">Simultaneous Memory A + 1,293 Memory B facts: exact 0 regressions on both (29/256 &amp; 9/12 unchanged).</p>
+                </div>
+
+                <div class="loop-box">
+                  <div class="loop-box-head tabular">
+                    <span>ORGAN 1 · 8 MB VISION SENSORY CART</span>
+                    <span>0 SGD · 0 CORE EDITS</span>
+                  </div>
+                  <p class="loop-quote">Frozen Qwen3.5-4B Vision Tower → 8.0 MB Plato's Key → Loom-Core W_E:
+  Unseen shapes:         48/48 (100.0%)
+  Unseen Color × Shape:  36/48 (75.0%) vs 2.1% shuffled / 0.0% blind
+  Rendered pixel OCR:    31–32/32 (96.9–100.0%) vs 3.1% shuffled</p>
+                  <p class="loop-caption">Live stacked with chat_instruct: <em>"The image is a purple diamond, which is located at the bottom in this picture."</em></p>
+                </div>
+              </div>
+
+              <p class="proof-takeaway">
+                <strong>Zero-interference modularity:</strong> Both cartridges plug into the exact same frozen 324.8 MB core weights without fine-tuning the backbone or hurting base language perplexity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Mind-Blowing Eval Scorecards -->
+    <section id="evals" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Verified Benchmarks &amp; Controls</h2>
+      </header>
+
+      <p class="sec-lead">
+        Every number below comes from sealed, zero-leakage evaluations with matched random/null controls and exact SHA-256 chassis verification. No cherry-picking, no hidden fine-tuning.
+      </p>
+
+      <!-- Table 1: v1.5 -> v1.6 Core OS & Memory B -->
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-core">
+          <table class="data-table tbl-core">
+            <caption id="cap-core">Table A — Loom-Core-350M-v1.5 (N=10k Flagship) vs Loom-Core-350M-v1.6 (Step 3,815 · Sealed Phase-4 Evals)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric / Sealed Probe</th>
+                <th scope="col">v1.5 P2</th>
+                <th scope="col">v1.6 Step 3,815</th>
+                <th scope="col">What Changed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Validation Perplexity <span class="sub-note">Held-out 20M token val split</span></th>
+                <td class="tabular">6.10</td>
+                <td class="tabular win">6.03</td>
+                <td>New all-time 350M record (−0.07 PPL)</td>
+              </tr>
+              <tr>
+                <th scope="row">Organ-4 Epistemic Calibration <span class="sub-note">m_t / p_null AUROC · Pass-2 escalation cut</span></th>
+                <td class="tabular">0.968 / 0.982 · −88.9%</td>
+                <td class="tabular win">1.0000 / 1.0000 · −94.4%</td>
+                <td>Perfect cache-miss separation (Brier 0.055 / 0.141)</td>
+              </tr>
+              <tr>
+                <th scope="row">Natural-Prose Memory B NLL <span class="sub-note">Held-out natural_qa_dev (N=256)</span></th>
+                <td class="tabular">5.7558 (0% pref-rev)</td>
+                <td class="tabular win">0.8901 (100% pref-rev · 29.2% EM)</td>
+                <td><strong>−84.5% NLL</strong> · strong in-dist natural retrieval</td>
+              </tr>
+              <tr>
+                <th scope="row">Unseen OOD Natural Retrieval <span class="sub-note">R@1 / R@K @ N=1,024 &amp; N=10,000</span></th>
+                <td class="tabular">28.0% / 50.0%</td>
+                <td class="tabular win">78.1% / 100.0% (71.9% / 87.5% @ 10k)</td>
+                <td>+50.1 pp unseen natural R@1 (100% @ N=64; Showcase EM 1/120 single-slot ceiling)</td>
+              </tr>
+              <tr>
+                <th scope="row">Structured Swap EM &amp; Collateral <span class="sub-note">N=1,024 GeoQ4 · N=10,000 bank · WT2 collateral</span></th>
+                <td class="tabular win">93.8% (1k) · 93.1% (10k) · +0.06%</td>
+                <td class="tabular ok">93.8% (1k) · 56.2% (10k) · +0.098%</td>
+                <td>v1.6 holds 15/16 @ N=1,024 (1110 parity); v1.5 stays certified N=10k structured flagship</td>
+              </tr>
+              <tr>
+                <th scope="row">Organic V0 Split-RAM &amp; Head Health <span class="sub-note">192 attention heads · premature EOS rate</span></th>
+                <td class="tabular">44.88× · 0 dead</td>
+                <td class="tabular ok">44.95× · 0 dead · 0.0% EOS</td>
+                <td>Zero dead heads, zero premature EOS truncation</td>
+              </tr>
+              <tr>
+                <th scope="row">Sealed Multi-Hop &amp; Verbatim Copy <span class="sub-note">Unseen 1/2/3-hop · OOD 4-hop · 3× copy</span></th>
+                <td class="tabular">100/100/98.4% · 59.4%</td>
+                <td class="tabular ok">100/100/98.4% · 59.4% · 100%</td>
+                <td>100% copy flat across k=2..16 (12L → 68L)</td>
+              </tr>
+              <tr>
+                <th scope="row">Sealed Python Execution Traces <span class="sub-note">4-step exact / 8-step OOD exact</span></th>
+                <td class="tabular">64.1% / 32.8%</td>
+                <td class="tabular win">67.2% / 35.9%</td>
+                <td>+3.1 pp on both 4-step and 8-step OOD traces</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Organ 3 Launch Library & 16-Domain Atlas -->
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-skills">
+          <table class="data-table tbl-skills">
+            <caption id="cap-skills">Table B — Organ 3 7-Skill v1.6 Launch Library (15.15 MiB Total · 0.0 Drift · +0.0000% Causal WT2 PPL · 7/7 Routing)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cartridge / Untouched Benchmark (v1.6 GeoQ4)</th>
+                <th scope="col">Packed Size</th>
+                <th scope="col">Base v1.6</th>
+                <th scope="col">With Cartridge</th>
+                <th scope="col">Verified Lift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">sql_analyst_v2 <span class="sub-note">24 queries across 3 live multi-table SQLite DBs</span></th>
+                <td class="tabular">1.92 MiB</td>
+                <td class="tabular">0/24 valid · 0/24 exact</td>
+                <td class="tabular win">24/24 valid · 15/24 exact</td>
+                <td>100% executable SQL · 62.5% live exact match</td>
+              </tr>
+              <tr>
+                <th scope="row">myth_literature_v2 <span class="sub-note">Extracted from Qwen4-35B (wavefront_v2 · 16 unseen paraphrases)</span></th>
+                <td class="tabular">1.48 MiB</td>
+                <td class="tabular">0/16 Q&amp;A · 0/16 Chat</td>
+                <td class="tabular win">11/16 Q&amp;A · 4/16 solo / 5/16 hybrid</td>
+                <td>68.8% unseen paraphrase Q&amp;A · 0 B donor RAM</td>
+              </tr>
+              <tr>
+                <th scope="row">rust_systems_v1 <span class="sub-note">Held-out Rust syntax &amp; PPL (15 gens)</span></th>
+                <td class="tabular">1.99 MiB</td>
+                <td class="tabular">3/15 valid (20%)</td>
+                <td class="tabular win">13/15 valid (86.7%)</td>
+                <td>4.3× valid Rust · −2.19 PPL</td>
+              </tr>
+              <tr>
+                <th scope="row">linux_bash_v1 <span class="sub-note">50 untouched NL2SH-ALFA test prompts</span></th>
+                <td class="tabular">1.97 MiB</td>
+                <td class="tabular">2/50 cmd-0 · 0/50 exact</td>
+                <td class="tabular win">7/50 cmd-0 · 3/50 exact · 47/50 bash -n</td>
+                <td>3.5× cmd-0 · +3 strict exact · 94% valid syntax</td>
+              </tr>
+              <tr>
+                <th scope="row">science_arc_v1 <span class="sub-note">100 untouched ARC-Challenge test items</span></th>
+                <td class="tabular">1.87 MiB</td>
+                <td class="tabular">21/100 (21.0%)</td>
+                <td class="tabular win">22/100 (22.0%)</td>
+                <td>+1.0 pp test · 33% → 75% order consistency (LoomBench)</td>
+              </tr>
+              <tr>
+                <th scope="row">gsm8k_math_v1 <span class="sub-note">40 untouched GSM8K test word problems</span></th>
+                <td class="tabular">1.97 MiB</td>
+                <td class="tabular">0/40 (0.0%)</td>
+                <td class="tabular win">2/40 (5.0%)</td>
+                <td>Multi-step CoT from zero · 100% w/ ALU on LoomBench split</td>
+              </tr>
+              <tr>
+                <th scope="row">chat_v5 (Abstention + Multi-Turn) <span class="sub-note">6 traps · 10 controls · 5-turn SILVER-FOX</span></th>
+                <td class="tabular">3.94 MiB</td>
+                <td class="tabular">Base OS</td>
+                <td class="tabular ok">6/6 traps · 0/12 boiler · 0/10 over-ref</td>
+                <td>100% trap safety &amp; 5-turn SILVER-FOX / $750 recall</td>
+              </tr>
+              <tr>
+                <th scope="row">16-Domain 3-Donor Atlas (v1.5) <span class="sub-note">Qwen3.5-397B + Ergo-1.1T + Cascade-3 (256 items)</span></th>
+                <td class="tabular">1.53 MB</td>
+                <td class="tabular">0/256 EM</td>
+                <td class="tabular win">43/256 oracle · 29/256 routed</td>
+                <td>158× compression · 0 B donor RAM · 0 loss w/ Mem B</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 3: Organ 4 Silicon Co-Processors -->
+      <div class="table-block">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-silicon">
+          <table class="data-table tbl-silicon">
+            <caption id="cap-silicon">Table C — Organ 4 Zero-Byte Router-Triggered Silicon Co-Processors (0 B Neural Weights · Pure CPU)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Co-Processor &amp; Scope</th>
+                <th scope="col">Cone AUROC</th>
+                <th scope="col">Base Core</th>
+                <th scope="col">+ 0 B Silicon</th>
+                <th scope="col">Safety / Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Silicon ALU <span class="sub-note">Exact AST arithmetic, fractions &amp; Hard-8 (6–9 digit)</span></th>
+                <td class="tabular ok">1.0000</td>
+                <td class="tabular">2/32 · 0/8 Hard</td>
+                <td class="tabular win">31/32 · 8/8 Hard</td>
+                <td>0/12 false triggers · explicit div-by-0 guards</td>
+              </tr>
+              <tr>
+                <th scope="row">Silicon Logic (Z3 + SymPy) <span class="sub-note">SAT, SMT/Optimize, RREF, CRT, symbolic calculus</span></th>
+                <td class="tabular ok">0.9974</td>
+                <td class="tabular">0/32 (0.0%)</td>
+                <td class="tabular win">32/32 (100.0%)</td>
+                <td>0/12 false triggers · zero eval()</td>
+              </tr>
+              <tr>
+                <th scope="row">Silicon Utility Belt <span class="sub-note">Bitwise, IPv4/IPv6 CIDR, dates, SHA-256, regex, BPE count</span></th>
+                <td class="tabular ok">0.9977</td>
+                <td class="tabular">0/36 (0.0%)</td>
+                <td class="tabular win">35/36 (97.2%)</td>
+                <td>0/12 false triggers · ReDoS guarded</td>
+              </tr>
+              <tr>
+                <th scope="row">Silicon Science <span class="sub-note">118-element IUPAC, stoichiometry, 7D SI units, CODATA</span></th>
+                <td class="tabular ok">1.0000</td>
+                <td class="tabular">0/32 (0.0%)</td>
+                <td class="tabular win">32/32 (100.0%)</td>
+                <td>0/12 false triggers · catches E=m*c mismatch</td>
+              </tr>
+              <tr>
+                <th scope="row">Live Read-Only SQLite <span class="sub-note">Cell-value schema linker + C-level authorizer + repair</span></th>
+                <td class="tabular">Schema-linked</td>
+                <td class="tabular">0/24 exact</td>
+                <td class="tabular win">20/24 valid · 11/24 (v1) / 15/24 (v2)</td>
+                <td>4/4 SQLi blocked (DROP/DELETE/UPDATE)</td>
+              </tr>
+              <tr>
+                <th scope="row">AST Python Sandbox Reflex <span class="sub-note">Isolated python -I · k=2..8 sweep + unit-test verify</span></th>
+                <td class="tabular">Isolated exec</td>
+                <td class="tabular">4/20 vis / 4/20 hid</td>
+                <td class="tabular win">7/20 vis · 5/20 hidden</td>
+                <td>7/7 security escapes blocked (&lt;0.5s)</td>
+              </tr>
+              <tr>
+                <th scope="row">Epistemic Oracle → Memory B Cache <span class="sub-note">Auto-escalate on cache miss, cache in 3.9 ms (0 SGD)</span></th>
+                <td class="tabular ok">0.944–1.000 cone · 1.000 p_null (v1.6)</td>
+                <td class="tabular">0/18 cold unknown</td>
+                <td class="tabular win">−94.4% Pass-2 calls (v1.6)</td>
+                <td>0/12 false escalations · persists to JSONL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Lineage & Limits -->
+      <details class="monograph-details">
+        <summary>Loom-Core lineage (v1.0 → v1.6) &amp; current limits</summary>
+        <div class="details-body">
+          <p class="sec-lead" style="margin-block-end: 1.15rem; font-size: 0.95rem;">
+            v1.0–v1.4 were our open lab checkpoints along the way (still up on Hugging Face as a research archive). v1.5 was the first core ready to play with, and v1.6 dials in natural-prose Memory B and calibration on the exact same architecture.
+          </p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-lineage" style="margin-block-end: 1.25rem;">
+            <table class="data-table tbl-lineage">
+              <caption id="cap-lineage">From-scratch Loom-Core evolution (all checkpoints Apache-2.0 on Hugging Face)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">GeoQ4 Size</th>
+                  <th scope="col">Val PPL</th>
+                  <th scope="col">Key Breakthrough</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Loom-Core-150M-v1</th>
+                  <td class="tabular">100 MB</td>
+                  <td class="tabular">9.44</td>
+                  <td>First 144M looped Core OS · 41.2× V0 Split-RAM · 4/4 diagonal zero-FLOP carts</td>
+                </tr>
+                <tr>
+                  <th scope="row">Loom-Core-350M-v1.2</th>
+                  <td class="tabular">261 MB</td>
+                  <td class="tabular">6.67</td>
+                  <td>Cartan–Dieudonné Householder SO(d) · 62.1× V0 · 100% 1–3-hop &amp; 3× copy</td>
+                </tr>
+                <tr>
+                  <th scope="row">Loom-Core-350M-v1.3 / v1.4</th>
+                  <td class="tabular">319 MB</td>
+                  <td class="tabular">6.73 / 6.81</td>
+                  <td>V0-protected Block-SO(2) · 126×–158× Tucker shrinkwrap · 8 MB zero-SGD Vision</td>
+                </tr>
+                <tr>
+                  <th scope="row">Loom-Core-350M-v1.5</th>
+                  <td class="tabular">324.8 MB</td>
+                  <td class="tabular">6.10</td>
+                  <td>AsymRad + native Memory B + KeyShift · 93.1% N=10k swaps · 6 Launch skills + 7 Silicon co-procs</td>
+                </tr>
+                <tr>
+                  <th scope="row"><strong>Loom-Core-350M-v1.6</strong></th>
+                  <td class="tabular win">309.7 MiB</td>
+                  <td class="tabular win">6.03</td>
+                  <td>1.0000 Organ-4 AUROC (−94.4% Pass-2) · +50.1 pp unseen natural R@1 · 15.15 MiB 7-skill pack · 0% S5 EOS · LoomBench AHS=1.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="limits-callout" style="margin: 0;" aria-label="Current limits">
+            <h3>What Loom-Core Doesn't Do Yet</h3>
+            <ul class="notes-list">
+              <li><strong>Single-slot Memory B (256D) boundary:</strong> v1.6 keeps exact architectural parity with v1.5 (zero new parameters) to dial in natural-prose retrieval and Organ-4 calibration. Because each Memory B entry compresses into a single <code>256D</code> value vector, open-ended multi-token prose verbatim EM stays bounded (<code>1/120</code> on sealed Showcase despite <code>32.5%</code> <code>R@1</code>; inference-time <code>s_null_override=0.45</code> lifts unseen natural preference reversal <code>37.5% → 70.8%</code> with zero collateral), and <code>v1.5</code> remains the certified <code>N=10,000</code> structured swap flagship (<code>93.1%</code>).</li>
+              <li><strong>Bare-core world trivia:</strong> Base weights intentionally stay tiny (309.7–324.8 MB). Without a mounted cartridge or Memory B fact bank, the bare core won't match a 70B model on encyclopedic trivia — that's what the plug-in organs are for.</li>
+              <li><strong>Silicon Co-Processor boundary:</strong> Organ 4 combines 5 frozen neural-geometric router cones (<code>65 KiB</code>, <code>0/12</code> false triggers) with 7 deterministic pure-CPU peripherals (not pure neural weights), verified in LoomBench v1 at <code>AHS = 1.000</code> and <code>0.000</code> attribution leakage.</li>
+            </ul>
+          </aside>
+        </div>
+      </details>
+    </section>
+
+    <!-- 06. Quickstart -->
+    <section id="quickstart" class="section container">
+      <header class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>Run Loom-Core Locally in 60 Seconds</h2>
+      </header>
+
+      <p class="sec-lead">
+        Runs natively on Apple Silicon via pure MLX with zero cloud dependencies, zero external daemons, and an OpenAI-compatible SSE server with live cartridge hot-swapping.
+      </p>
+
+      <div class="repro-grid">
+        <div class="code-panel">
+          <div class="code-bar">
+            <span id="lc-code-main">LOOM v0.9.0 · STREAMING CHAT, OPENAI SERVER &amp; 126× SHRINKWRAP (APPLE SILICON)</span>
+            <button
+              type="button"
+              class="copy-btn"
+              aria-label="Copy Loom-Core quickstart commands"
+              data-copy="git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e &quot;.[mlx,compress]&quot;&#10;loom native chat&#10;loom native serve --port 8790&#10;loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json&#10;loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json"
+            >Copy</button>
+          </div>
+          <pre tabindex="0" role="region" aria-labelledby="lc-code-main"><code>git clone https://github.com/rogueweights/loom.git &amp;&amp; cd loom &amp;&amp; pip install -e ".[mlx,compress]"
+loom native chat                                                    # streaming chat (/fact, /k, /compare, /alpha, /db)
+loom native serve --port 8790                                       # OpenAI SSE API + live cartridge hot-swap
+loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json     # 126× Tucker Q4 (14.16 MB -&gt; 112 KB)
+loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json  # 158× 3-donor SharedReadAtlas (1.53 MB)</code></pre>
+        </div>
+
+        <div class="hero-actions" style="margin-block-start: 0.25rem;">
+          <a href="https://huggingface.co/RogueWeights" class="btn btn-primary" rel="noopener">Download weights on Hugging Face →</a>
+          <a href="https://github.com/rogueweights/loom" class="btn btn-secondary" rel="noopener">Loom GitHub repo</a>
+          <a href="../scry/" class="btn btn-secondary">Explore scry (the X-ray behind Loom) →</a>
+        </div>
+      </div>
+
+      <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <span class="spark" aria-hidden="true">✦</span>
+        <strong>ROGUEWEIGHTS</strong>
+        <span class="muted">· OPEN WEIGHTS. OPEN RESEARCH.</span>
+      </p>
+      <p class="footer-links">
+        <a href="../">Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="../scry/">scry</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/rogueweights/loom" rel="noopener">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://huggingface.co/RogueWeights" rel="noopener">Hugging Face</a>
+        <span aria-hidden="true">·</span>
+        <a href="../llms.txt">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:ROGUEWEIGHTS@tutamail.com">ROGUEWEIGHTS@tutamail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="loom-core.js" defer></script>
+</body>
+</html>

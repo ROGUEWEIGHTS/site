@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>scry — Zero-Data 3D Weight Scanner &amp; Forensics | RogueWeights</title>
-  <meta name="description" content="Inspect neural network weights on pure CPU with zero prompts, zero GPU, and zero full downloads: zero-prompt weight mind-reading, a Periodic Table across 7 modalities, Hugging Face forensics &amp; lineage, and exact O(r²d) LoRA auditing.">
+  <meta name="description" content="Inspect neural network weights on pure CPU with zero prompts, zero GPU, and zero full downloads: zero-prompt weight mind-reading, a Periodic Table across 8 modalities, Hugging Face forensics &amp; lineage, and exact O(r²d) LoRA auditing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rogueweights.com/scry/">
   <meta property="og:title" content="scry — Read What Neural Networks Learned Straight from Static Weights on CPU">
-  <meta property="og:description" content="Zero GPU. Zero prompts. Zero full downloads. Weight mind-reading, a 7-modality Periodic Table of neural networks, HF forensics &amp; lineage, and exact O(r²d) LoRA auditing.">
+  <meta property="og:description" content="Zero GPU. Zero prompts. Zero full downloads. Weight mind-reading, an 8-modality Periodic Table of neural networks, HF forensics &amp; lineage, and exact O(r²d) LoRA auditing.">
   <meta property="og:image" content="https://rogueweights.com/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="scry — Zero-Data 3D Weight Scanner &amp; Forensics (Pure CPU)">
@@ -30,7 +30,8 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-list" role="list">
-          <li><a href="../">Loom</a></li>
+          <li><a href="../">Home</a></li>
+          <li><a href="../loom-core/" class="nav-highlight">Loom-Core 1.6</a></li>
           <li><a href="./" aria-current="page">scry</a></li>
           <li><a href="#mind-reading">Mind-Reading</a></li>
           <li><a href="#kingdoms">Kingdoms</a></li>
@@ -89,7 +90,7 @@
           <span class="kpi-label">&lt;0.4% of 1.56 TB streamed on &lt;4 GB CPU RAM</span>
         </li>
         <li class="kpi-card">
-          <span class="kpi-val tabular">287 Tests</span>
+          <span class="kpi-val tabular">294 Tests</span>
           <span class="kpi-label">Cleanroom 3-dependency suite (~5s on CPU)</span>
         </li>
       </ul>
@@ -503,7 +504,7 @@
       <div class="table-block">
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="kingdom-cap">
           <table class="data-table tbl-kingdoms">
-            <caption id="kingdom-cap">Zero-data attention geometry across 11 public Hugging Face models (7 modalities, 79.6s total on CPU)</caption>
+            <caption id="kingdom-cap">Zero-data attention geometry across 12 public Hugging Face models (8 modalities, ~80s total on CPU)</caption>
             <thead>
               <tr>
                 <th scope="col">Species</th>
@@ -1093,7 +1094,7 @@
           </div>
           <pre tabindex="0" role="region" aria-labelledby="scry-qs-title"><code>git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry
 pip install -e .
-python -m unittest discover -s tests -q     # 287 pure-CPU tests (~5s)
+python -m unittest discover -s tests -q     # 294 pure-CPU tests (~5s)
 
 # 1. Zero-base Mystery Model ID + automatic forensic diff (~22s, 14 base families)
 scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff
@@ -1139,7 +1140,9 @@ python examples/vlm_vision_bus.py</code></pre>
         <span class="muted">· SCRY v0.8.0 · APACHE-2.0</span>
       </p>
       <p class="footer-links">
-        <a href="../">Home (Loom)</a>
+        <a href="../">Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="../loom-core/">Loom-Core 1.6</a>
         <span aria-hidden="true">·</span>
         <a href="https://github.com/rogueweights/scry" rel="noopener">scry GitHub</a>
         <span aria-hidden="true">·</span>

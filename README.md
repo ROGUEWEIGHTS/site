@@ -1,14 +1,15 @@
 # rogueweights.com
 
-Zero-build landing page and open-weights catalog for **RogueWeights** ([Loom v0.7.0](https://github.com/rogueweights/loom), [scry v0.4.0](https://github.com/rogueweights/scry), `Loom-Core-350M-v1.2`, [Paper 1](https://doi.org/10.5281/zenodo.25643571), [Paper 2](https://doi.org/10.5281/zenodo.25676413), and [huggingface.co/RogueWeights](https://huggingface.co/RogueWeights)).
+Zero-build landing page, showcases, and open-weights catalog for **RogueWeights** ([Loom v0.9.0](https://github.com/rogueweights/loom), [scry v0.8.0](https://github.com/rogueweights/scry), `Loom-Core-350M-v1.5` / `v1.6`, [Paper 1](https://doi.org/10.5281/zenodo.25643571), [Paper 2](https://doi.org/10.5281/zenodo.25676413), [Paper 4](https://doi.org/10.5281/zenodo.25773228), and [huggingface.co/RogueWeights](https://huggingface.co/RogueWeights)).
 
 ## Structure
 
-- `index.html` — Co-processor-first homepage: Hero + builder note, interactive side-by-side demo (`STEM`, `Local Chat`, `Languages`, `Cross-Tokenizer`, `Random Experts`, `350M Looped Core v1.2`), 3-step overview, 4-command `loom serve` / `loom demo` quickstart, plain-English benchmarks & limits, tools/papers, and the open-weights archive.
-- `llms.txt` — Plain-English agent briefing served at `https://rogueweights.com/llms.txt`.
-- `styles.css` — Dark retro-futurist orbital stylesheet (`#030303` / `#fa4904` / `#f6ecd4`), `@container` responsive tables, scroll-driven tablist edge fades with `IntersectionObserver` fallback, `<details>` transitions, touch targets, and `forced-colors` support.
-- `app.js` — Zero-dependency script powering keyboard-accessible demo tabs, pure output vs. telemetry separation, clipboard copy buttons, and `data/catalog.json` filtering with human-readable labels.
-- `data/catalog.json` — Machine-readable schema-`1.0` catalog synced with `RogueWeights/loom-cartridges-qwen4-q4` and `RogueWeights/loom-keys-qwen4`.
+- `index.html` — Homepage: 40s Loom-Core 1.6 demo stage, interactive side-by-side Loom-Core + scry demo tabs, quickstart, honest operating limits, tools/papers, and open-weights archive.
+- `loom-core/` — Dedicated `Loom-Core-350M-v1.5` / `v1.6` 4-Organ showcase, live QA transcripts, 7-skill Launch Library, 5 Silicon Cones, Memory B benchmarks, LoomBench v1 audit, and quickstart.
+- `scry/` — Dedicated `scry v0.8.0` showcase: dual-side weight mind-reading, 12-species / 8-modality Periodic Table, HF HTTP-206 forensics, phylogenetic DNA trees, `discovery_trilogy`, and quickstart.
+- `llms.txt` — AI-agent ecosystem briefing served at `https://rogueweights.com/llms.txt`.
+- `robots.txt` & `sitemap.xml` — Search engine & crawler discovery metadata.
+- `styles.css`, `app.js`, `data/catalog.json` — Dark retro-futurist orbital stylesheet, zero-dependency UI logic, and schema-`1.0` open-weights catalog.
 
 ## Local Preview
 

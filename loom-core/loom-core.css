@@ -1,0 +1,485 @@
+/* Loom-Core dedicated showcase stylesheet — extends ../styles.css */
+
+.lc-hero {
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.75rem, 5vw, 4rem);
+}
+
+.breadcrumb {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--orange-bright); }
+
+/* 4-Organ Architecture Schematic */
+.arch-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
+  margin-block-end: 2rem;
+}
+
+@media (max-width: 900px) {
+  .arch-diagram {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.organ-card {
+  flex: 1;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.organ-card.is-core {
+  border-color: var(--orange);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 73, 4, 0.14), transparent 62%),
+    var(--surface);
+  justify-content: center;
+}
+
+.organ-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-end: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--orange-bright);
+}
+.organ-tag.is-cyan { color: var(--cyan); }
+.organ-tag.is-green { color: var(--green); }
+
+.organ-card h3 {
+  margin-block-end: 0.45rem;
+}
+
+.organ-card p {
+  margin: 0 0 0.85rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.organ-card p strong { color: var(--cream-bright); font-weight: 600; }
+
+.organ-specs {
+  margin: auto 0 0;
+  padding: 0.75rem 0 0;
+  border-block-start: 1px solid var(--rule);
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cream);
+}
+
+.core-stack {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.core-layer {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elev);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.core-layer.is-loop {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+  color: var(--cream-bright);
+}
+.core-layer span:last-child {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.core-layer.is-loop span:last-child {
+  color: var(--orange-bright);
+}
+
+/* Compression Scale Bar Chart */
+.scale-box {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  margin-block-start: 1.75rem;
+}
+
+.scale-box h3 {
+  margin-block-end: 0.35rem;
+}
+
+.scale-sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-inline-size: var(--measure);
+}
+
+.scale-rows {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.scale-row {
+  display: grid;
+  grid-template-columns: minmax(175px, 235px) minmax(0, 1fr) minmax(110px, 145px);
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 680px) {
+  .scale-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
+.scale-name {
+  font-weight: 600;
+  color: var(--cream-bright);
+}
+.scale-name small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.scale-track {
+  block-size: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.scale-fill {
+  block-size: 100%;
+  background: var(--orange);
+  border-radius: 2px;
+}
+.scale-fill.is-dim { background: #4a4035; }
+.scale-fill.is-cyan { background: var(--cyan); }
+.scale-fill.is-green { background: var(--green); }
+
+.scale-val {
+  text-align: end;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cream-bright);
+}
+@media (max-width: 680px) {
+  .scale-val { text-align: start; }
+}
+
+/* Tabbed Live QA Proof Panels (hidden="until-found" safe) */
+.proof-panels {
+  display: grid;
+}
+
+.proof-panel {
+  grid-area: 1 / 1;
+}
+
+.proof-body {
+  padding: 1.45rem;
+}
+
+.proof-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-block-end: 1rem;
+  margin-block-end: 1.15rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+.proof-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--cream-bright);
+}
+
+.proof-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.58rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elev);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+.badge-hot {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+  color: var(--cream-bright);
+}
+.badge-ok {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+.badge-cyan {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+/* Epistemic m_t Meter */
+.meter-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.meter-row {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.meter-row.is-miss {
+  border-color: var(--cyan);
+  background: rgba(76, 201, 240, 0.06);
+}
+
+.meter-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-block-end: 0.45rem;
+}
+
+.meter-q {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+
+.meter-ans {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--orange-bright);
+}
+.meter-row.is-miss .meter-ans {
+  color: var(--cyan);
+}
+
+.meter-bar-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.meter-track {
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--surface-elev);
+  overflow: hidden;
+}
+
+.meter-fill {
+  block-size: 100%;
+  background: var(--orange);
+  border-radius: 999px;
+}
+.meter-row.is-miss .meter-fill {
+  background: var(--cyan);
+}
+
+/* Transcript Block */
+.transcript-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.turn-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.4rem 0.9rem;
+  align-items: baseline;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .turn-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+.turn-id {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--orange-bright);
+}
+
+.turn-q {
+  color: var(--muted);
+  display: block;
+}
+
+.turn-a {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--cream-bright);
+  display: block;
+  margin-block-start: 0.25rem;
+}
+
+.turn-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+/* Loop Depth Comparison */
+.loop-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 1rem;
+  margin-block-end: 1.2rem;
+}
+
+.loop-box {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.loop-box.is-win {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.loop-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-block-end: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.loop-box.is-win .loop-box-head { color: var(--orange-bright); }
+
+.loop-quote {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--cream-bright);
+}
+.loop-box:not(.is-win) .loop-quote { color: var(--muted); }
+
+.loop-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.proof-takeaway {
+  margin: 0;
+  padding-block-start: 0.95rem;
+  border-block-start: 1px solid var(--rule);
+  max-inline-size: var(--measure);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.proof-takeaway strong { color: var(--cream-bright); font-weight: 600; }
+
+/* Container-query responsive table labels for Loom-Core tables */
+@container (width < 640px) {
+  .tbl-core td:nth-child(2)::before { content: "v1.5 Sealed"; }
+  .tbl-core td:nth-child(3)::before { content: "v1.6 Release"; }
+  .tbl-core td:nth-child(4)::before { content: "Significance"; }
+
+  .tbl-skills td:nth-child(2)::before { content: "Packed Size"; }
+  .tbl-skills td:nth-child(3)::before { content: "Base Core"; }
+  .tbl-skills td:nth-child(4)::before { content: "With Cartridge"; }
+  .tbl-skills td:nth-child(5)::before { content: "Lift"; }
+
+  .tbl-silicon td:nth-child(2)::before { content: "Cone AUROC"; }
+  .tbl-silicon td:nth-child(3)::before { content: "Base Core"; }
+  .tbl-silicon td:nth-child(4)::before { content: "+ 0 B Silicon"; }
+  .tbl-silicon td:nth-child(5)::before { content: "Safety"; }
+
+  .tbl-lineage td:nth-child(2)::before { content: "GeoQ4 Size"; }
+  .tbl-lineage td:nth-child(3)::before { content: "Val PPL"; }
+  .tbl-lineage td:nth-child(4)::before { content: "Key Milestone"; }
+}
+
+@media (forced-colors: active) {
+  .organ-card,
+  .scale-box,
+  .meter-row,
+  .turn-item,
+  .loop-box,
+  .badge {
+    border: 1px solid CanvasText;
+  }
+}
