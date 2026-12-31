@@ -122,31 +122,35 @@
       foot: "Once scry maps the MoE geometry, Loom streams just 1.8% of a 397B model per domain over HTTPS byte-ranges and attaches it to a 4B–9B local host.",
     },
     {
-      promptLabel: "RESULT",
-      baseTitle: "BASELINES · STOCK 27B & UNTRAINED",
-      baseMeta: "BEFORE SCRY-GUIDED FORGE & LOOPING",
-      title: "SCRY-FORGED CHAMPIONS & 350M v1.4 CORE",
-      meta: "31–178 TOK/S LOCAL · 64 GB MAC STUDIO",
+      promptLabel: "COMMAND",
+      baseTitle: "RAW DONORS & FULL CARTRIDGES",
+      baseMeta: "224 GB–1.1T DONORS · 14.16 MB FP32 EACH",
+      title: "LOOM v0.9.0 · 112 KB SHRINKWRAP + 8 MB VISION",
+      meta: "0 B DONOR RAM · 0.27 ms @ M=1,000 · 3.78× PREFILL",
       mode: "on",
       multiline: true,
       prompt:
-        "Downstream payoff of static weight geometry: conflict-free orthogonal forging (Orthogon-35B & Noema-Riemann-27B), reversible DPO dials (Paper #4), and our from-scratch SO(2) looped core (Loom-Core-350M-v1.4).",
+        "loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json\n" +
+        "loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json\n" +
+        "loom native chat    # zero-flag streaming chat + /compare + /eos + /facts",
       base:
-        "Stock Qwen4-35B / Sabi-Noema-1.5 (27B, R=2):\n" +
-        "  • PhD Math & Research Gauntlet: 13–17 / 21\n" +
-        "  • Unseen Mathlib v4.24.0 proofs: 6–9 / 20\n" +
-        "  • DPO post-training collapses output diversity; naive merges collide",
-      baseNote: "Standard fine-tunes and dense merges hit interference walls without static spectral orthogonality checks.",
+        "Conventional knowledge transfer & vision adapters:\n" +
+        "  • 397B + 1.1T + Cascade-3 donors: >800 GB, incompatible tokenizers\n" +
+        "  • 16 uncompressed FP32 cartridges: 226.6 MB, fixed closed-set router\n" +
+        "  • Multimodal VLMs: require gradient fine-tuning & weight edits",
+      baseNote: "Standard pipelines cannot merge cross-tokenizer trillion-scale donors into a 350M core without retraining.",
       loom:
-        "Qwen4-35B-A3B-Orthogon-GeoQ4 (40.67 GB, 178 tok/s):\n" +
-        "  • #1 All-Time 40 / 51 (19/21 Finals · 6/10 Shootout · 15/20 Mathlib)\n\n" +
-        "Noema-Riemann-27B & Clean-5-27B (18.36 GB, 31–34 tok/s MTP):\n" +
-        "  • 17/21 Finals · 5/5 Adversarial Traps · 14–15/20 Mathlib\n\n" +
-        "Loom-Core-350M-v1.4 (319 MB SO(2) GeoQ4, 265 tok/s k=2 / 166 k=4):\n" +
-        "  • 6.81 PPL · 62.5% py4 · 100% 1–3-hop & copy · 5 zero-drift carts",
-      loomNote: "scry proved orthogonal donor pairs (|cos| <= 0.0099) before forging and isolated a 19.5 MiB rank-4 dial recovering 69–88% of DPO diversity loss.",
-      stats: "Orthogon-35B: 40/51 at 178 tok/s (57% free RAM) · Noema-Riemann-27B: 38/51 at 31–34 tok/s · Loom-Core-350M-v1.4: 264.6 tok/s GeoQ4",
-      foot: "Every downstream system in Loom falls directly out of being able to measure and navigate static weight geometry with scry.",
+        "126×–158× Composite-Tucker Shrinkwrap (0.0 chassis drift):\n" +
+        "  • 112.1 KB single skill (14.16 MB → 112 KB, itemwise-lossless)\n" +
+        "  • 1.53 MB 16-Domain 3-Donor Atlas (397B + Ergo-1.1T + Cascade-3)\n" +
+        "  • Open-Set Router: 0.27 ms @ M=1,000 · +0.0000% causal WT2 PPL\n\n" +
+        "6 Geometrically-Routed 0 B Silicon Co-Processors + 8 MB Vision:\n" +
+        "  • ALU 31/32 (8/8 hard) · Logic/Z3/SymPy 32/32 · Science 32/32\n" +
+        "  • 1T-Killer Util 35/36 · Live SQLite + 1 MB SQL (20/24 valid)\n" +
+        "  • Vision Cart: 75% unseen Color×Shape (2.1% ctrl) · 0.0 weight edits",
+      loomNote: "Ships default on Loom-Core-350M-v1.5 (325 MB GeoQ4, Memory B, 3.78× prefill KV cache, 0/12 false triggers).",
+      stats: "Shrinkwrap: 126.3× single / 158× 16-dom Atlas · 6 Silicon Co-Processors: 0.997–1.000 AUROC (0/12 false) · Vision Cart: 75% vs 2.1% (N=48)",
+      foot: "Also pairs with scry-forged Qwen4-35B-Orthogon (40/51 @ 178 tok/s) and Noema-Riemann-27B (38/51 @ 31–34 tok/s via loom driver).",
     },
   ];
 

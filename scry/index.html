@@ -46,7 +46,7 @@
     <!-- Hero -->
     <section class="scry-hero container">
       <p class="breadcrumb">
-        <a href="../">RogueWeights</a> <span aria-hidden="true">/</span> <span>scry v0.7.0</span>
+        <a href="../">RogueWeights</a> <span aria-hidden="true">/</span> <span>scry v0.8.0</span>
       </p>
       <div class="thesis-block">
         <p class="mission-meta">
@@ -89,8 +89,8 @@
           <span class="kpi-label">&lt;0.4% of 1.56 TB streamed on &lt;4 GB CPU RAM</span>
         </li>
         <li class="kpi-card">
-          <span class="kpi-val tabular">245 Tests</span>
-          <span class="kpi-label">Cleanroom 3-dependency suite (~6s on CPU)</span>
+          <span class="kpi-val tabular">287 Tests</span>
+          <span class="kpi-label">Cleanroom 3-dependency suite (~5s on CPU)</span>
         </li>
       </ul>
     </section>
@@ -1013,7 +1013,7 @@
       </div>
 
       <details class="monograph-details">
-        <summary>All 7 CLI entrypoints &amp; Python API modules shipped in scry v0.7.0</summary>
+        <summary>All 8 CLI entrypoints &amp; Python API modules shipped in scry v0.8.0</summary>
         <div class="details-body">
           <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="clis-cap">
             <table class="data-table tbl-clis">
@@ -1030,6 +1030,11 @@
                   <th scope="row"><code>scry-audit</code></th>
                   <td>HTTP-206 forensics, mind-reading, ID &amp; diversity dial</td>
                   <td><code>identify</code> (14 bases), <code>decode</code> (L0 trigger → payload), <code>dpo-dial</code> (Paper #4), <code>merge-plan</code>, <code>diff</code>, <code>lineage</code>, <code>tree</code>, <code>kingdom</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>scry-cartridge</code></th>
+                  <td>Zero-data 3D SwiGLU cartridge &amp; library MRI</td>
+                  <td><code>erD</code>, <code>du/gu</code> regime, dimension-aware Composite-Tucker shrinkwrap presets &amp; multi-skill Regulators (<code>--json</code>)</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>scry-lora</code></th>
@@ -1058,8 +1063,8 @@
                 </tr>
                 <tr>
                   <th scope="row"><code>scry-watch</code></th>
-                  <td>Longitudinal training MRI</td>
-                  <td>Pure-CPU checkpoint watcher (dead heads, V0 Split-RAM, Grassmann drift)</td>
+                  <td>Longitudinal training MRI &amp; checkpoint diff</td>
+                  <td>Pure-CPU checkpoint watcher (<code>--once</code> / <code>--watch-run</code>) + generic/Loom spectral &amp; operator diffs (<code>--diff</code>)</td>
                 </tr>
               </tbody>
             </table>
@@ -1088,7 +1093,7 @@
           </div>
           <pre tabindex="0" role="region" aria-labelledby="scry-qs-title"><code>git clone https://github.com/rogueweights/scry.git &amp;&amp; cd scry
 pip install -e .
-python -m unittest discover -s tests -q     # 245 pure-CPU tests (~6s)
+python -m unittest discover -s tests -q     # 287 pure-CPU tests (~5s)
 
 # 1. Zero-base Mystery Model ID + automatic forensic diff (~22s, 14 base families)
 scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff
@@ -1096,13 +1101,17 @@ scry-audit identify deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --auto-diff
 # 2. Dual-side IF [L0 Trigger] -&gt; THEN [Payload] Weight Mind-Reading (0 prompts!)
 scry-audit decode Qwen/Qwen2.5-0.5B-Instruct withmartian/toy_backdoor_i_hate_you_Qwen-2.5-0.5B-Instruct
 
-# 3. Extract a 19.5 MiB rank-4 reversible DPO Diversity Dial over HTTP-206 (Paper #4)
+# 3. Zero-data 3D SwiGLU cartridge MRI, shrinkwrap presets &amp; checkpoint diff
+scry-cartridge path/to/cart_a.safetensors path/to/cart_b.safetensors --json
+scry-watch --diff ckpt_a.safetensors ckpt_b.safetensors
+
+# 4. Extract a 19.5 MiB rank-4 reversible DPO Diversity Dial over HTTP-206 (Paper #4)
 scry-audit dpo-dial allenai/Olmo-3-7B-Instruct-SFT allenai/Olmo-3-7B-Instruct-DPO --out-npz /tmp/dpo_dial.npz --rank 4
 
-# 4. Pre-download Merge Compatibility Oracle across 3 x 54 GB donors (0 GB full DL)
+# 5. Pre-download Merge Compatibility Oracle across 3 x 54 GB donors (0 GB full DL)
 scry-audit merge-plan Qwen/Qwen3.8-27B WaltonFuture/Qwen3.8-27B-Riemann-8K sabicap/sabi-noema-1.5 BAAI/AREX-2
 
-# 5. Noncommutative recurrence scan &amp; 30,720-router Visual Cortex (~5s)
+# 6. Noncommutative recurrence scan &amp; 30,720-router Visual Cortex (~5s)
 scry --model-dir /path/to/hf/snapshot --recurrence --window-size 4 --out /tmp/recurrence.json
 python examples/vlm_vision_bus.py</code></pre>
         </div>
@@ -1127,7 +1136,7 @@ python examples/vlm_vision_bus.py</code></pre>
       <p class="footer-brand">
         <span class="spark" aria-hidden="true">✦</span>
         <strong>ROGUEWEIGHTS</strong>
-        <span class="muted">· SCRY v0.7.0 · APACHE-2.0</span>
+        <span class="muted">· SCRY v0.8.0 · APACHE-2.0</span>
       </p>
       <p class="footer-links">
         <a href="../">Home (Loom)</a>
