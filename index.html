@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>RogueWeights — Loom-Core 1.6 Tiny Neural Computer &amp; scry Zero-Data Interpretability</title>
-  <meta name="description" content="Loom-Core 1.6 is a 324.8 MB tiny neural computer with native zero-SGD epistemic RAM, 112 KB skill cartridges extracted from 397B–1.1T LLMs, and zero-byte Silicon Co-Processors — built on scry, our pure-CPU zero-data weight microscope.">
+  <meta name="description" content="Loom-Core 1.6 is a 309.7 MiB (GeoQ4) looped neural computer with native zero-SGD epistemic RAM, 112 KB–2 MiB plug-in skill cartridges distilled from frontier LLMs, and zero-byte Silicon Co-Processors — built on scry, our pure-CPU zero-data weight microscope.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rogueweights.com/">
   <meta property="og:title" content="RogueWeights — Loom-Core 1.6 Tiny Neural Computer &amp; scry">
-  <meta property="og:description" content="A 325 MB neural computer with a 100× internal cache-miss flag, 126×–158× knowledge compression from trillion-parameter LLMs, zero-byte Silicon Co-Processors, and zero-data CPU weight interpretability.">
+  <meta property="og:description" content="A 310 MiB looped neural computer with a 100× internal cache-miss flag, 126×–158× FP32→Q4 cartridge shrinkwrap (14.16 MB → 112 KB), zero-byte Silicon Co-Processors, and zero-data CPU weight interpretability.">
   <meta property="og:image" content="https://rogueweights.com/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="RogueWeights — Open Weights. Open Research. Loom-Core 1.6 and scry.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RogueWeights — Loom-Core 1.6 Tiny Neural Computer &amp; scry">
-  <meta name="twitter:description" content="A 325 MB looped neural computer with live epistemic RAM, 112 KB skills extracted from trillion-scale LLMs, and zero-byte Silicon Co-Processors.">
+  <meta name="twitter:description" content="A 310 MiB looped neural computer with live epistemic RAM, 112 KB–2 MiB distilled skill cartridges (126× FP32→Q4 shrinkwrap), and zero-byte Silicon Co-Processors.">
   <meta name="twitter:image" content="https://rogueweights.com/og-card.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" as="image" href="loom-core/demo-poster.webp" type="image/webp" fetchpriority="high">
@@ -34,6 +34,7 @@
       <nav aria-label="Primary">
         <ul class="nav-list" role="list">
           <li><a href="loom-core/" class="nav-highlight">Loom-Core 1.6</a></li>
+          <li><a href="benchmarks/">Benchmarks</a></li>
           <li><a href="scry/">scry</a></li>
           <li><a href="#demo">Live Readouts</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
@@ -130,7 +131,7 @@
         </li>
         <li class="kpi-card">
           <span class="kpi-val tabular">112 KB / 1.53 MB</span>
-          <span class="kpi-label">Knowledge extracted from 397B + 1.1T + Mamba-2 donors shrunk 126×–158× with +0.0000% WT2 drift</span>
+          <span class="kpi-label">Compiled FP32 skill cartridges shrunk 126×–141× (14.16 MB → 112 KB; 226.6 MB → 1.53 MB) with +0.0000% WT2 drift</span>
         </li>
         <li class="kpi-card">
           <span class="kpi-val tabular">32/32 · 35/36</span>
@@ -168,10 +169,10 @@
         </li>
 
         <li class="step-card">
-          <span class="step-num">TRILLION-LLM EXTRACTION &amp; COMPRESSION</span>
-          <h3><a href="loom-core/#compression">Compress giant LLMs into 112 KB skills</a></h3>
+          <span class="step-num">DISTILLATION &amp; CARTRIDGE SHRINKWRAP</span>
+          <h3><a href="loom-core/#compression">Distill focused skills &amp; shrinkwrap cartridges 126×</a></h3>
           <p>
-            Pull domains out of <strong>Qwen3.5-397B</strong>, <strong>Ergo-1.1T</strong>, and <strong>Nemotron-Cascade-3</strong> across incompatible tokenizers, compile onto the frozen core, and shrinkwrap <strong>126×–158×</strong> via <code>scry</code> 3D Tucker Q4 — packing 16 domains into one <strong>1.53 MB</strong> Atlas.
+            Distill focused domain skills from <strong>Qwen3.5-397B</strong>, <strong>Ergo-1.1T</strong>, and <strong>Nemotron-Cascade-3</strong> across incompatible tokenizers onto the frozen core, then shrinkwrap the compiled FP32 cartridges <strong>126×–141×</strong> via <code>scry</code> 3D Tucker Q4 (<code>14.16 MB → 112 KB</code> single; <code>226.6 MB → 1.53 MB</code> 16-domain Atlas).
           </p>
           <p class="step-metric tabular">0 B donor RAM · 0.27 ms routing @ M=1,000 · +0.0000% WT2</p>
         </li>
@@ -308,10 +309,10 @@
           </p>
         </li>
         <li class="step-card">
-          <span class="step-num">STEP 02 · EXTRACT &amp; COMPRESS</span>
-          <h3>Shrink trillion-scale domains to 112 KB</h3>
+          <span class="step-num">STEP 02 · DISTILL &amp; SHRINKWRAP</span>
+          <h3>Shrinkwrap compiled skills 126×–141×</h3>
           <p>
-            <strong>Loom</strong> harvests skills from unrelated frontier donors (Qwen3.5-397B, Ergo-1.1T, Cascade-3 Mamba-2) into tokenizer-free Behavioral IR, compiles onto a frozen 325 MB core, and shrinkwraps <strong>126×–158×</strong> via 3D Tucker Q4.
+            <strong>Loom</strong> distills focused skills from unrelated frontier donors (Qwen3.5-397B, Ergo-1.1T, Cascade-3 Mamba-2) into tokenizer-free Behavioral IR, compiles onto a frozen 310 MiB core, and shrinkwraps the compiled FP32 cartridges <strong>126×–141×</strong> via 3D Tucker Q4 (<code>14.16 MB → 112 KB</code>; <code>226.6 MB → 1.53 MB</code>).
           </p>
         </li>
         <li class="step-card">
@@ -357,7 +358,7 @@
 loom native chat                                                    # streaming chat (/fact, /k, /compare, /alpha, /db)
 loom native serve --port 8790                                       # OpenAI SSE /v1/chat/completions + live hot-swap
 loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json     # 126× Tucker Q4 (14.16 MB -&gt; 112 KB)
-loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json  # 158× 3-donor SharedReadAtlas (1.53 MB)</code></pre>
+loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json  # 141× 3-donor SharedReadAtlas (226.6 MB -&gt; 1.53 MB)</code></pre>
         </div>
 
         <div class="code-panel">
@@ -637,7 +638,7 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
                 </th>
                 <td><span class="mech-tag mech-scry">397B Core OS</span></td>
                 <td class="tabular">5.54 GB (+6.04 GB v2)</td>
-                <td>40.6× smaller · 7.22 GB Q4 zero-host (46 tok/s) · 19–20/36 STEM</td>
+                <td>2.5% bare Core OS (97.5% experts stripped) · 7.22 GB Q4 zero-host (46 tok/s) · 19–20/36 STEM</td>
                 <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-Qwen3.5-397B download command" data-copy="hf download RogueWeights/LoomCore-Qwen3.5-397B">hf download</button></td>
               </tr>
               <tr>
@@ -647,7 +648,7 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
                 </th>
                 <td><span class="mech-tag">512B Core OS</span></td>
                 <td class="tabular">12.33 GB</td>
-                <td>Live in loom serve (29.7 tok/s) · 41.5× smaller · solves 3-hop bare</td>
+                <td>2.4% bare Core OS (97.6% experts/Engram stripped) · live in loom serve (29.7 tok/s) · solves 3-hop bare</td>
                 <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-DeepSeek-V4.1-Flash download command" data-copy="hf download RogueWeights/LoomCore-DeepSeek-V4.1-Flash">hf download</button></td>
               </tr>
               <tr>
@@ -657,7 +658,7 @@ python3 reading-circuits-from-static-weights/scripts/audit_numbers.py</code></pr
                 </th>
                 <td><span class="mech-tag">120B Core OS</span></td>
                 <td class="tabular">2.42 GB</td>
-                <td>26.5× smaller · 0.47s load · 95.8% Arabic stack vs 0% ctrl</td>
+                <td>3.8% bare Core OS (96.2% experts stripped) · 0.47s load · 95.8% Arabic stack vs 0% ctrl</td>
                 <td><button type="button" class="copy-btn" aria-label="Copy LoomCore-gpt-oss-120b download command" data-copy="hf download RogueWeights/LoomCore-gpt-oss-120b">hf download</button></td>
               </tr>
               <tr>

@@ -71,14 +71,14 @@
         "  - Multimodal VLMs: require gradient fine-tuning & backbone edits",
       baseNote: "Standard pipelines cannot merge cross-tokenizer trillion-scale models into a 325 MB core without retraining.",
       loom:
-        "126x-158x scry Composite-Tucker Shrinkwrap (0.0 chassis drift):\n" +
-        "  - Single skill: 14.16 MB -> 112.1 KB (126.3x, 100% itemwise lossless, +6% faster)\n" +
-        "  - 16-Domain 3-Donor Atlas: 1.53 MB total (0.27 ms @ M=1,000, +0.0000% WT2)\n" +
+        "126x-141x scry Composite-Tucker FP32->Q4 Cartridge Shrinkwrap (0.0 chassis drift):\n" +
+        "  - Single skill: 14.16 MB FP32 -> 112.1 KB Q4 (126.3x, 100% itemwise parity, +6% faster)\n" +
+        "  - 16-Domain 3-Donor Atlas (128 contrast pairs): 226.6 MB FP32 -> 1.53 MB (141.3x, 0.27 ms @ M=1,000)\n" +
         "  - Simultaneous Memory A + 1,293 Memory B facts: 0 regressions on both\n\n" +
         "Gradient-Free 8 MB Vision Sensory Cartridge (0 SGD, 0 core edits):\n" +
-        "  - 100% unseen shapes (48/48) · 75% unseen ColorxShape (vs 2.1% ctrl) · 97-100% OCR",
-      loomNote: "Extract knowledge from 397B-1.1T giants once, shrinkwrap to kilobytes, and run locally on a laptop.",
-      stats: "7-Skill v1.6 Launch Pack: $0.75 compile (10m) -> 15.34 MiB (SQL 24/24 valid & 15/24 exact, Rust 13/15, Bash 47/50 bash -n, Qwen4-35B myth_v2 2,790x shrink, +0.0000% WT2)",
+        "  - 100% unseen shapes (48/48) · 75% unseen ColorxShape (vs 2.1% ctrl) · 97-100% seen OCR (synthetic)",
+      loomNote: "Distill focused skills from 397B-1.1T donors into FP32 cartridges, shrinkwrap the cartridges 126x-141x, and run locally with 0 B donor RAM.",
+      stats: "7-Skill v1.6 Launch Pack: $0.75 compile (10m) -> 15.15 MiB (16.6x vs ~251 MiB FP32 carts; SQL 24/24 valid & 15/24 exact, Rust 13/15, Bash 47/50 bash -n, Qwen4-35B myth_v2 1.48 MiB / 105 distilled facts, +0.0000% WT2)",
       foot: "See the full compression pipeline and 3-donor Atlas benchmarks at /loom-core/#compression.",
     },
     {

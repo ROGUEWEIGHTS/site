@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>Loom-Core 1.6 — A 325 MB Tiny Neural Computer | RogueWeights</title>
-  <meta name="description" content="Loom-Core 1.6 is a 324.8 MB looped neural computer with zero-SGD epistemic RAM (Memory B), 112 KB skill cartridges extracted from 397B–1.1T LLMs, and zero-byte router-triggered Silicon Co-Processors.">
+  <meta name="description" content="Loom-Core 1.6 is a 309.7 MiB (GeoQ4) looped neural computer with zero-SGD epistemic RAM (Memory B), 112 KB–2 MiB distilled skill cartridges (126×–141× FP32→Q4 shrinkwrap), and zero-byte router-triggered Silicon Co-Processors.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rogueweights.com/loom-core/">
-  <meta property="og:title" content="Loom-Core 1.6 — A 325 MB Tiny Neural Computer">
-  <meta property="og:description" content="Hot-load 10,000 facts in milliseconds with a calibrated 100× internal cache-miss flag, shrinkwrap knowledge from trillion-parameter LLMs down to 112 KB, and dispatch 7 zero-byte Silicon Co-Processors in 0.11s.">
+  <meta property="og:title" content="Loom-Core 1.6 — A 310 MiB Tiny Neural Computer">
+  <meta property="og:description" content="Hot-load 10,000 facts in milliseconds with a calibrated 100× internal cache-miss flag, distill focused skills onto a frozen core with 126×–141× FP32→Q4 cartridge shrinkwrap, and dispatch 7 zero-byte Silicon Co-Processors in 0.11s.">
   <meta property="og:image" content="https://rogueweights.com/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Loom-Core 1.6 — A 325 MB Tiny Neural Computer">
-  <meta name="twitter:description" content="Zero-SGD epistemic self-awareness, 126×–158× knowledge compression from 397B–1.1T donors, zero-byte Silicon Co-Processors, and live loop-depth cognition.">
+  <meta name="twitter:title" content="Loom-Core 1.6 — A 310 MiB Tiny Neural Computer">
+  <meta name="twitter:description" content="Zero-SGD epistemic self-awareness, 126×–141× FP32→Q4 cartridge shrinkwrap (14.16 MB → 112 KB), zero-byte Silicon Co-Processors, and live loop-depth cognition.">
   <meta name="twitter:image" content="https://rogueweights.com/og-card.png">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preload" as="image" href="demo-poster.webp" type="image/webp" fetchpriority="high">
@@ -33,6 +33,7 @@
         <ul class="nav-list" role="list">
           <li><a href="../">Home</a></li>
           <li><a href="./" aria-current="page">Loom-Core</a></li>
+          <li><a href="../benchmarks/">Benchmarks</a></li>
           <li><a href="../scry/">scry</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#compression">Compression</a></li>
@@ -123,8 +124,8 @@
           <span class="kpi-label">Internal cache-miss calibration in v1.6 (m_t drops 100× on unknown entities)</span>
         </li>
         <li class="kpi-card">
-          <span class="kpi-val tabular">126× – 158×</span>
-          <span class="kpi-label">Knowledge shrinkwrap: 112 KB single skill, 1.53 MB 16-domain 3-donor Atlas</span>
+          <span class="kpi-val tabular">126× – 141×</span>
+          <span class="kpi-label">FP32→Q4 cartridge shrinkwrap: 14.16 MB → 112 KB skill, 226.6 MB → 1.53 MB 16-domain Atlas</span>
         </li>
         <li class="kpi-card">
           <span class="kpi-val tabular">0.11s · 715 MiB</span>
@@ -252,11 +253,11 @@
             <span class="organ-tag">ORGAN 3 · SWIGLU ADAPTER SLOT</span>
             <h3>Memory A — Shrinkwrapped Skills</h3>
             <p>
-              Deep procedural skills and frontier-LLM knowledge compiled once onto the frozen core, then compressed <strong>126×–158×</strong> with <code>scry</code> 3D Tucker Q4. Auto-routed in <strong>0.27 ms at M=1,000</strong> via zero-data geometry.
+              Focused procedural skills and curated fact slices distilled once onto the frozen core, then compressed <strong>126×–141×</strong> from their compiled FP32 cartridge weights via <code>scry</code> 3D Tucker Q4. Auto-routed in <strong>0.27 ms at M=1,000</strong> via zero-data geometry.
             </p>
             <ul class="organ-specs tabular">
-              <li>Single skill: 112 KB (126.3×, lossless)</li>
-              <li>16-Domain 3-Donor Atlas: 1.53 MB (158×)</li>
+              <li>Single skill: 14.16 MB FP32 → 112 KB Q4 (126.3×)</li>
+              <li>16-Domain Atlas (128 pairs): 226.6 MB → 1.53 MB (141.3×)</li>
               <li>Collateral: +0.0000% causal WT2 PPL</li>
             </ul>
           </article>
@@ -277,15 +278,15 @@
       </div>
     </section>
 
-    <!-- 03. Extract Knowledge from Giant LLMs & Compress It Tiny -->
+    <!-- 03. Distill Focused Skills from Giant LLMs & Shrinkwrap Cartridges -->
     <section id="compression" class="section container">
       <header class="sec-head">
         <span class="sec-num">03</span>
-        <h2>Extract Knowledge from Giant LLMs. Compress It to Kilobytes.</h2>
+        <h2>Distill Focused Skills from Giant LLMs. Shrinkwrap the Cartridges 126×–141×.</h2>
       </header>
 
       <p class="sec-lead">
-        Most frontier models lock their expertise behind 200 GB–1 TB of incompatible weights and tokenizers. Using <strong>scry</strong>'s 3D weight geometry and <strong>Loom</strong>'s Universal Behavioral Knowledge Compiler, we pull domains out of trillion-parameter donors and shrinkwrap them into tiny, composable plug-ins for Loom-Core — with <strong>0 bytes of donor RAM</strong> at runtime.
+        Most frontier models lock their expertise behind 200 GB–1 TB of incompatible weights and tokenizers. Using <strong>scry</strong>'s 3D weight geometry and <strong>Loom</strong>'s Universal Behavioral Knowledge Compiler, we selectively distill focused domain skills or curated fact packs from frontier donors onto frozen Loom-Core — then shrinkwrap those compiled FP32 cartridges <strong>126×–141×</strong> (<code>14.16 MB → 112 KB</code>; <code>226.6 MB → 1.53 MB</code>) with <strong>0 bytes of donor RAM</strong> at runtime. <em>(Note: these ratios measure FP32→Q4 compression of the compiled cartridge weights—not lossless compression of a giant donor's entire encyclopedia, which physically requires gigabytes of weights or external paged memory.)</em>
       </p>
 
       <ol class="steps-grid" role="list">
@@ -313,16 +314,16 @@
       </ol>
 
       <div class="scale-box">
-        <h3>Knowledge Footprint: From &gt;800 GB of Frontier Donors to 112 KB</h3>
+        <h3>Cartridge Shrinkwrap Footprint: Compiled FP32 Cartridges → 112 KB Q4 (126×–141×)</h3>
         <p class="scale-sub">
-          Every stage below is verified end-to-end on frozen Loom-Core with matched controls and 0 bytes of donor weights loaded at inference.
+          Compression ratios below compare compiled FP32 Memory A cartridges directly against their <code>scry</code> Tucker Q4 packed equivalents (same distilled skill bank, 0 B donor weights at inference). The top row shows donor model sizes for provenance only—selective distillation transfers focused skills, not the donor's entire corpus.
         </p>
 
         <div class="scale-rows">
           <div class="scale-row">
             <div class="scale-name">
-              3 Frontier Donor Models
-              <small>Qwen3.5-397B + Ergo-1.1T + Cascade-3</small>
+              3 Frontier Source Donors (provenance only)
+              <small>Qwen3.5-397B + Ergo-1.1T + Cascade-3 (never loaded at runtime)</small>
             </div>
             <div class="scale-track" aria-hidden="true">
               <div class="scale-fill is-dim" style="inline-size: 100%;"></div>
@@ -332,8 +333,8 @@
 
           <div class="scale-row">
             <div class="scale-name">
-              16 Raw FP32 Cartridges
-              <small>Compiled onto frozen 350M core</small>
+              16 Raw FP32 Cartridges (128 contrast pairs)
+              <small>Compiled onto frozen 350M core (compression denominator)</small>
             </div>
             <div class="scale-track" aria-hidden="true">
               <div class="scale-fill is-dim" style="inline-size: 56%;"></div>
@@ -344,7 +345,7 @@
           <div class="scale-row">
             <div class="scale-name">
               6-Skill Launch Library
-              <small>SQL · Rust · Bash · Science · GSM8K · Chat</small>
+              <small>SQL · Rust · Bash · Science · GSM8K · Chat (~216 MiB FP32 → 13.67 MiB)</small>
             </div>
             <div class="scale-track" aria-hidden="true">
               <div class="scale-fill is-cyan" style="inline-size: 18%;"></div>
@@ -354,19 +355,19 @@
 
           <div class="scale-row">
             <div class="scale-name">
-              16-Domain 3-Donor Atlas
-              <small>All 3 frontier donors in ONE file · 0.27 ms route</small>
+              16-Domain 3-Donor Atlas (128 contrast pairs)
+              <small>226.6 MB FP32 → 1.53 MB Q4 · 0.27 ms route (+20 MiB router cache)</small>
             </div>
             <div class="scale-track" aria-hidden="true">
               <div class="scale-fill" style="inline-size: 6%;"></div>
             </div>
-            <div class="scale-val tabular">1.53 MB (158×)</div>
+            <div class="scale-val tabular">1.53 MB (141×)</div>
           </div>
 
           <div class="scale-row">
             <div class="scale-name">
-              Single Shrinkwrapped Skill
-              <small>14.16 MB → 112.1 KB · 100% itemwise lossless</small>
+              Single Shrinkwrapped Specialist
+              <small>14.16 MB FP32 → 112.1 KB Q4 · 100% itemwise behavioral parity</small>
             </div>
             <div class="scale-track" aria-hidden="true">
               <div class="scale-fill is-green" style="inline-size: 2%;"></div>
@@ -732,7 +733,7 @@ Question: Can any blorp be a fram? Answer yes or no:</pre>
                 <td>100% executable SQL · 62.5% live exact match</td>
               </tr>
               <tr>
-                <th scope="row">myth_literature_v2 <span class="sub-note">Extracted from Qwen4-35B (wavefront_v2 · 16 unseen paraphrases)</span></th>
+                <th scope="row">myth_literature_v2 <span class="sub-note">105 verified facts distilled from Qwen4-35B (wavefront_v2 · 16 unseen paraphrases)</span></th>
                 <td class="tabular">1.48 MiB</td>
                 <td class="tabular">0/16 Q&amp;A · 0/16 Chat</td>
                 <td class="tabular win">11/16 Q&amp;A · 4/16 solo / 5/16 hybrid</td>
@@ -753,18 +754,18 @@ Question: Can any blorp be a fram? Answer yes or no:</pre>
                 <td>3.5× cmd-0 · +3 strict exact · 94% valid syntax</td>
               </tr>
               <tr>
-                <th scope="row">science_arc_v1 <span class="sub-note">100 untouched ARC-Challenge test items</span></th>
+                <th scope="row">science_arc_v1 <span class="sub-note">Official ARC-Challenge test (n=100 / n=200 order consistency)</span></th>
                 <td class="tabular">1.87 MiB</td>
                 <td class="tabular">21/100 (21.0%)</td>
                 <td class="tabular win">22/100 (22.0%)</td>
-                <td>+1.0 pp test · 33% → 75% order consistency (LoomBench)</td>
+                <td>+1.0 pp test · 45.5% → 72.5% official n=200 order consistency (p=4.0e-8)</td>
               </tr>
               <tr>
-                <th scope="row">gsm8k_math_v1 <span class="sub-note">40 untouched GSM8K test word problems</span></th>
+                <th scope="row">gsm8k_math_v1 <span class="sub-note">Untouched official GSM8K test (n=40 / n=100)</span></th>
                 <td class="tabular">1.97 MiB</td>
                 <td class="tabular">0/40 (0.0%)</td>
-                <td class="tabular win">2/40 (5.0%)</td>
-                <td>Multi-step CoT from zero · 100% w/ ALU on LoomBench split</td>
+                <td class="tabular win">2/40 (5.0%) · 3/100 official</td>
+                <td>Multi-step CoT from zero (100% only on n=8 synthetic equation proxy)</td>
               </tr>
               <tr>
                 <th scope="row">chat_v5 (Abstention + Multi-Turn) <span class="sub-note">6 traps · 10 controls · 5-turn SILVER-FOX</span></th>
@@ -774,11 +775,11 @@ Question: Can any blorp be a fram? Answer yes or no:</pre>
                 <td>100% trap safety &amp; 5-turn SILVER-FOX / $750 recall</td>
               </tr>
               <tr>
-                <th scope="row">16-Domain 3-Donor Atlas (v1.5) <span class="sub-note">Qwen3.5-397B + Ergo-1.1T + Cascade-3 (256 items)</span></th>
+                <th scope="row">16-Domain 3-Donor Atlas (v1.5) <span class="sub-note">Qwen3.5-397B + Ergo-1.1T + Cascade-3 (128 contrast pairs / 256 queries)</span></th>
                 <td class="tabular">1.53 MB</td>
                 <td class="tabular">0/256 EM</td>
                 <td class="tabular win">43/256 oracle · 29/256 routed</td>
-                <td>158× compression · 0 B donor RAM · 0 loss w/ Mem B</td>
+                <td>141.3× vs 226.6 MB FP32 carts · 0 B donor RAM · 0 loss w/ Mem B</td>
               </tr>
             </tbody>
           </table>
@@ -910,6 +911,7 @@ Question: Can any blorp be a fram? Answer yes or no:</pre>
           <aside class="limits-callout" style="margin: 0;" aria-label="Current limits">
             <h3>What Loom-Core Doesn't Do Yet</h3>
             <ul class="notes-list">
+              <li><strong>Memory A cartridge knowledge capacity:</strong> A <code>112 KB–2 MiB</code> Tucker Q4 cartridge holds a focused procedural skill or ~100–300 curated facts—not a lossless copy of a 35B–1.1T donor's entire domain encyclopedia (which information-theoretically requires gigabytes of weights or external paged memory). All <code>126×–141×</code> shrinkwrap ratios measure FP32→Q4 compression of the compiled cartridge weights (<code>14.16 MB → 112.1 KB</code>; <code>226.6 MB → 1.53 MB</code>), not whole-donor compression.</li>
               <li><strong>Single-slot Memory B (256D) boundary:</strong> v1.6 keeps exact architectural parity with v1.5 (zero new parameters) to dial in natural-prose retrieval and Organ-4 calibration. Because each Memory B entry compresses into a single <code>256D</code> value vector, open-ended multi-token prose verbatim EM stays bounded (<code>1/120</code> on sealed Showcase despite <code>32.5%</code> <code>R@1</code>; inference-time <code>s_null_override=0.45</code> lifts unseen natural preference reversal <code>37.5% → 70.8%</code> with zero collateral), and <code>v1.5</code> remains the certified <code>N=10,000</code> structured swap flagship (<code>93.1%</code>).</li>
               <li><strong>Bare-core world trivia:</strong> Base weights intentionally stay tiny (309.7–324.8 MB). Without a mounted cartridge or Memory B fact bank, the bare core won't match a 70B model on encyclopedic trivia — that's what the plug-in organs are for.</li>
               <li><strong>Silicon Co-Processor boundary:</strong> Organ 4 combines 5 frozen neural-geometric router cones (<code>65 KiB</code>, <code>0/12</code> false triggers) with 7 deterministic pure-CPU peripherals (not pure neural weights), verified in LoomBench v1 at <code>AHS = 1.000</code> and <code>0.000</code> attribution leakage.</li>
@@ -945,7 +947,7 @@ Question: Can any blorp be a fram? Answer yes or no:</pre>
 loom native chat                                                    # streaming chat (/fact, /k, /compare, /alpha, /db)
 loom native serve --port 8790                                       # OpenAI SSE API + live cartridge hot-swap
 loom native shrinkwrap cart.safetensors -o skill_112kb.safetensors --json     # 126× Tucker Q4 (14.16 MB -&gt; 112 KB)
-loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json  # 158× 3-donor SharedReadAtlas (1.53 MB)</code></pre>
+loom native pack-atlas carts/*.safetensors -o atlas_16dom.safetensors --json  # 141× 3-donor SharedReadAtlas (226.6 MB -&gt; 1.53 MB)</code></pre>
         </div>
 
         <div class="hero-actions" style="margin-block-start: 0.25rem;">
